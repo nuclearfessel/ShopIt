@@ -229,7 +229,7 @@ void main() {
     expect(steak.map((item) => item.name), contains('Ribeye steak'));
     expect(
       steak.firstWhere((item) => item.name == 'Ribeye steak').parentName,
-      'Steak',
+      'Beef',
     );
 
     final chicken = await db.searchCatalog('chicken breast');

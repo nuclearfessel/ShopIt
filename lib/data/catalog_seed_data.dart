@@ -12,6 +12,9 @@ const Map<String, Map<String, List<String>>> catalogSeed = {
       'Pearl onions',
       'Onion',
       'Onion bag',
+      'Shallots',
+      'Thai shallots',
+      'Shallot bag',
     ],
     'Potatoes': [
       'Maris Piper potatoes',
@@ -2032,10 +2035,6 @@ const Map<String, Map<String, List<String>>> catalogSeed = {
       'Green onion bunch',
       'Scallions',
     ],
-    'Shallots': [
-      'Thai shallots',
-      'Shallot bag',
-    ],
     'Leeks': [
       'Leek bunch',
     ],
@@ -2116,6 +2115,7 @@ const Map<String, Map<String, List<String>>> catalogSeed = {
   },
   'Bakery': {
     'Bread': [
+      'Sourdough',
       'Multigrain bread',
       'Baguette',
       'Ciabatta',
@@ -2199,7 +2199,6 @@ const Map<String, Map<String, List<String>>> catalogSeed = {
       'Bagel bread',
     ],
     'Sourdough bread': [
-      'Sourdough',
       'Sourdough loaf',
       'Sourdough boule',
       'Country sourdough bread',
@@ -2627,6 +2626,8 @@ const Map<String, Map<String, List<String>>> catalogSeed = {
   },
   'Meat & Poultry': {
     'Beef': [
+      'Ribeye steak',
+      'Sirloin steak',
       'Brisket',
       'Short ribs',
       'Stewing beef',
@@ -2673,10 +2674,6 @@ const Map<String, Map<String, List<String>>> catalogSeed = {
       'Tallow',
       'Beef hot dog meat',
       'Beef franks',
-    ],
-    'Steak': [
-      'Ribeye steak',
-      'Sirloin steak',
       'Fillet steak',
       'T-bone steak',
       'Rump steak',
@@ -3135,6 +3132,7 @@ const Map<String, Map<String, List<String>>> catalogSeed = {
       'Honeycomb tripe',
       'Chitterlings',
     ],
+    'Steak': [],
   },
   'Seafood': {
     'Fish': [

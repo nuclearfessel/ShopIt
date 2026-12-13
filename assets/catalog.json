@@ -3,7 +3,10 @@
     "Onions": [
       "Pearl onions",
       "Onion",
-      "Onion bag"
+      "Onion bag",
+      "Shallots",
+      "Thai shallots",
+      "Shallot bag"
     ],
     "Potatoes": [
       "Maris Piper potatoes",
@@ -2024,10 +2027,6 @@
       "Green onion bunch",
       "Scallions"
     ],
-    "Shallots": [
-      "Thai shallots",
-      "Shallot bag"
-    ],
     "Leeks": [
       "Leek bunch"
     ],
@@ -2108,6 +2107,7 @@
   },
   "Bakery": {
     "Bread": [
+      "Sourdough",
       "Multigrain bread",
       "Baguette",
       "Ciabatta",
@@ -2191,7 +2191,6 @@
       "Bagel bread"
     ],
     "Sourdough bread": [
-      "Sourdough",
       "Sourdough loaf",
       "Sourdough boule",
       "Country sourdough bread",
@@ -2619,6 +2618,8 @@
   },
   "Meat & Poultry": {
     "Beef": [
+      "Ribeye steak",
+      "Sirloin steak",
       "Brisket",
       "Short ribs",
       "Stewing beef",
@@ -2664,11 +2665,7 @@
       "Beef fat",
       "Tallow",
       "Beef hot dog meat",
-      "Beef franks"
-    ],
-    "Steak": [
-      "Ribeye steak",
-      "Sirloin steak",
+      "Beef franks",
       "Fillet steak",
       "T-bone steak",
       "Rump steak",
@@ -3126,7 +3123,8 @@
       "Tripe",
       "Honeycomb tripe",
       "Chitterlings"
-    ]
+    ],
+    "Steak": []
   },
   "Seafood": {
     "Fish": [

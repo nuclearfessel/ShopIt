@@ -330,7 +330,7 @@ void main() {
     expect(bread, containsAll(['Bread', 'Sourdough', 'Baguette', 'Rye bread']));
 
     final beef = (await db.searchCatalog('beef')).map((i) => i.name);
-    expect(beef, containsAll(['Beef', 'Ribeye steak', 'Brisket']));
+    expect(beef, containsAll(['Beef', 'Fillet steak', 'Brisket']));
 
     // No duplicate names in one result list.
     final names = (await db.searchCatalog('sausage'))
