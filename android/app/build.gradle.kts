@@ -52,6 +52,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+        }
         release {
             // Play requires an upload key in android/key.properties.
             // Without that file, the GitHub sideload build still uses the

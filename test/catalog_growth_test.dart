@@ -201,6 +201,115 @@ void main() {
     expect(applesauce.map((item) => item.name), contains('Applesauce'));
   });
 
+  test('generic names sit beside store-listed forms', () async {
+    final db = AppDatabase.memory();
+    addTearDown(db.close);
+
+    final pepperoni = await db.searchCatalog('pepperoni');
+    expect(pepperoni.map((item) => item.name), contains('Pepperoni'));
+    expect(pepperoni.map((item) => item.name), contains('Pepperoni sliced'));
+    expect(
+      pepperoni
+          .firstWhere((item) => item.name == 'Pepperoni sliced')
+          .parentName,
+      'Pepperoni',
+    );
+
+    final broccoli = await db.searchCatalog('broccoli');
+    expect(broccoli.map((item) => item.name), contains('Broccoli'));
+    expect(broccoli.map((item) => item.name), contains('Broccoli florets'));
+    expect(broccoli.map((item) => item.name), contains('Broccoli crowns'));
+    expect(
+      broccoli.firstWhere((item) => item.name == 'Broccoli florets').parentName,
+      'Broccoli',
+    );
+
+    final steak = await db.searchCatalog('steak');
+    expect(steak.map((item) => item.name), contains('Steak'));
+    expect(steak.map((item) => item.name), contains('Ribeye steak'));
+    expect(
+      steak.firstWhere((item) => item.name == 'Ribeye steak').parentName,
+      'Steak',
+    );
+
+    final chicken = await db.searchCatalog('chicken breast');
+    expect(chicken.map((item) => item.name), contains('Chicken breast'));
+  });
+
+  test('produce lists the generic item and its store forms', () async {
+    final db = AppDatabase.memory();
+    addTearDown(db.close);
+
+    Future<void> expectParentForms(
+      String parent,
+      List<String> forms,
+    ) async {
+      final hits = await db.searchCatalog(parent);
+      expect(hits.map((item) => item.name), contains(parent), reason: parent);
+      for (final form in forms) {
+        expect(hits.map((item) => item.name), contains(form), reason: form);
+        expect(
+          hits.firstWhere((item) => item.name == form).parentName,
+          parent,
+          reason: form,
+        );
+      }
+    }
+
+    await expectParentForms('Broccoli', [
+      'Broccoli florets',
+      'Broccoli crowns',
+    ]);
+    await expectParentForms('Cauliflower', ['Cauliflower florets']);
+    await expectParentForms('Spinach', ['Baby spinach']);
+    await expectParentForms('Kale', ['Kale bunch']);
+    await expectParentForms('Cantaloupe', ['Cantaloupe chunks']);
+    await expectParentForms('Pineapple', ['Pineapple chunks']);
+    await expectParentForms('Basil', ['Basil bunch']);
+    await expectParentForms('Cilantro', ['Cilantro bunch']);
+    await expectParentForms('Jalapenos', ['Jalapeno peppers']);
+    await expectParentForms('Iceberg lettuce', ['Iceberg head']);
+    await expectParentForms('Strawberries', ['Strawberry clamshell']);
+
+    for (final name in [
+      'Tomatoes',
+      'Cherry tomatoes',
+      'Carrots',
+      'Baby carrots',
+      'Avocados',
+      'Hass avocados',
+      'Sweet potatoes',
+      'Apples',
+      'Honeycrisp apples',
+      'Onions',
+      'Yellow onions',
+    ]) {
+      final hits = await db.searchCatalog(name);
+      expect(hits.map((item) => item.name), contains(name), reason: name);
+    }
+  });
+
+  test('pharmacy catalog uses ingredients, not brands', () async {
+    final db = AppDatabase.memory();
+    addTearDown(db.close);
+
+    for (final name in [
+      'Ibuprofen',
+      'Acetaminophen',
+      'Naproxen',
+      'Pain pills',
+      'Cough medicine',
+    ]) {
+      final hits = await db.searchCatalog(name);
+      expect(hits.map((item) => item.name), contains(name), reason: name);
+    }
+
+    final brandHits = await db.searchCatalog('advil');
+    expect(brandHits.map((item) => item.name), isNot(contains('Advil')));
+    final tylenol = await db.searchCatalog('tylenol');
+    expect(tylenol.map((item) => item.name), isNot(contains('Tylenol')));
+  });
+
   test('everyday generic groceries cover the departments', () async {
     final db = AppDatabase.memory();
     addTearDown(db.close);
@@ -431,6 +540,47 @@ void main() {
       (await db.searchCatalog('weetabix')).map((item) => item.name),
       contains('Weetabix'),
     );
+  });
+
+  test('merge reparents built-in names to the new generic parent', () async {
+    final db = AppDatabase.memory();
+    addTearDown(db.close);
+
+    await (db.update(db.catalogItems)
+          ..where((t) => t.name.equals('Broccoli florets')))
+        .write(const CatalogItemsCompanion(parentName: Value('Brassicas')));
+    await db.mergeBuiltinCatalog();
+
+    final row = await (db.select(db.catalogItems)
+          ..where((t) => t.name.equals('Broccoli florets')))
+        .getSingle();
+    expect(row.parentName, 'Broccoli');
+    expect(row.category, 'Produce');
+  });
+
+  test('upgrading from v17 adds generic grocery parents', () async {
+    final file = File(
+      '${Directory.systemTemp.path}${Platform.pathSeparator}'
+      'shopped-catalog-v17-${DateTime.now().microsecondsSinceEpoch}.sqlite',
+    );
+    addTearDown(() async {
+      if (await file.exists()) await file.delete();
+    });
+
+    final first = AppDatabase(NativeDatabase(file));
+    await first.customSelect('select 1').get();
+    await (first.delete(
+      first.catalogItems,
+    )..where((t) => t.name.equals('Pepperoni'))).go();
+    await first.customStatement('PRAGMA user_version = 17');
+    await first.close();
+
+    final upgraded = AppDatabase(NativeDatabase(file));
+    addTearDown(upgraded.close);
+    await upgraded.customSelect('select 1').get();
+
+    final hits = await upgraded.searchCatalog('pepperoni');
+    expect(hits.map((item) => item.name), contains('Pepperoni'));
   });
 
   test('upgrading from v16 adds mini-can pack names', () async {

@@ -197,7 +197,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.memory() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 17;
+  int get schemaVersion => 18;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -338,18 +338,25 @@ class AppDatabase extends _$AppDatabase {
         // 6/12/24 packs. Existing installs stay on v16 until this merge runs.
         await mergeBuiltinCatalog();
       }
+      if (from < 18) {
+        // v18: generic grocery names plus store-listed forms; pharmacy by
+        // active ingredient instead of brand.
+        await mergeBuiltinCatalog();
+      }
     },
   );
 
   Future<void> _seedCatalog() => mergeBuiltinCatalog();
 
   /// Inserts built-in categories and catalog names that this database does not
-  /// already have. Custom rows and older built-in names are left in place.
+  /// already have. Custom rows stay as the user typed them. Built-in names
+  /// already present get their category and parent updated to match the seed.
   Future<void> mergeBuiltinCatalog() async {
-    final existingNames = {
+    final existingByName = {
       for (final row in await select(catalogItems).get())
-        row.name.toLowerCase(),
+        row.name.toLowerCase(): row,
     };
+    final seenSeed = <String>{};
     final existingCategories = {
       for (final row in await select(categories).get()) row.name,
     };
@@ -363,28 +370,64 @@ class AppDatabase extends _$AppDatabase {
         }
         final items = catalogSeed[name]!;
         for (final item in items.entries) {
-          if (existingNames.add(item.key.toLowerCase())) {
-            b.insert(
-              catalogItems,
-              CatalogItemsCompanion.insert(name: item.key, category: name),
-            );
-          }
+          _mergeBuiltinRow(
+            b,
+            existingByName,
+            seenSeed,
+            name: item.key,
+            category: name,
+            parentName: '',
+          );
           for (final variant in item.value) {
-            if (existingNames.add(variant.toLowerCase())) {
-              b.insert(
-                catalogItems,
-                CatalogItemsCompanion.insert(
-                  name: variant,
-                  category: name,
-                  parentName: Value(item.key),
-                ),
-              );
-            }
+            _mergeBuiltinRow(
+              b,
+              existingByName,
+              seenSeed,
+              name: variant,
+              category: name,
+              parentName: item.key,
+            );
           }
         }
       }
     });
     await _resortCategoriesAlphabetically();
+  }
+
+  void _mergeBuiltinRow(
+    Batch b,
+    Map<String, CatalogItem> existingByName,
+    Set<String> seenSeed, {
+    required String name,
+    required String category,
+    required String parentName,
+  }) {
+    final key = name.toLowerCase();
+    if (!seenSeed.add(key)) return;
+    final existing = existingByName[key];
+    if (existing == null) {
+      b.insert(
+        catalogItems,
+        CatalogItemsCompanion.insert(
+          name: name,
+          category: category,
+          parentName: Value(parentName),
+        ),
+      );
+      return;
+    }
+    if (existing.isCustom) return;
+    if (existing.category == category && existing.parentName == parentName) {
+      return;
+    }
+    b.update(
+      catalogItems,
+      CatalogItemsCompanion(
+        category: Value(category),
+        parentName: Value(parentName),
+      ),
+      where: (t) => t.id.equals(existing.id) & t.isCustom.equals(false),
+    );
   }
 
   /// Rewrites [categories.sortOrder] so it matches A–Z by name.
