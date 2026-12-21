@@ -21,13 +21,13 @@ ShopIt: the shopping list app you need. ShopIt is an open source shopping, pantr
 
 ## Download
 
-**Current version: 1.3.2**
+**Current version: 1.3.3**
 
 | Platform | Package |
 | --- | --- |
-| Windows | [ShopIt-Setup-1.3.2.exe](https://github.com/nuclearfessel/ShopIt/releases/download/v1.3.2/ShopIt-Setup-1.3.2.exe) |
-| Android | [ShopIt-1.3.2.apk](https://github.com/nuclearfessel/ShopIt/releases/download/v1.3.2/ShopIt-1.3.2.apk) |
-| Mac | [ShopIt-1.3.2-macos.zip](https://github.com/nuclearfessel/ShopIt/releases/download/v1.3.2/ShopIt-1.3.2-macos.zip) |
+| Windows | [ShopIt-Setup-1.3.3.exe](https://github.com/nuclearfessel/ShopIt/releases/download/v1.3.3/ShopIt-Setup-1.3.3.exe) |
+| Android | [ShopIt-1.3.3.apk](https://github.com/nuclearfessel/ShopIt/releases/download/v1.3.3/ShopIt-1.3.3.apk) |
+| Mac | [ShopIt-1.3.3-macos.zip](https://github.com/nuclearfessel/ShopIt/releases/download/v1.3.3/ShopIt-1.3.3-macos.zip) |
 
 On Windows, run the installer — it overrides the same version in place, or replaces a previous version. When ShopIt is already installed, Setup asks whether to keep lists and/or settings. On Android, allow installs from the APK, or use the adb helpers in the android zip (they ask the same keep/clear questions). On a Mac, unzip and run **Install-ShopIt.command**, or open ShopIt.app — the command asks what to keep when replacing an install. iPhone and iPad installs go through TestFlight once an Apple Developer account is connected; a signed-device helper zip is also on the release and can keep everything or clear everything when replacing. Older packages stay in [Releases](https://github.com/nuclearfessel/ShopIt/releases) until a newer build replaces them; only the three newest releases are kept. Each release bumps the patch (`1.0.0` → `1.0.1` … `1.0.9` → `1.1.0`, and so on through `9.9.9` → `10.0.0`).
 
