@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:timeit_ds/timeit_ds.dart';
 import 'package:window_manager/window_manager.dart';
 
 import '../ui/keyline/keyline_icon.dart';
@@ -139,7 +140,9 @@ class _DotState extends State<_Dot> {
   @override
   Widget build(BuildContext context) {
     final bg = _over
-        ? (widget.hover ?? widget.color).withValues(alpha: 0.18)
+        ? (widget.hover ?? widget.color).withValues(
+            alpha: widget.hover != null ? 1 : 0.18,
+          )
         : Colors.transparent;
     return Tip(
       widget.tooltip,
@@ -157,7 +160,7 @@ class _DotState extends State<_Dot> {
               widget.icon,
               size: 16,
               color: _over && widget.hover != null
-                  ? widget.hover
+                  ? TimeItColorSemantic.onChrome
                   : widget.color,
             ),
           ),

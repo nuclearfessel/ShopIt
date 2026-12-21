@@ -74,7 +74,7 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
               surfaceTintColor: const WidgetStatePropertyAll(
                 Colors.transparent,
               ),
-              elevation: const WidgetStatePropertyAll(3),
+              elevation: const WidgetStatePropertyAll(0),
               padding: const WidgetStatePropertyAll(
                 EdgeInsets.symmetric(vertical: 4),
               ),
@@ -82,7 +82,7 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
               maximumSize: WidgetStatePropertyAll(Size(width, 320)),
               shape: WidgetStatePropertyAll(
                 RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(8),
                   side: BorderSide(color: scheme.outlineVariant),
                 ),
               ),
@@ -145,9 +145,9 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
                 },
                 child: decoration == null
                     ? Padding(
-                        // 12 in from the edges, like the icons inside the search field.
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
+                        // Inset from the edges; callers pass the column they line up with.
+                        padding: EdgeInsets.symmetric(
+                          horizontal: widget.inset,
                           vertical: 10,
                         ),
                         child: Row(

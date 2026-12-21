@@ -12,50 +12,41 @@ import 'package:shopped/ui/keyline/keyline_icon.dart';
 void main() {
   final cases = <Brightness, _Palette>{
     Brightness.light: const _Palette(
-      background: Color(0xFFF8F1E7),
-      cards: Color(0xFFF1E7D8),
-      raised: Color(0xFFFFF8EA),
-      totals: Color(0xFFE8D8C1),
-      text: Color(0xFF24342D),
+      background: Color(0xFFF7F6F3),
+      cards: Color(0xFFFFFFFF),
+      raised: Color(0xFFFFFFFF),
+      totals: Color(0xFFEFEDE8),
+      text: Color(0xFF161618),
+      mute: Color(0xFF6B6B76),
       icon: iconOnLight,
     ),
     Brightness.dark: const _Palette(
-      background: Color(0xFF171E1A),
-      cards: Color(0xFF202B25),
-      raised: Color(0xFF26372F),
-      totals: Color(0xFF304238),
-      text: Color(0xFFFFF8EA),
+      background: Color(0xFF0B0B0C),
+      cards: Color(0xFF161618),
+      raised: Color(0xFF161618),
+      totals: Color(0xFF1C1C1F),
+      text: Color(0xFFF4F4F5),
+      mute: Color(0xFF9A9AA3),
       icon: iconOnDark,
     ),
   };
 
-  test('both themes are generated from the Original Tangerine seed', () {
-    expect(shoppedSeed, const Color(0xFFEF7008));
+  test('both themes use the TimeIt accent and surfaces', () {
+    expect(shoppedSeed, const Color(0xFFAF4D00));
     for (final brightness in Brightness.values) {
       final theme = shoppedTheme(brightness);
-      final generated = ColorScheme.fromSeed(
-        seedColor: shoppedSeed,
-        brightness: brightness,
-      );
-      final previous = ColorScheme.fromSeed(
-        seedColor: const Color(0xFF4F7A3A),
-        brightness: brightness,
-      );
       final scheme = theme.colorScheme;
-      expect(scheme.primary, generated.primary);
-      expect(scheme.onPrimary, generated.onPrimary);
-      expect(scheme.primaryContainer, generated.primaryContainer);
-      expect(scheme.onPrimaryContainer, generated.onPrimaryContainer);
-      expect(scheme.secondary, generated.secondary);
-      expect(scheme.onSecondary, generated.onSecondary);
-      expect(scheme.secondaryContainer, generated.secondaryContainer);
-      expect(scheme.onSecondaryContainer, generated.onSecondaryContainer);
-      expect(scheme.error, generated.error);
-      expect(scheme.onError, generated.onError);
-      expect(scheme.outline, generated.outline);
-      expect(scheme.outlineVariant, generated.outlineVariant);
-      expect(scheme.primary, isNot(previous.primary));
+      expect(scheme.primary, shoppedSeed);
+      expect(scheme.onPrimary, const Color(0xFFFFFFFF));
+      expect(scheme.error, const Color(0xFFB00020));
       expect(scheme.surfaceTint, Colors.transparent);
+      expect(
+        theme.textTheme.bodyMedium?.fontFamily,
+        contains('PlusJakartaSans'),
+      );
+      expect(theme.textTheme.bodyMedium?.height, 1.5);
+      expect(theme.textTheme.titleLarge?.height, 1.28);
+      expect(theme.textTheme.bodySmall?.height, 1.45);
     }
   });
 
@@ -67,15 +58,10 @@ void main() {
       expect(scheme.surfaceContainerLowest, palette.background);
       expect(scheme.onSurface, palette.text);
       expect(scheme.surfaceContainerLow, palette.cards);
-      expect(scheme.surfaceContainer, palette.cards);
+      expect(scheme.surfaceContainer, palette.totals);
       expect(scheme.surfaceContainerHigh, palette.raised);
       expect(scheme.surfaceContainerHighest, palette.totals);
-      expect({
-        palette.background,
-        palette.cards,
-        palette.raised,
-        palette.totals,
-      }, hasLength(4));
+      expect({palette.background, palette.cards, palette.totals}, hasLength(3));
     }
   });
 
@@ -87,7 +73,7 @@ void main() {
       expect(theme.scaffoldBackgroundColor, palette.background);
       expect(theme.cardTheme.color, palette.cards);
       expect(theme.cardTheme.surfaceTintColor, Colors.transparent);
-      expect(theme.dialogTheme.backgroundColor, palette.raised);
+      expect(theme.dialogTheme.backgroundColor, palette.cards);
       expect(theme.dialogTheme.surfaceTintColor, Colors.transparent);
       expect(theme.appBarTheme.backgroundColor, palette.background);
       expect(theme.appBarTheme.foregroundColor, palette.text);
@@ -118,8 +104,22 @@ void main() {
         theme.navigationRailTheme.unselectedIconTheme?.color,
         palette.icon,
       );
-      expect(theme.floatingActionButtonTheme.backgroundColor, palette.raised);
-      expect(theme.floatingActionButtonTheme.foregroundColor, palette.icon);
+      expect(
+        theme.navigationBarTheme.labelTextStyle?.resolve({})?.fontSize,
+        12,
+      );
+      expect(theme.navigationRailTheme.unselectedLabelTextStyle?.fontSize, 12);
+      expect(theme.navigationBarTheme.iconTheme?.resolve({})?.size, 20);
+      expect(theme.navigationRailTheme.unselectedIconTheme?.size, 20);
+      expect(
+        theme.listTileTheme.contentPadding,
+        const EdgeInsets.symmetric(horizontal: 16),
+      );
+      expect(theme.floatingActionButtonTheme.backgroundColor, shoppedSeed);
+      expect(
+        theme.floatingActionButtonTheme.foregroundColor,
+        theme.colorScheme.onPrimary,
+      );
       expect(
         theme.iconButtonTheme.style?.foregroundColor?.resolve({}),
         palette.icon,
@@ -128,20 +128,11 @@ void main() {
         theme.iconButtonTheme.style?.foregroundColor?.resolve({
           WidgetState.disabled,
         }),
-        palette.icon.withValues(alpha: 0.4),
+        palette.mute,
       );
-      expect(
-        theme.inputDecorationTheme.hintStyle?.color,
-        palette.text.withValues(alpha: 0.75),
-      );
-      expect(
-        theme.inputDecorationTheme.labelStyle?.color,
-        palette.text.withValues(alpha: 0.85),
-      );
-      expect(
-        theme.inputDecorationTheme.floatingLabelStyle?.color,
-        palette.text,
-      );
+      expect(theme.inputDecorationTheme.hintStyle?.color, palette.mute);
+      expect(theme.inputDecorationTheme.labelStyle?.color, palette.mute);
+      expect(theme.inputDecorationTheme.floatingLabelStyle?.color, shoppedSeed);
       expect(theme.primaryIconTheme.color, isNot(palette.icon));
     }
   });
@@ -175,12 +166,11 @@ void main() {
     }
   });
 
-  testWidgets('the floating button uses the raised surface and icon accent', (
+  testWidgets('the floating button uses the TimeIt accent fill', (
     tester,
   ) async {
     for (final brightness in Brightness.values) {
       final theme = shoppedTheme(brightness);
-      final accent = brightness == Brightness.dark ? iconOnDark : iconOnLight;
       await tester.pumpWidget(
         MaterialApp(
           theme: theme,
@@ -197,13 +187,10 @@ void main() {
         find.byType(FloatingActionButton),
       );
       expect(button.backgroundColor, isNull);
-      expect(
-        theme.floatingActionButtonTheme.backgroundColor,
-        theme.colorScheme.surfaceContainerHigh,
-      );
+      expect(theme.floatingActionButtonTheme.backgroundColor, shoppedSeed);
       expect(
         IconTheme.of(tester.element(find.byIcon(Icons.add))).color,
-        accent,
+        theme.colorScheme.onPrimary,
       );
     }
   });
@@ -278,14 +265,13 @@ void main() {
       await gesture.moveTo(tester.getCenter(find.byTooltip('Close')));
       await tester.pump();
 
-      expect(closeIcon().color, theme.colorScheme.error);
+      expect(closeIcon().color, theme.colorScheme.onError);
       expect(closeIcon().color, isNot(shoppedSeed));
       expect(closeIcon().color, isNot(accent));
-      final wash = Color.alphaBlend(
-        theme.colorScheme.error.withValues(alpha: 0.18),
-        theme.colorScheme.surfaceContainer,
+      expect(
+        _contrast(theme.colorScheme.onError, theme.colorScheme.error),
+        greaterThanOrEqualTo(3),
       );
-      expect(_contrast(theme.colorScheme.error, wash), greaterThanOrEqualTo(3));
       await gesture.removePointer();
     }
   });
@@ -298,6 +284,7 @@ class _Palette {
     required this.raised,
     required this.totals,
     required this.text,
+    required this.mute,
     required this.icon,
   });
 
@@ -306,6 +293,7 @@ class _Palette {
   final Color raised;
   final Color totals;
   final Color text;
+  final Color mute;
   final Color icon;
 }
 

@@ -1,0 +1,41 @@
+name: timeit_ds
+description: TimeIt coded design system — Foundations tokens and Components.
+publish_to: "none"
+version: 0.0.1
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_symbols_icons: ^4.2960.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/brand/timeit-mark-color.png
+  fonts:
+    - family: HeptaSlab
+      fonts:
+        - asset: assets/fonts/HeptaSlab-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/HeptaSlab-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/HeptaSlab-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/HeptaSlab-Bold.ttf
+          weight: 700
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700

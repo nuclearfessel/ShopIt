@@ -262,6 +262,7 @@ void main() {
 
       // Item details sheet from the pantry.
       expect(find.text(_longName), findsOneWidget, reason: 'pantry row shown');
+      await _reveal(tester, find.text(_longName));
       await tester.tap(find.text(_longName));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: 'pantry item editor');

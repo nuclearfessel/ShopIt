@@ -126,19 +126,19 @@ void main() {
       expect(container.read(themeModeProvider), ThemeMode.dark);
       expect(shown(tester), Brightness.dark);
       expect(await loadThemeMode(), ThemeMode.dark); // remembered
-      expect(palette(tester).surface, const Color(0xFF171E1A));
-      expect(palette(tester).onSurface, const Color(0xFFFFF8EA));
-      expect(palette(tester).surfaceContainerHighest, const Color(0xFF304238));
+      expect(palette(tester).surface, const Color(0xFF0B0B0C));
+      expect(palette(tester).onSurface, const Color(0xFFF4F4F5));
+      expect(palette(tester).surfaceContainerHighest, const Color(0xFF1C1C1F));
       expect(icons(tester), iconOnDark);
-      expect(hint(tester), const Color(0xFFFFF8EA).withValues(alpha: 0.75));
+      expect(hint(tester), const Color(0xFF9A9AA3));
 
       await choose(tester, 'Light');
       expect(shown(tester), Brightness.light);
-      expect(palette(tester).surface, const Color(0xFFF8F1E7));
-      expect(palette(tester).onSurface, const Color(0xFF24342D));
-      expect(palette(tester).surfaceContainerHighest, const Color(0xFFE8D8C1));
+      expect(palette(tester).surface, const Color(0xFFF7F6F3));
+      expect(palette(tester).onSurface, const Color(0xFF161618));
+      expect(palette(tester).surfaceContainerHighest, const Color(0xFFEFEDE8));
       expect(icons(tester), iconOnLight);
-      expect(hint(tester), const Color(0xFF24342D).withValues(alpha: 0.75));
+      expect(hint(tester), const Color(0xFF6B6B76));
 
       // "Match system" follows the platform in both directions.
       await choose(tester, 'Match system');
@@ -180,18 +180,20 @@ void main() {
         return best;
       }
 
-      // Edge pixels blend with the background, so compare against the other
-      // accent rather than expecting it to be far away.
+      // Edge pixels blend with the background, so compare against the TimeIt
+      // accent rather than the other theme's icon. Light-theme icons are the
+      // same near-black as the dark surface, so that other-icon check would
+      // match the rail behind the gear.
       expect(shown(tester), Brightness.dark);
       final darkRight = await distanceFrom(iconOnDark);
       expect(darkRight, lessThan(40));
-      expect(darkRight, lessThan(await distanceFrom(iconOnLight)));
+      expect(darkRight, lessThan(await distanceFrom(shoppedSeed)));
 
       await choose(tester, 'Light');
       expect(shown(tester), Brightness.light);
       final lightRight = await distanceFrom(iconOnLight);
       expect(lightRight, lessThan(40));
-      expect(lightRight, lessThan(await distanceFrom(iconOnDark)));
+      expect(lightRight, lessThan(await distanceFrom(shoppedSeed)));
     });
 
     testWidgets('a forced theme ignores the system setting', (tester) async {

@@ -76,10 +76,8 @@ void showAppSettings(BuildContext context, {String? listId, String? listName}) {
       pageBuilder: (_, _, _) =>
           _AdaptiveSettings(listId: listId, listName: listName),
       transitionsBuilder: mobile
-          ? (_, animation, _, child) => FadeTransition(
-                opacity: animation,
-                child: child,
-              )
+          ? (_, animation, _, child) =>
+                FadeTransition(opacity: animation, child: child)
           : (_, _, _, child) => child,
     ),
   );
@@ -256,12 +254,13 @@ class SettingsDrawer extends StatelessWidget {
     );
     if (routeAnimation != null) {
       panel = SlideTransition(
-        position: Tween<Offset>(
-          begin: const Offset(1, 0),
-          end: Offset.zero,
-        ).animate(
-          CurvedAnimation(parent: routeAnimation, curve: Curves.easeOutCubic),
-        ),
+        position: Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero)
+            .animate(
+              CurvedAnimation(
+                parent: routeAnimation,
+                curve: Curves.easeOutCubic,
+              ),
+            ),
         child: panel,
       );
     }
@@ -359,11 +358,12 @@ class SettingsForm extends ConsumerWidget {
     final swipeNotifier = ref.read(swipeActionsProvider.notifier);
 
     Widget heading(String text) => Padding(
-      padding: const EdgeInsets.only(top: 4, bottom: 4),
+      padding: const EdgeInsets.only(top: 10, bottom: 8),
       child: Text(
         text.toUpperCase(),
         style: theme.textTheme.labelLarge?.copyWith(
           letterSpacing: 0.6,
+          height: 1.35,
           color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
         ),
       ),

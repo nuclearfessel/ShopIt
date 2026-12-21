@@ -50,10 +50,8 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
   @override
   void initState() {
     super.initState();
-    _searchFocus.onKeyEvent = (node, event) => cycleSearchOnArrows(
-      event,
-      _suggestions.currentState,
-    );
+    _searchFocus.onKeyEvent = (node, event) =>
+        cycleSearchOnArrows(event, _suggestions.currentState);
     _searchFocus.addListener(() {
       if (_searchFocus.hasFocus) _suggestionsOpen = true;
       if (mounted) setState(() {});
@@ -627,14 +625,14 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
             children: [
               const SyncStatusLine(),
               Padding(
-                padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
                 // A pull-down only makes sense with more than one list to pick
                 // from; with a single list just show its name.
                 child: all.length > 1
                     ? Tip(
                         'Choose a list',
                         child: ChoiceField<String>(
-                          inset: 20,
+                          inset: 0,
                           value: current.id,
                           choices: [for (final l in all) Choice(l.id, l.name)],
                           textStyle: Theme.of(context).textTheme.titleMedium,
@@ -644,10 +642,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
                     : Align(
                         alignment: Alignment.centerLeft,
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 12,
-                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 12),
                           child: Text(
                             current.name,
                             overflow: TextOverflow.ellipsis,
@@ -657,7 +652,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
                       ),
               ),
               Padding(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(16),
                 child: Shortcuts(
                   shortcuts: desktopSearchKeys
                       ? <ShortcutActivator, Intent>{
@@ -966,7 +961,7 @@ class _CartSection extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8),
       minimumSize: const Size(0, 32),
       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      textStyle: theme.textTheme.labelMedium,
+      textStyle: theme.textTheme.labelSmall,
     );
     // A Material (not a coloured Container) so the items' tap ripples show.
     return Padding(
@@ -977,7 +972,7 @@ class _CartSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 6, 8, 2),
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 2),
               child: LayoutBuilder(
                 builder: (context, box) {
                   final narrow = box.maxWidth < 360;
@@ -1016,49 +1011,63 @@ class _CartSection extends StatelessWidget {
                         ),
                       ),
                       ?stock,
-                      if (narrow) ...[
-                        IconButton(
-                          tooltip: 'Uncheck all',
-                          visualDensity: compact,
-                          iconSize: 20,
-                          icon: const KeylineIcon(KeylineIcons.listX),
-                          onPressed: onUncheckAll,
-                        ),
-                        IconButton(
-                          tooltip: 'Delete all',
-                          visualDensity: compact,
-                          iconSize: 20,
-                          icon: const KeylineIcon(KeylineIcons.bin2),
-                          onPressed: onDeleteAll,
-                        ),
-                      ] else ...[
-                        const SizedBox(width: 4),
-                        Tip(
-                          'Put everything in your cart back on the list',
-                          child: TextButton.icon(
-                            style: small,
-                            onPressed: onUncheckAll,
-                            icon: const KeylineIcon(
-                              KeylineIcons.listX,
-                              size: 16,
+                      Flexible(
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerRight,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (narrow) ...[
+                                  IconButton(
+                                    tooltip: 'Uncheck all',
+                                    visualDensity: compact,
+                                    iconSize: 20,
+                                    icon: const KeylineIcon(KeylineIcons.listX),
+                                    onPressed: onUncheckAll,
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Delete all',
+                                    visualDensity: compact,
+                                    iconSize: 20,
+                                    icon: const KeylineIcon(KeylineIcons.bin2),
+                                    onPressed: onDeleteAll,
+                                  ),
+                                ] else ...[
+                                  const SizedBox(width: 4),
+                                  Tip(
+                                    'Put everything in your cart back on the list',
+                                    child: TextButton.icon(
+                                      style: small,
+                                      onPressed: onUncheckAll,
+                                      icon: const KeylineIcon(
+                                        KeylineIcons.listX,
+                                        size: 16,
+                                      ),
+                                      label: const Text('Uncheck all'),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Tip(
+                                    'Delete everything in your cart',
+                                    child: TextButton.icon(
+                                      style: small,
+                                      onPressed: onDeleteAll,
+                                      icon: const KeylineIcon(
+                                        KeylineIcons.bin2,
+                                        size: 16,
+                                      ),
+                                      label: const Text('Delete all'),
+                                    ),
+                                  ),
+                                ],
+                              ],
                             ),
-                            label: const Text('Uncheck all'),
                           ),
                         ),
-                        const SizedBox(width: 4),
-                        Tip(
-                          'Delete everything in your cart',
-                          child: TextButton.icon(
-                            style: small,
-                            onPressed: onDeleteAll,
-                            icon: const KeylineIcon(
-                              KeylineIcons.bin2,
-                              size: 16,
-                            ),
-                            label: const Text('Delete all'),
-                          ),
-                        ),
-                      ],
+                      ),
                     ],
                   );
                 },
@@ -1213,10 +1222,16 @@ class _ItemTile extends StatelessWidget {
       );
       final box = Checkbox(
         value: item.checked,
+        visualDensity: VisualDensity.compact,
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
         onChanged: (v) => db.setChecked(item.id, v ?? false),
       );
       return ListTile(
         onTap: () => _edit(context),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: categoryHeaderInset,
+        ),
+        horizontalTitleGap: 12,
         leading: tips
             ? Tip(
                 item.checked ? 'Move back to the list' : 'Put in your cart',
@@ -1224,7 +1239,9 @@ class _ItemTile extends StatelessWidget {
                 child: box,
               )
             : box,
-        title: tips ? Tip('Edit item', triggerMode: tipMode, child: name) : name,
+        title: tips
+            ? Tip('Edit item', triggerMode: tipMode, child: name)
+            : name,
         subtitle: (details.isEmpty && item.note.isEmpty)
             ? null
             : Column(
@@ -1359,7 +1376,23 @@ class _TotalBar extends StatelessWidget {
     final rulesName = ctx == null || ctx.rules.id == 'everything'
         ? 'this rate'
         : '${ctx.rules.title} rules';
-    final bold = theme.textTheme.titleSmall;
+    // Mobile totals are 12px, two points up from the previous 10. Desktop
+    // stays 12. Keep the 14px line box so padding and the vertical slots
+    // stay put; the smaller type opens the gap on its own.
+    final platform = theme.platform;
+    final mobile =
+        platform == TargetPlatform.android || platform == TargetPlatform.iOS;
+    final previous = theme.textTheme.titleSmall?.copyWith(fontSize: 14);
+    const mobileTotalsSize = 12.0;
+    const desktopTotalsSize = 12.0;
+    final fontSize = mobile ? mobileTotalsSize : desktopTotalsSize;
+    final lineBox = previous == null
+        ? null
+        : previous.fontSize! * (previous.height ?? 1);
+    final bold = previous?.copyWith(
+      fontSize: fontSize,
+      height: lineBox == null ? previous.height : lineBox / fontSize,
+    );
     return Material(
       // Totals tone: distinct from the navigation (surfaceContainer)
       // and the cart panel (surfaceContainerHigh).

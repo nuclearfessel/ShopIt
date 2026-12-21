@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' hide Category;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -20,7 +21,7 @@ void main() {
 
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
-    await _loadRoboto();
+    await _loadTimeItFonts();
   });
 
   testWidgets('capture readme screenshots', (tester) async {
@@ -50,8 +51,10 @@ void main() {
       required double width,
       required double height,
       required bool scan,
+      required TargetPlatform platform,
     }) async {
       debugPlatformScansBarcodes = scan;
+      debugDefaultTargetPlatformOverride = platform;
       final key = GlobalKey();
       await pumpShopped(
         tester,
@@ -90,21 +93,42 @@ void main() {
       expect(file.lengthSync(), greaterThan(20000));
     }
 
-    await shot(name: 'windows.png', width: 1200, height: 760, scan: false);
-    await shot(name: 'android.png', width: 412, height: 915, scan: true);
+    await shot(
+      name: 'windows.png',
+      width: 1200,
+      height: 760,
+      scan: false,
+      platform: TargetPlatform.windows,
+    );
+    await shot(
+      name: 'android.png',
+      width: 412,
+      height: 915,
+      scan: true,
+      platform: TargetPlatform.android,
+    );
     debugPlatformScansBarcodes = null;
+    debugDefaultTargetPlatformOverride = null;
   });
 }
 
-Future<void> _loadRoboto() async {
+Future<void> _loadTimeItFonts() async {
   Future<ByteData> font(String path) async {
     final bytes = await File(path).readAsBytes();
     return ByteData.sublistView(Uint8List.fromList(bytes));
   }
 
-  final loader = FontLoader('Roboto')
-    ..addFont(font('assets/fonts/roboto-regular.ttf'))
-    ..addFont(font('assets/fonts/roboto-medium.ttf'))
-    ..addFont(font('assets/fonts/roboto-bold.ttf'));
-  await loader.load();
+  const root = 'packages/timeit_ds/assets/fonts';
+  final display = FontLoader('packages/timeit_ds/HeptaSlab')
+    ..addFont(font('$root/HeptaSlab-Regular.ttf'))
+    ..addFont(font('$root/HeptaSlab-Medium.ttf'))
+    ..addFont(font('$root/HeptaSlab-SemiBold.ttf'))
+    ..addFont(font('$root/HeptaSlab-Bold.ttf'));
+  final body = FontLoader('packages/timeit_ds/PlusJakartaSans')
+    ..addFont(font('$root/PlusJakartaSans-Regular.ttf'))
+    ..addFont(font('$root/PlusJakartaSans-Medium.ttf'))
+    ..addFont(font('$root/PlusJakartaSans-SemiBold.ttf'))
+    ..addFont(font('$root/PlusJakartaSans-Bold.ttf'));
+  await display.load();
+  await body.load();
 }

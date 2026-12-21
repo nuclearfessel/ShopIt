@@ -270,15 +270,15 @@ class _GuideBody extends StatelessWidget {
             children: [
               for (final block in document.intro) _GuideBlockView(block),
               for (final section in document.sections) ...[
-                const SizedBox(height: 20),
+                const SizedBox(height: 28),
                 KeyedSubtree(
                   key: keys[section.id],
                   child: Text(
                     section.title,
-                    style: Theme.of(context).textTheme.headlineSmall,
+                    style: Theme.of(context).textTheme.headlineMedium,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
                 for (final block in section.blocks) _GuideBlockView(block),
               ],
             ],
@@ -380,23 +380,23 @@ class _GuideBlockView extends StatelessWidget {
     switch (block.kind) {
       case GuideBlockKind.subhead:
         return Padding(
-          padding: const EdgeInsets.only(top: 16, bottom: 6),
+          padding: const EdgeInsets.only(top: 20, bottom: 10),
           child: Text(block.text, style: theme.textTheme.titleMedium),
         );
       case GuideBlockKind.body:
         return Padding(
-          padding: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.only(bottom: 14),
           child: _GuideRichText(block.text),
         );
       case GuideBlockKind.numbered:
         return Padding(
-          padding: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.only(bottom: 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (var i = 0; i < block.items.length; i++)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
+                  padding: const EdgeInsets.only(bottom: 10),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -410,13 +410,13 @@ class _GuideBlockView extends StatelessWidget {
         );
       case GuideBlockKind.bullets:
         return Padding(
-          padding: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.only(bottom: 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (final item in block.items)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
+                  padding: const EdgeInsets.only(bottom: 10),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -498,7 +498,12 @@ class _GuideRichText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text.rich(TextSpan(children: guideInlineSpans(context, source)));
+    return Text.rich(
+      TextSpan(
+        style: Theme.of(context).textTheme.bodyMedium,
+        children: guideInlineSpans(context, source),
+      ),
+    );
   }
 }
 

@@ -158,7 +158,7 @@ class CatalogSuggestionsState extends ConsumerState<CatalogSuggestions> {
         ),
       ),
       child: Card(
-        margin: const EdgeInsets.symmetric(horizontal: 12),
+        margin: const EdgeInsets.symmetric(horizontal: 16),
         child: ListView(
           shrinkWrap: true,
           children: [
@@ -278,19 +278,22 @@ class CatalogSuggestionsState extends ConsumerState<CatalogSuggestions> {
       key: rowKey,
       selected: selected,
       selectedTileColor: selectedColor,
-      dense: true,
-      visualDensity: VisualDensity.compact,
       contentPadding: EdgeInsets.only(left: row.indent ? 36 : 16, right: 16),
       title: Tip(
         row.tip,
         child: Text(
           row.title,
+          overflow: TextOverflow.ellipsis,
           style: row.strong
               ? const TextStyle(fontWeight: FontWeight.w600)
               : null,
         ),
       ),
-      trailing: Text(row.trailing, style: trailingStyle),
+      trailing: Text(
+        row.trailing,
+        overflow: TextOverflow.ellipsis,
+        style: trailingStyle,
+      ),
       onTap: row.onTap,
     );
   }

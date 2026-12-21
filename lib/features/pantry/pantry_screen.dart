@@ -288,12 +288,13 @@ class _PantryBody extends ConsumerWidget {
         children: [
           const SyncStatusLine(),
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
             // A pull-down only when there is more than one list to pick from.
             child: lists.length > 1
                 ? Tip(
                     'Choose a pantry list',
                     child: ChoiceField<String>(
+                      inset: 0,
                       value: current.id,
                       choices: [for (final l in lists) Choice(l.id, l.name)],
                       textStyle: Theme.of(context).textTheme.titleMedium,
@@ -303,10 +304,7 @@ class _PantryBody extends ConsumerWidget {
                 : Align(
                     alignment: Alignment.centerLeft,
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 12,
-                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
                       child: Text(
                         current.name,
                         overflow: TextOverflow.ellipsis,
@@ -347,7 +345,7 @@ class _PantryBody extends ConsumerWidget {
                   children: [
                     if (useSoon.isNotEmpty)
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                         child: Material(
                           color: Theme.of(context)
                               .colorScheme
@@ -604,7 +602,7 @@ class _PantryTile extends StatelessWidget {
                   style: SegmentedButton.styleFrom(
                     visualDensity: VisualDensity.compact,
                     padding: const EdgeInsets.symmetric(horizontal: 10),
-                    textStyle: theme.textTheme.labelMedium,
+                    textStyle: theme.textTheme.labelSmall,
                   ),
                   segments: const [
                     ButtonSegment(
@@ -655,8 +653,13 @@ class _PantryTile extends StatelessWidget {
           return InkWell(
             onTap: () => _edit(context),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: box.maxWidth < 380
+              padding: const EdgeInsets.fromLTRB(
+                categoryLabelInset,
+                8,
+                16,
+                8,
+              ),
+              child: box.maxWidth < 460
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [

@@ -58,6 +58,8 @@ dependencies:
   url_launcher: ^6.3.3
   qr: ^4.0.0
   desktop_multi_window: ^0.3.1
+  timeit_ds:
+    path: packages/timeit_ds
 dev_dependencies:
   flutter_test:
     sdk: flutter

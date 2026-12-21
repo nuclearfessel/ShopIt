@@ -37,6 +37,12 @@ The software is provided "as is", without warranty of any kind.
 Roboto
 The Roboto font is licensed under the Apache License, Version 2.0. The license text is in assets/fonts/roboto_license.txt.
 
+Hepta Slab
+The Hepta Slab font is licensed under the SIL Open Font License, Version 1.1.
+
+Plus Jakarta Sans
+The Plus Jakarta Sans font is licensed under the SIL Open Font License, Version 1.1.
+
 Open Food Facts
 Product names looked up from a barcode come from Open Food Facts (https://world.openfoodfacts.org). That database is under the Open Database License. Product data is separate from Shopped's MIT license. Credit: Open Food Facts contributors.
 

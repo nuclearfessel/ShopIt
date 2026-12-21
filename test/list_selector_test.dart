@@ -13,7 +13,7 @@ void main() {
     // Left-aligned with the search field below it, not floating in the middle.
     final nameLeft = tester.getTopLeft(find.text('Grocery list')).dx;
     final fieldLeft = tester.getTopLeft(find.byType(TextField)).dx;
-    expect(nameLeft, closeTo(fieldLeft + 12, 16));
+    expect(nameLeft, closeTo(fieldLeft, 1));
   });
 
   testWidgets('one list at a narrow width too', (tester) async {

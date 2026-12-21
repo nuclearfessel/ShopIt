@@ -3,6 +3,7 @@ import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:timeit_ds/timeit_ds.dart';
 
 import '../data/providers.dart';
 import 'desktop_shortcuts.dart';
@@ -47,125 +48,111 @@ GoRouter _createRouter() => GoRouter(
   ],
 );
 
-/// Original Tangerine. Material 3 builds primary, secondary, outline, and
-/// error from this seed; the surfaces below replace the generated ones.
-const shoppedSeed = Color(0xFFEF7008);
+/// TimeIt accent vermilion. Kept as [shoppedSeed] so existing call sites
+/// still resolve a single brand fill.
+const shoppedSeed = Color(0xFFAF4D00);
 
-/// Icons on neutral surfaces: deeper tangerine on light, gold on dark.
-const iconOnDark = Color(0xFFFEC256);
-const iconOnLight = Color(0xFFA8430A);
-
-const _lightBackground = Color(0xFFF8F1E7);
-const _lightCards = Color(0xFFF1E7D8);
-const _lightRaised = Color(0xFFFFF8EA);
-const _lightTotals = Color(0xFFE8D8C1);
-const _lightText = Color(0xFF24342D);
-
-const _darkBackground = Color(0xFF171E1A);
-const _darkCards = Color(0xFF202B25);
-const _darkRaised = Color(0xFF26372F);
-const _darkTotals = Color(0xFF304238);
-const _darkText = Color(0xFFFFF8EA);
-
-/// Placeholders such as "0.00" tell the user what to type, so they are not
-/// the 40% used for disabled content. 75% is the lightest step that stays
-/// at least 4.5:1 on every surface in the palette. Resting labels are a
-/// step stronger, and a floating label uses the full text color.
-const _hintOpacity = 0.75;
-const _labelOpacity = 0.85;
+/// Icons on TimeIt surfaces: near-black on light, near-white on dark.
+const iconOnDark = Color(0xFFF4F4F5);
+const iconOnLight = Color(0xFF161618);
 
 ThemeData shoppedTheme(Brightness brightness) {
-  final dark = brightness == Brightness.dark;
-  final icon = dark ? iconOnDark : iconOnLight;
-  final scheme =
-      ColorScheme.fromSeed(
-        seedColor: shoppedSeed,
-        brightness: brightness,
-      ).copyWith(
-        surface: dark ? _darkBackground : _lightBackground,
-        onSurface: dark ? _darkText : _lightText,
-        // Keep elevation from washing the fixed surfaces with the orange seed.
-        surfaceTint: Colors.transparent,
-        surfaceContainerLowest: dark ? _darkBackground : _lightBackground,
-        surfaceContainerLow: dark ? _darkCards : _lightCards,
-        surfaceContainer: dark ? _darkCards : _lightCards,
-        surfaceContainerHigh: dark ? _darkRaised : _lightRaised,
-        // Totals bar. Separate from navigation (surfaceContainer) and the
-        // cart panel (surfaceContainerHigh).
-        surfaceContainerHighest: dark ? _darkTotals : _lightTotals,
-      );
-  final base = ThemeData(
-    colorScheme: scheme,
-    scaffoldBackgroundColor: scheme.surface,
-    useMaterial3: true,
-    // Bundled Roboto: the same clean sans-serif everywhere, not Windows' font.
-    fontFamily: 'Roboto',
+  final colors = TimeItColorSemantic.of(brightness);
+  final icon = brightness == Brightness.dark ? iconOnDark : iconOnLight;
+  final base = TimeItTheme.of(brightness);
+  final scheme = base.colorScheme.copyWith(
+    primary: colors.accent,
+    onPrimary: colors.onAccent,
+    secondary: colors.accent,
+    onSecondary: colors.onAccent,
+    error: colors.error,
+    onError: colors.onAccent,
+    surface: colors.bg,
+    onSurface: colors.fg,
+    outline: colors.line,
+    outlineVariant: colors.line,
+    surfaceTint: Colors.transparent,
+    surfaceContainerLowest: colors.bg,
+    surfaceContainerLow: colors.surface,
+    surfaceContainer: colors.surfaceElevated,
+    surfaceContainerHigh: colors.surface,
+    // Totals bar. Separate from navigation (surfaceContainer) and the
+    // cart panel (surfaceContainerHigh).
+    surfaceContainerHighest: colors.surfaceElevated,
+    secondaryContainer: colors.surfaceElevated,
+    onSecondaryContainer: colors.accent,
   );
 
   IconThemeData iconFor(Set<WidgetState> states) {
     if (states.contains(WidgetState.disabled)) {
-      return IconThemeData(color: icon.withValues(alpha: 0.4));
+      return IconThemeData(color: colors.mute, size: TimeItSize.iconNav);
     }
-    // The selected pill is a generated fill, so its icon uses that fill's
-    // own foreground. Unselected icons sit on the neutral navigation surface.
     if (states.contains(WidgetState.selected)) {
-      return IconThemeData(color: scheme.onSecondaryContainer);
+      return IconThemeData(color: colors.accent, size: TimeItSize.iconNav);
     }
-    return IconThemeData(color: icon);
+    return IconThemeData(color: icon, size: TimeItSize.iconNav);
+  }
+
+  TextStyle navLabel(Set<WidgetState> states) {
+    final selected = states.contains(WidgetState.selected);
+    return TimeItTypography.nav.copyWith(
+      color: selected ? colors.accent : icon,
+    );
   }
 
   return base.copyWith(
-    inputDecorationTheme: InputDecorationTheme(
-      hintStyle: TextStyle(
-        fontSize: 14,
-        color: scheme.onSurface.withValues(alpha: _hintOpacity),
-      ),
-      labelStyle: TextStyle(
-        fontSize: 14,
-        color: scheme.onSurface.withValues(alpha: _labelOpacity),
-      ),
-      floatingLabelStyle: TextStyle(fontSize: 12, color: scheme.onSurface),
-    ),
-    appBarTheme: AppBarTheme(
-      backgroundColor: scheme.surface,
-      foregroundColor: scheme.onSurface,
+    colorScheme: scheme,
+    scaffoldBackgroundColor: colors.bg,
+    appBarTheme: base.appBarTheme.copyWith(
+      backgroundColor: colors.bg,
+      foregroundColor: colors.fg,
       surfaceTintColor: Colors.transparent,
       // Titles sit 16px from the left. An action button's drawn shape is
       // 40px inside a 48px tap target, so 12px of bar padding puts that
       // shape 16px from the right edge.
       actionsPadding: const EdgeInsets.only(right: 12),
-      iconTheme: IconThemeData(color: icon),
-      actionsIconTheme: IconThemeData(color: icon),
+      iconTheme: IconThemeData(color: icon, size: TimeItSize.icon),
+      actionsIconTheme: IconThemeData(color: icon, size: TimeItSize.icon),
     ),
-    cardTheme: CardThemeData(
-      color: scheme.surfaceContainerLow,
+    cardTheme: base.cardTheme.copyWith(
+      color: colors.surface,
       surfaceTintColor: Colors.transparent,
     ),
-    dialogTheme: DialogThemeData(
-      backgroundColor: scheme.surfaceContainerHigh,
+    dialogTheme: base.dialogTheme.copyWith(
+      backgroundColor: colors.surface,
       surfaceTintColor: Colors.transparent,
     ),
     iconTheme: base.iconTheme.copyWith(color: icon),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(
         foregroundColor: icon,
-        disabledForegroundColor: icon.withValues(alpha: 0.4),
+        disabledForegroundColor: colors.mute,
       ),
     ),
-    floatingActionButtonTheme: FloatingActionButtonThemeData(
-      foregroundColor: icon,
-      backgroundColor: scheme.surfaceContainerHigh,
-    ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: scheme.surfaceContainer,
-      indicatorColor: scheme.secondaryContainer,
+      backgroundColor: colors.surface,
+      indicatorColor: colors.surfaceElevated,
       iconTheme: WidgetStateProperty.resolveWith(iconFor),
+      labelTextStyle: WidgetStateProperty.resolveWith(navLabel),
     ),
     navigationRailTheme: NavigationRailThemeData(
-      backgroundColor: scheme.surfaceContainer,
-      indicatorColor: scheme.secondaryContainer,
-      selectedIconTheme: IconThemeData(color: scheme.onSecondaryContainer),
-      unselectedIconTheme: IconThemeData(color: icon),
+      backgroundColor: colors.surface,
+      indicatorColor: colors.surfaceElevated,
+      selectedIconTheme: IconThemeData(
+        color: colors.accent,
+        size: TimeItSize.iconNav,
+      ),
+      unselectedIconTheme: IconThemeData(color: icon, size: TimeItSize.iconNav),
+      selectedLabelTextStyle: TimeItTypography.nav.copyWith(
+        color: colors.accent,
+      ),
+      unselectedLabelTextStyle: TimeItTypography.nav.copyWith(color: icon),
+    ),
+    listTileTheme: base.listTileTheme.copyWith(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+      minVerticalPadding: 10,
+      titleTextStyle: TimeItTypography.body.copyWith(color: colors.fg),
+      subtitleTextStyle: TimeItTypography.subtitle.copyWith(color: colors.mute),
     ),
   );
 }
@@ -372,7 +359,11 @@ class _SettingsRailButton extends StatelessWidget {
                 child: Center(
                   child: Tip(
                     'Settings',
-                    child: KeylineIcon(KeylineIcons.settings, color: color),
+                    child: KeylineIcon(
+                      KeylineIcons.settings,
+                      color: color,
+                      size: TimeItSize.iconNav,
+                    ),
                   ),
                 ),
               ),

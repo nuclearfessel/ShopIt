@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -18,13 +19,13 @@ final _shotTime = DateTime(2026, 1, 1);
 /// One-shot: `flutter test tool/capture_guide_images.dart`
 ///
 /// Writes the icons and screens used by docs/usage.md. Icons match the app
-/// dark theme: gold accent on a transparent background.
+/// dark theme: TimeIt vermilion on a transparent background.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
-    await _loadRoboto();
+    await _loadTimeItFonts();
   });
 
   testWidgets('capture guide icons and screens', (tester) async {
@@ -81,6 +82,7 @@ void main() {
       ),
     ];
 
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
     final searchKey = GlobalKey();
     await pumpShopped(
       tester,
@@ -150,6 +152,7 @@ void main() {
       await _boundaryPng(tester, pantryKey),
     );
 
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
     final pantryAddKey = GlobalKey();
     await pumpShopped(
       tester,
@@ -237,6 +240,7 @@ void main() {
       ),
     ];
 
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
     final recipesKey = GlobalKey();
     await pumpShopped(
       tester,
@@ -257,6 +261,7 @@ void main() {
       await _boundaryPng(tester, recipesKey),
     );
 
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
     final recipeEditKey = GlobalKey();
     await pumpShopped(
       tester,
@@ -278,6 +283,7 @@ void main() {
       File('${shotDir.path}/recipe-edit.png'),
       await _boundaryPng(tester, recipeEditKey),
     );
+    debugDefaultTargetPlatformOverride = null;
   });
 }
 
@@ -329,15 +335,23 @@ Future<void> _write(WidgetTester tester, File file, Uint8List bytes) async {
   expect(file.lengthSync(), greaterThan(200));
 }
 
-Future<void> _loadRoboto() async {
+Future<void> _loadTimeItFonts() async {
   Future<ByteData> font(String path) async {
     final bytes = await File(path).readAsBytes();
     return ByteData.sublistView(Uint8List.fromList(bytes));
   }
 
-  final loader = FontLoader('Roboto')
-    ..addFont(font('assets/fonts/roboto-regular.ttf'))
-    ..addFont(font('assets/fonts/roboto-medium.ttf'))
-    ..addFont(font('assets/fonts/roboto-bold.ttf'));
-  await loader.load();
+  const root = 'packages/timeit_ds/assets/fonts';
+  final display = FontLoader('packages/timeit_ds/HeptaSlab')
+    ..addFont(font('$root/HeptaSlab-Regular.ttf'))
+    ..addFont(font('$root/HeptaSlab-Medium.ttf'))
+    ..addFont(font('$root/HeptaSlab-SemiBold.ttf'))
+    ..addFont(font('$root/HeptaSlab-Bold.ttf'));
+  final body = FontLoader('packages/timeit_ds/PlusJakartaSans')
+    ..addFont(font('$root/PlusJakartaSans-Regular.ttf'))
+    ..addFont(font('$root/PlusJakartaSans-Medium.ttf'))
+    ..addFont(font('$root/PlusJakartaSans-SemiBold.ttf'))
+    ..addFont(font('$root/PlusJakartaSans-Bold.ttf'));
+  await display.load();
+  await body.load();
 }
