@@ -59,7 +59,7 @@ void main() {
     await _showAbout(tester);
     await _tapSource(tester);
 
-    expect(launcher.urls, ['https://nuclearfessel.github.io/Shopped/']);
+    expect(launcher.urls, ['https://nuclearfessel.github.io/ShopIt/']);
     expect(find.byType(AlertDialog), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -78,14 +78,14 @@ void main() {
         await _showAbout(tester);
         await _tapSource(tester);
 
-        expect(launcher.urls, ['https://nuclearfessel.github.io/Shopped/']);
+        expect(launcher.urls, ['https://nuclearfessel.github.io/ShopIt/']);
         expect(find.byType(AlertDialog), findsOneWidget);
         expect(find.text("Couldn't open ShopIt site"), findsOneWidget);
         expect(
           find.text(
             "ShopIt couldn't open the site link. "
             'Open this address in your browser instead:\n\n'
-            'https://nuclearfessel.github.io/Shopped/',
+            'https://nuclearfessel.github.io/ShopIt/',
           ),
           findsOneWidget,
         );
@@ -121,7 +121,7 @@ void main() {
       await _showAbout(tester);
       await _tapSource(tester);
       expect(find.byType(AlertDialog), findsNothing);
-      expect(launcher.urls, ['https://nuclearfessel.github.io/Shopped/']);
+      expect(launcher.urls, ['https://nuclearfessel.github.io/ShopIt/']);
 
       await tester.pumpWidget(const MaterialApp(home: SizedBox()));
       if (throwsPlatformException) {

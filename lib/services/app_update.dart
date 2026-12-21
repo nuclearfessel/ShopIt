@@ -5,11 +5,11 @@ import 'package:http/http.dart' as http;
 
 /// GitHub Releases endpoint for the latest ShopIt tag and assets.
 const shoppedLatestReleaseUrl =
-    'https://api.github.com/repos/nuclearfessel/Shopped/releases/latest';
+    'https://api.github.com/repos/nuclearfessel/ShopIt/releases/latest';
 
 /// Product download section when no platform asset matches.
 const shoppedDownloadPageUrl =
-    'https://nuclearfessel.github.io/Shopped/#download';
+    'https://nuclearfessel.github.io/ShopIt/#download';
 
 /// Result of a manual "Check for updates" against GitHub Releases.
 sealed class AppUpdateCheck {
@@ -130,7 +130,7 @@ Future<AppUpdateCheck> checkForAppUpdate({
           headers: {
             'Accept': 'application/vnd.github+json',
             'User-Agent':
-                'ShopIt/1.0 (https://github.com/nuclearfessel/Shopped)',
+                'ShopIt/1.0 (https://github.com/nuclearfessel/ShopIt)',
           },
         )
         .timeout(const Duration(seconds: 15));

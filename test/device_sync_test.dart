@@ -556,7 +556,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.text('https://nuclearfessel.github.io/Shopped/'),
+      find.text('https://nuclearfessel.github.io/ShopIt/'),
       findsOneWidget,
     );
     expect(find.widgetWithText(AlertDialog, 'About'), findsNothing);

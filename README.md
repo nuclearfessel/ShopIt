@@ -25,11 +25,11 @@ ShopIt: the shopping list app you need. ShopIt is an open source shopping, pantr
 
 | Platform | Package |
 | --- | --- |
-| Windows | [ShopIt-Setup-1.3.2.exe](https://github.com/nuclearfessel/Shopped/releases/download/v1.3.2/ShopIt-Setup-1.3.2.exe) |
-| Android | [ShopIt-1.3.2.apk](https://github.com/nuclearfessel/Shopped/releases/download/v1.3.2/ShopIt-1.3.2.apk) |
-| Mac | [ShopIt-1.3.2-macos.zip](https://github.com/nuclearfessel/Shopped/releases/download/v1.3.2/ShopIt-1.3.2-macos.zip) |
+| Windows | [ShopIt-Setup-1.3.2.exe](https://github.com/nuclearfessel/ShopIt/releases/download/v1.3.2/ShopIt-Setup-1.3.2.exe) |
+| Android | [ShopIt-1.3.2.apk](https://github.com/nuclearfessel/ShopIt/releases/download/v1.3.2/ShopIt-1.3.2.apk) |
+| Mac | [ShopIt-1.3.2-macos.zip](https://github.com/nuclearfessel/ShopIt/releases/download/v1.3.2/ShopIt-1.3.2-macos.zip) |
 
-On Windows, run the installer — it overrides the same version in place, or replaces a previous version. When ShopIt is already installed, Setup asks whether to keep lists and/or settings. On Android, allow installs from the APK, or use the adb helpers in the android zip (they ask the same keep/clear questions). On a Mac, unzip and run **Install-ShopIt.command**, or open ShopIt.app — the command asks what to keep when replacing an install. iPhone and iPad installs go through TestFlight once an Apple Developer account is connected; a signed-device helper zip is also on the release and can keep everything or clear everything when replacing. Older packages stay in [Releases](https://github.com/nuclearfessel/Shopped/releases) until a newer build replaces them; only the three newest releases are kept. Each release bumps the patch (`1.0.0` → `1.0.1` … `1.0.9` → `1.1.0`, and so on through `9.9.9` → `10.0.0`).
+On Windows, run the installer — it overrides the same version in place, or replaces a previous version. When ShopIt is already installed, Setup asks whether to keep lists and/or settings. On Android, allow installs from the APK, or use the adb helpers in the android zip (they ask the same keep/clear questions). On a Mac, unzip and run **Install-ShopIt.command**, or open ShopIt.app — the command asks what to keep when replacing an install. iPhone and iPad installs go through TestFlight once an Apple Developer account is connected; a signed-device helper zip is also on the release and can keep everything or clear everything when replacing. Older packages stay in [Releases](https://github.com/nuclearfessel/ShopIt/releases) until a newer build replaces them; only the three newest releases are kept. Each release bumps the patch (`1.0.0` → `1.0.1` … `1.0.9` → `1.1.0`, and so on through `9.9.9` → `10.0.0`).
 
 ## Uninstall
 
@@ -57,7 +57,7 @@ On Android and iOS, removing the app clears its sandbox. ShopIt does not back li
 - **Swipe** — in Settings, set phone and desktop swipe left and right separately to check or delete. On pantry items, check switches Low and Full.
 - **Sync** — share lists after you type the same household code on both devices, or scan the QR code shown on Windows or Mac. The code is the key and is not sent over the network. Creating, joining, or scanning the code turns Share on this Wi-Fi on, including on Windows. Wi-Fi sync and internet sync both send an encrypted copy of lists, tax rates, history, categories, recipes, and saved catalog names. Items added on any device are added to the others. Checking an item moves it to the cart everywhere. Deleting an item removes it everywhere. Share lists shows the last Wi-Fi sync and the last cloud sync separately. While lists are shared, Shopping and Pantry show one line: synced just now, waiting to sync, or the short error. [Privacy](docs/privacy.md) says what leaves the device.
 
-When the shortest side of the window is under 600, Shopping, Pantry, Recipes, and Settings sit in the bottom bar, and Settings is a full page. That is a phone: an Android phone or an iPhone stays in portrait. A larger window uses the side rail. Settings is a dialog when that window is at least 700 pixels wide, and a full page when it is narrower. Changing the size switches Settings while it is open. Tablets, Windows, and Mac can rotate or be resized. Close the page with the X or with Done. On Windows, **Ctrl+,** opens Settings; on Mac, **Command+,** does. Settings covers appearance, tax, lists, swipe, sharing, and About. **Shopping and pantry**, under Lists, is off until you turn it on. The walkthrough in [Using ShopIt](https://nuclearfessel.github.io/Shopped/guide.html) shows each button next to the step that uses it. In the app, **Settings → About → User guide** opens that same walkthrough. Scanning a barcode is on Android and iOS, including tablets. Windows and Mac do not show it. A name scanned on a phone still appears on the computer through sync.
+When the shortest side of the window is under 600, Shopping, Pantry, Recipes, and Settings sit in the bottom bar, and Settings is a full page. That is a phone: an Android phone or an iPhone stays in portrait. A larger window uses the side rail. Settings is a dialog when that window is at least 700 pixels wide, and a full page when it is narrower. Changing the size switches Settings while it is open. Tablets, Windows, and Mac can rotate or be resized. Close the page with the X or with Done. On Windows, **Ctrl+,** opens Settings; on Mac, **Command+,** does. Settings covers appearance, tax, lists, swipe, sharing, and About. **Shopping and pantry**, under Lists, is off until you turn it on. The walkthrough in [Using ShopIt](https://nuclearfessel.github.io/ShopIt/guide.html) shows each button next to the step that uses it. In the app, **Settings → About → User guide** opens that same walkthrough. Scanning a barcode is on Android and iOS, including tablets. Windows and Mac do not show it. A name scanned on a phone still appears on the computer through sync.
 
 ## Sync
 
@@ -76,7 +76,7 @@ While sharing is on, Shopping and Pantry show that same result in one line under
 
 ## Docs
 
-Full walkthrough: [Using ShopIt](https://nuclearfessel.github.io/Shopped/guide.html) ([source](docs/usage.md)). The same guide is in the app under **Settings → About → User guide**.
+Full walkthrough: [Using ShopIt](https://nuclearfessel.github.io/ShopIt/guide.html) ([source](docs/usage.md)). The same guide is in the app under **Settings → About → User guide**.
 
 ## License
 

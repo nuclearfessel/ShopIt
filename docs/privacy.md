@@ -32,4 +32,4 @@ ShopIt does not show ads and does not include an analytics service.
 
 Delete lists in the app. Leave cloud sync while online to delete this device's stored snapshot. Nominatim, ZipTax, and Open Food Facts receive one-time requests. ShopIt cannot delete those requests afterward.
 
-Source code: https://github.com/nuclearfessel/Shopped
+Source code: https://github.com/nuclearfessel/ShopIt

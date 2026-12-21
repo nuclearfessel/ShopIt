@@ -9,7 +9,7 @@ import '../../ui/tip.dart';
 import '../guide/guide_window.dart';
 import 'legal_copy.dart';
 
-const shoppedSiteUrl = 'https://nuclearfessel.github.io/Shopped/';
+const shoppedSiteUrl = 'https://nuclearfessel.github.io/ShopIt/';
 
 /// The About block at the bottom of Settings, on every platform.
 class AboutSection extends StatefulWidget {

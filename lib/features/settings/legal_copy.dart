@@ -18,7 +18,7 @@ ShopIt does not show ads and does not include an analytics service.
 
 Delete lists in the app. Nominatim, ZipTax, and Open Food Facts receive one-time requests. ShopIt cannot delete those requests afterward.
 
-Source code: https://github.com/nuclearfessel/Shopped
+Source code: https://github.com/nuclearfessel/ShopIt
 ''';
 
 /// Licenses for ShopIt and the third-party pieces shipped with it.

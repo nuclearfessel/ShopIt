@@ -12,22 +12,22 @@ README_FIXTURE = """## Download
 
 | Platform | Package |
 | --- | --- |
-| Windows | [ShopIt-Setup-1.0.1.exe](https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/ShopIt-Setup-1.0.1.exe) |
-| Android | [ShopIt-1.0.1.apk](https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/ShopIt-1.0.1.apk) |
-| Mac | [ShopIt-1.0.1-macos.zip](https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/ShopIt-1.0.1-macos.zip) |
+| Windows | [ShopIt-Setup-1.0.1.exe](https://github.com/nuclearfessel/ShopIt/releases/download/v1.0.1/ShopIt-Setup-1.0.1.exe) |
+| Android | [ShopIt-1.0.1.apk](https://github.com/nuclearfessel/ShopIt/releases/download/v1.0.1/ShopIt-1.0.1.apk) |
+| Mac | [ShopIt-1.0.1-macos.zip](https://github.com/nuclearfessel/ShopIt/releases/download/v1.0.1/ShopIt-1.0.1-macos.zip) |
 
 Each release bumps the patch (`1.0.0` → `1.0.1` … `1.0.9` → `1.1.0`, and so on through `9.9.9` → `10.0.0`).
 """
 
 INDEX_FIXTURE = """<a class="button button-primary" href="#download">Get ShopIt 1.0.1</a>
 <p>Current version 1.0.1. Installers replace an older build.</p>
-<a href="https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/ShopIt-Setup-1.0.1.exe">
+<a href="https://github.com/nuclearfessel/ShopIt/releases/download/v1.0.1/ShopIt-Setup-1.0.1.exe">
   <span>ShopIt-Setup-1.0.1.exe</span>
 </a>
-<a href="https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/ShopIt-1.0.1.apk">
+<a href="https://github.com/nuclearfessel/ShopIt/releases/download/v1.0.1/ShopIt-1.0.1.apk">
   <span>ShopIt-1.0.1.apk</span>
 </a>
-<a href="https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/ShopIt-1.0.1-macos.zip">
+<a href="https://github.com/nuclearfessel/ShopIt/releases/download/v1.0.1/ShopIt-1.0.1-macos.zip">
   <span>ShopIt-1.0.1-macos.zip</span>
 </a>
 """
