@@ -137,65 +137,71 @@ class _GuidePageState extends State<GuidePage> {
           ),
         ],
       ),
-      body: FutureBuilder<GuideDocument>(
-        future: _document,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return const Center(
-              child: Text('The user guide could not be opened.'),
+      body: SafeArea(
+        top: false,
+        child: FutureBuilder<GuideDocument>(
+          future: _document,
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              return const Center(
+                child: Text('The user guide could not be opened.'),
+              );
+            }
+            final document = snapshot.data;
+            if (document == null) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            for (final section in document.sections) {
+              _keys.putIfAbsent(section.id, GlobalKey.new);
+            }
+            final size = MediaQuery.sizeOf(context);
+            final platform = Theme.of(context).platform;
+            final wide = guideUsesWideLayout(size: size, platform: platform);
+            final sideNav = guideShowsSideNav(size: size, platform: platform);
+            final body = _GuideBody(
+              document: document,
+              keys: _keys,
+              scroll: _scroll,
+              maxWidth: wide ? guideContentMaxWidth : double.infinity,
             );
-          }
-          final document = snapshot.data;
-          if (document == null) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          for (final section in document.sections) {
-            _keys.putIfAbsent(section.id, GlobalKey.new);
-          }
-          final size = MediaQuery.sizeOf(context);
-          final platform = Theme.of(context).platform;
-          final wide = guideUsesWideLayout(size: size, platform: platform);
-          final sideNav = guideShowsSideNav(size: size, platform: platform);
-          final body = _GuideBody(
-            document: document,
-            keys: _keys,
-            scroll: _scroll,
-            maxWidth: wide ? guideContentMaxWidth : double.infinity,
-          );
-          final page = sideNav
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SizedBox(
-                      width: guideNavWidth,
-                      child: _GuideSideNav(jumps: document.jumps, onJump: _jump),
-                    ),
-                    const VerticalDivider(width: 1),
-                    Expanded(child: body),
-                  ],
-                )
-              : Column(
-                  children: [
-                    _JumpBar(
-                      jumps: document.jumps,
-                      onJump: _jump,
-                      maxWidth: wide ? guideContentMaxWidth : double.infinity,
-                    ),
-                    Expanded(child: body),
-                  ],
-                );
-          return Stack(
-            children: [
-              page,
-              if (_showBackToTop)
-                Positioned(
-                  right: 16,
-                  bottom: 16,
-                  child: _BackToTopButton(onPressed: _backToTop),
-                ),
-            ],
-          );
-        },
+            final page = sideNav
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(
+                        width: guideNavWidth,
+                        child: _GuideSideNav(
+                          jumps: document.jumps,
+                          onJump: _jump,
+                        ),
+                      ),
+                      const VerticalDivider(width: 1),
+                      Expanded(child: body),
+                    ],
+                  )
+                : Column(
+                    children: [
+                      _JumpBar(
+                        jumps: document.jumps,
+                        onJump: _jump,
+                        maxWidth: wide ? guideContentMaxWidth : double.infinity,
+                      ),
+                      Expanded(child: body),
+                    ],
+                  );
+            return Stack(
+              children: [
+                page,
+                if (_showBackToTop)
+                  Positioned(
+                    right: 16,
+                    bottom: 16,
+                    child: _BackToTopButton(onPressed: _backToTop),
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

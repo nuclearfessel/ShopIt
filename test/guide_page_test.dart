@@ -108,6 +108,8 @@ void main() {
 
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
+      tester.view.padding = const FakeViewPadding(top: 24, bottom: 48);
+      tester.view.viewPadding = const FakeViewPadding(top: 24, bottom: 48);
 
       await tester.pumpWidget(
         const MaterialApp(
@@ -144,11 +146,12 @@ void main() {
           )
           .controller!;
       expect(guideScroll.offset, greaterThan(0));
-      expect(
-        tester.getTopLeft(find.text('Recipes').last).dy,
-        lessThan(844),
-      );
+      expect(tester.getTopLeft(find.text('Recipes').last).dy, lessThan(844));
       expect(find.byKey(guideBackToTopKey), findsOneWidget);
+      expect(
+        tester.getRect(find.byKey(guideBackToTopKey)).bottom,
+        lessThanOrEqualTo(844 - 48),
+      );
       await tester.tap(find.byKey(guideBackToTopKey));
       await tester.pumpAndSettle();
       expect(guideScroll.offset, 0);
