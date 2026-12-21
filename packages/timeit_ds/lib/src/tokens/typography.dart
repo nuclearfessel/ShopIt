@@ -126,6 +126,17 @@ abstract final class TimeItTypography {
     height: lineBody,
   );
 
+  /// Closed dropdown value — same body size as the open menu.
+  static const TextStyle dropdown = body;
+
+  /// Open-menu item label — same 15px size, tight line so glyphs sit in the row center.
+  static const TextStyle dropdownMenu = TextStyle(
+    fontFamily: familyBody,
+    fontWeight: weightMedium,
+    fontSize: sizeMd,
+    height: lineTight,
+  );
+
   /// Secondary / mute lines — Jakarta medium sm.
   static const TextStyle subtitle = TextStyle(
     fontFamily: familyBody,

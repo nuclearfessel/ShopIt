@@ -297,7 +297,6 @@ class _PantryBody extends ConsumerWidget {
                       inset: 0,
                       value: current.id,
                       choices: [for (final l in lists) Choice(l.id, l.name)],
-                      textStyle: Theme.of(context).textTheme.titleMedium,
                       onChanged: onSelect,
                     ),
                   )
@@ -653,12 +652,7 @@ class _PantryTile extends StatelessWidget {
           return InkWell(
             onTap: () => _edit(context),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                categoryLabelInset,
-                8,
-                16,
-                8,
-              ),
+              padding: const EdgeInsets.fromLTRB(categoryLabelInset, 8, 16, 8),
               child: box.maxWidth < 460
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

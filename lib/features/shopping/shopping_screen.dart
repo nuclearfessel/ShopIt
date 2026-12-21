@@ -635,7 +635,6 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
                           inset: 0,
                           value: current.id,
                           choices: [for (final l in all) Choice(l.id, l.name)],
-                          textStyle: Theme.of(context).textTheme.titleMedium,
                           onChanged: (v) => setState(() => _listId = v),
                         ),
                       )

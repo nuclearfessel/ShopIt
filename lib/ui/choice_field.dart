@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:timeit_ds/timeit_ds.dart';
 
 import 'keyline/keyline_icon.dart';
 import 'tip.dart';
@@ -53,12 +54,23 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
   T? get value => widget.value;
   InputDecoration? get decoration => widget.decoration;
 
+  TextStyle _labelStyle(ThemeData theme) {
+    final base =
+        widget.textStyle ??
+        theme.dropdownMenuTheme.textStyle ??
+        TimeItTypography.dropdown.copyWith(
+          color: theme.colorScheme.onSurface,
+          fontSize: TimeItSize.dropdownLabelSize,
+        );
+    return base.copyWith(fontSize: TimeItSize.dropdownLabelSize);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final selected = choices.where((c) => c.value == value).firstOrNull;
-    final style = widget.textStyle ?? theme.textTheme.bodyLarge;
+    final style = _labelStyle(theme);
 
     final width = _width;
     return KeyedSubtree(
@@ -76,13 +88,15 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
               ),
               elevation: const WidgetStatePropertyAll(0),
               padding: const WidgetStatePropertyAll(
-                EdgeInsets.symmetric(vertical: 4),
+                EdgeInsets.symmetric(vertical: TimeItSize.menuPaddingY),
               ),
               minimumSize: WidgetStatePropertyAll(Size(width, 0)),
-              maximumSize: WidgetStatePropertyAll(Size(width, 320)),
+              maximumSize: WidgetStatePropertyAll(
+                Size(width, TimeItSize.menuMaxHeight),
+              ),
               shape: WidgetStatePropertyAll(
                 RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(TimeItSize.menuRadius),
                   side: BorderSide(color: scheme.outlineVariant),
                 ),
               ),
@@ -91,21 +105,36 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
               for (final c in choices)
                 MenuItemButton(
                   style: ButtonStyle(
-                    minimumSize: const WidgetStatePropertyAll(Size(0, 40)),
+                    minimumSize: const WidgetStatePropertyAll(
+                      Size(0, TimeItSize.menuItemHeight),
+                    ),
+                    maximumSize: const WidgetStatePropertyAll(
+                      Size(double.infinity, TimeItSize.menuItemHeight),
+                    ),
                     padding: const WidgetStatePropertyAll(
-                      EdgeInsets.symmetric(horizontal: 16),
+                      EdgeInsets.symmetric(
+                        horizontal: TimeItSize.menuItemPaddingX,
+                        vertical: TimeItSize.menuItemPaddingY,
+                      ),
                     ),
                     textStyle: WidgetStatePropertyAll(
-                      theme.textTheme.bodyMedium?.copyWith(
+                      style.copyWith(
                         fontWeight: c.value == value
                             ? FontWeight.w600
                             : FontWeight.w400,
+                        height: TimeItTypography.lineTight,
                       ),
                     ),
                     foregroundColor: WidgetStatePropertyAll(scheme.onSurface),
+                    alignment: Alignment.centerLeft,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   trailingIcon: c.value == value
-                      ? KeylineIcon(KeylineIcons.check, color: scheme.primary)
+                      ? KeylineIcon(
+                          KeylineIcons.check,
+                          size: TimeItSize.iconNav,
+                          color: scheme.primary,
+                        )
                       : null,
                   onPressed: () {
                     if (!mounted) return;
@@ -118,6 +147,12 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
                       child: Text(
                         c.label.isEmpty ? ' ' : c.label,
                         overflow: TextOverflow.ellipsis,
+                        style: style.copyWith(
+                          fontWeight: c.value == value
+                              ? FontWeight.w600
+                              : FontWeight.w400,
+                          height: TimeItTypography.lineTight,
+                        ),
                       ),
                     ),
                   ),

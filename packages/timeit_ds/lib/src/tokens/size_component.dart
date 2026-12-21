@@ -1,3 +1,5 @@
+import 'typography.dart';
+
 /// Component size tokens — Figma `3 · Component / Size`.
 /// Source: Foundations `jr4P6fM9lFaP3hBpxiA2sL` (2026-12-06).
 abstract final class TimeItSize {
@@ -79,4 +81,16 @@ abstract final class TimeItSize {
   static const double phaseRowPaddingX = 12; // inset/sm
   static const double phaseRowPaddingY = 10;
   static const double phaseRowDot = 12; // inset/sm
+
+  /// Closed dropdown value — matches the open menu (`font/size/md`).
+  static const double dropdownLabelSize = TimeItTypography.sizeMd;
+
+  /// Menu row height — 40px, with rows sitting flush against each other.
+  static const double menuItemHeight = 40;
+  static const double menuItemPaddingX = 16;
+  static const double menuItemPaddingY = 0;
+  static const double menuPaddingY = 0;
+  static const double menuItemGap = 0;
+  static const double menuMaxHeight = 320;
+  static const double menuRadius = 8;
 }

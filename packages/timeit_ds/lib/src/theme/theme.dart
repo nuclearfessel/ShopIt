@@ -290,13 +290,90 @@ abstract final class TimeItTheme {
         ),
       ),
       dropdownMenuTheme: DropdownMenuThemeData(
-        textStyle: TimeItTypography.body.copyWith(color: colors.fg),
+        textStyle: TimeItTypography.dropdown.copyWith(color: colors.fg),
         inputDecorationTheme: InputDecorationTheme(
           border: OutlineInputBorder(borderRadius: TimeItRadius.control),
           contentPadding: const EdgeInsets.symmetric(
             horizontal: TimeItSize.fieldPaddingX,
             vertical: 10,
           ),
+        ),
+        menuStyle: MenuStyle(
+          backgroundColor: WidgetStatePropertyAll(colors.surface),
+          surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+          elevation: const WidgetStatePropertyAll(0),
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.symmetric(vertical: TimeItSize.menuPaddingY),
+          ),
+          maximumSize: const WidgetStatePropertyAll(
+            Size(double.infinity, TimeItSize.menuMaxHeight),
+          ),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(TimeItSize.menuRadius),
+              side: BorderSide(
+                color: colors.line,
+                width: TimeItBorder.dropdown,
+              ),
+            ),
+          ),
+        ),
+      ),
+      menuTheme: MenuThemeData(
+        style: MenuStyle(
+          backgroundColor: WidgetStatePropertyAll(colors.surface),
+          surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+          elevation: const WidgetStatePropertyAll(0),
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.symmetric(vertical: TimeItSize.menuPaddingY),
+          ),
+          maximumSize: const WidgetStatePropertyAll(
+            Size(double.infinity, TimeItSize.menuMaxHeight),
+          ),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(TimeItSize.menuRadius),
+              side: BorderSide(
+                color: colors.line,
+                width: TimeItBorder.dropdown,
+              ),
+            ),
+          ),
+        ),
+      ),
+      menuButtonTheme: MenuButtonThemeData(
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(
+            Size(0, TimeItSize.menuItemHeight),
+          ),
+          maximumSize: const WidgetStatePropertyAll(
+            Size(double.infinity, TimeItSize.menuItemHeight),
+          ),
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.symmetric(
+              horizontal: TimeItSize.menuItemPaddingX,
+              vertical: TimeItSize.menuItemPaddingY,
+            ),
+          ),
+          textStyle: WidgetStatePropertyAll(
+            TimeItTypography.dropdownMenu.copyWith(color: colors.fg),
+          ),
+          foregroundColor: WidgetStatePropertyAll(colors.fg),
+          alignment: Alignment.centerLeft,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: colors.surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        textStyle: TimeItTypography.dropdownMenu.copyWith(color: colors.fg),
+        menuPadding: const EdgeInsets.symmetric(
+          vertical: TimeItSize.menuPaddingY,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(TimeItSize.menuRadius),
+          side: BorderSide(color: colors.line, width: TimeItBorder.dropdown),
         ),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(

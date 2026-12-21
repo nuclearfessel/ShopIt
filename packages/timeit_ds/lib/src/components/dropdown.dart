@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../tokens/border.dart';
 import '../tokens/color_component.dart';
 import '../tokens/icons.dart';
 import '../tokens/radius.dart';
+import '../tokens/size_component.dart';
 import '../tokens/space.dart';
 import '../tokens/typography.dart';
 
@@ -39,16 +41,14 @@ class TimeItDropdown<T> extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            title,
-            style: TimeItTypography.body.copyWith(color: titleColor),
-          ),
+          Text(title, style: TimeItTypography.body.copyWith(color: titleColor)),
           if (subtitle != null) ...[
             const SizedBox(height: 2),
             Text(
               subtitle!,
-              style: TimeItTypography.subtitle
-                  .copyWith(color: colors.listRowSubtitle),
+              style: TimeItTypography.subtitle.copyWith(
+                color: colors.listRowSubtitle,
+              ),
             ),
           ],
           const SizedBox(height: TimeItSpace.gapDefault),
@@ -58,22 +58,77 @@ class TimeItDropdown<T> extends StatelessWidget {
             enabled: enabled,
             expandedInsets: EdgeInsets.zero,
             // Default arrows are classic Material Icons; use Symbols.
-            trailingIcon: Icon(TimeItIcons.expandMore, color: colors.dropdownLabel),
+            trailingIcon: Icon(
+              TimeItIcons.expandMore,
+              color: colors.dropdownLabel,
+            ),
             selectedTrailingIcon: Transform.rotate(
               angle: 3.141592653589793,
               child: Icon(TimeItIcons.expandMore, color: colors.dropdownLabel),
             ),
             inputDecorationTheme: InputDecorationTheme(
               border: OutlineInputBorder(borderRadius: TimeItRadius.control),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: TimeItSize.fieldPaddingX,
+                vertical: 10,
+              ),
             ),
-            textStyle: TimeItTypography.body.copyWith(
+            textStyle: TimeItTypography.dropdown.copyWith(
               color: colors.dropdownLabel,
+              fontSize: TimeItSize.dropdownLabelSize,
+            ),
+            menuStyle: MenuStyle(
+              backgroundColor: WidgetStatePropertyAll(
+                colors.dropdownBackground,
+              ),
+              surfaceTintColor: const WidgetStatePropertyAll(
+                Colors.transparent,
+              ),
+              elevation: const WidgetStatePropertyAll(0),
+              padding: const WidgetStatePropertyAll(
+                EdgeInsets.symmetric(vertical: TimeItSize.menuPaddingY),
+              ),
+              maximumSize: const WidgetStatePropertyAll(
+                Size(double.infinity, TimeItSize.menuMaxHeight),
+              ),
+              shape: WidgetStatePropertyAll(
+                RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(TimeItSize.menuRadius),
+                  side: BorderSide(
+                    color: colors.dropdownBorder,
+                    width: TimeItBorder.dropdown,
+                  ),
+                ),
+              ),
             ),
             dropdownMenuEntries: [
               for (final item in items)
-                DropdownMenuEntry<T>(value: item, label: _label(item)),
+                DropdownMenuEntry<T>(
+                  value: item,
+                  label: _label(item),
+                  style: ButtonStyle(
+                    minimumSize: const WidgetStatePropertyAll(
+                      Size(0, TimeItSize.menuItemHeight),
+                    ),
+                    maximumSize: const WidgetStatePropertyAll(
+                      Size(double.infinity, TimeItSize.menuItemHeight),
+                    ),
+                    padding: const WidgetStatePropertyAll(
+                      EdgeInsets.symmetric(
+                        horizontal: TimeItSize.menuItemPaddingX,
+                        vertical: TimeItSize.menuItemPaddingY,
+                      ),
+                    ),
+                    textStyle: WidgetStatePropertyAll(
+                      TimeItTypography.dropdownMenu.copyWith(
+                        color: colors.dropdownLabel,
+                        fontSize: TimeItSize.dropdownLabelSize,
+                      ),
+                    ),
+                    alignment: Alignment.centerLeft,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                ),
             ],
             onSelected: enabled
                 ? (next) {

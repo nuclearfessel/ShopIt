@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:timeit_ds/timeit_ds.dart';
 
 /// A tooltip with the app's standard timing. Every control the user can click
 /// or tap should have one; wrap buttons (which have no tooltip of their own)
@@ -23,13 +24,25 @@ class Tip extends StatelessWidget {
   );
 }
 
-/// Compact More-menu row (40 logical px) with a [Tip] on the label.
+/// Compact More-menu row with a [Tip] on the label.
 PopupMenuItem<String> tipMenuItem({
   required String value,
   required String tip,
   required String label,
 }) => PopupMenuItem<String>(
   value: value,
-  height: 40,
-  child: Tip(tip, child: Text(label)),
+  height: TimeItSize.menuItemHeight,
+  padding: const EdgeInsets.symmetric(
+    horizontal: TimeItSize.menuItemPaddingX,
+    vertical: TimeItSize.menuItemPaddingY,
+  ),
+  child: Tip(
+    tip,
+    child: Text(
+      label,
+      style: TimeItTypography.dropdownMenu.copyWith(
+        fontSize: TimeItSize.dropdownLabelSize,
+      ),
+    ),
+  ),
 );
