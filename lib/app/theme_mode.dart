@@ -1,6 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+/// Lets the desktop guide window follow Appearance without sharing Riverpod.
+Future<void> Function(ThemeMode mode)? themeModeSync;
 
 const _themeModePref = 'theme_mode';
 
@@ -38,6 +43,8 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
     } on Object {
       // Not being able to save only means the choice isn't remembered.
     }
+    final sync = themeModeSync;
+    if (sync != null) unawaited(sync(mode));
   }
 }
 

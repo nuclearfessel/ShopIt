@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/catalog_seed.dart';
 import '../../data/category_order.dart';
 import '../../data/list_csv.dart';
 import '../../services/file_service.dart';
@@ -15,9 +14,9 @@ import '../../ui/item_swipe.dart';
 import '../../ui/tip.dart';
 import '../../ui/sync_status_line.dart';
 import '../../ui/undo_snack_bar.dart';
-import '../catalog/catalog_suggestions.dart';
 import '../catalog/item_editor.dart';
 import '../catalog/scan_item.dart';
+import 'pantry_add.dart';
 import '../categories/category_color_dialog.dart';
 import '../categories/manage_categories_dialog.dart';
 import '../lists/manage_lists_dialog.dart';
@@ -418,8 +417,15 @@ class _PantryBody extends ConsumerWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'pantry-add',
         tooltip: 'Add pantry item',
-        onPressed: () => _showAddDialog(context, db, categories, current.id),
+        onPressed: () => showPantryAdd(
+          context,
+          db: db,
+          categories: categories,
+          listId: current.id,
+          onScan: () => _scanPantry(context, db, categories, current.id),
+        ),
         child: const KeylineIcon(KeylineIcons.plus),
       ),
     );
@@ -749,153 +755,5 @@ Future<void> _scanPantry(
     resolved.name,
     category: resolved.category,
     listId: listId,
-  );
-}
-
-Future<void> _showAddDialog(
-  BuildContext context,
-  AppDatabase db,
-  List<String> categories,
-  String listId,
-) {
-  final name = TextEditingController();
-  final qty = TextEditingController(text: '1');
-  final unit = TextEditingController();
-  final location = TextEditingController();
-  DateTime? expiry;
-  var category = '';
-  String? pickedName;
-  return showDialog<void>(
-    context: context,
-    builder: (ctx) => StatefulBuilder(
-      builder: (ctx, setState) => AlertDialog(
-        title: const Text('Add pantry item'),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: name,
-                autofocus: true,
-                onChanged: (_) => setState(() {}),
-                decoration: InputDecoration(
-                  labelText: 'Search or add an item',
-                  prefixIcon: const KeylineIcon(KeylineIcons.search),
-                  suffixIcon: ScanItemButton(
-                    onScan: () async {
-                      Navigator.pop(ctx);
-                      await _scanPantry(context, db, categories, listId);
-                    },
-                  ),
-                ),
-              ),
-              CatalogSuggestions(
-                query: pickedName == name.text ? '' : name.text,
-                onPick: (i) => setState(() {
-                  name.text = i.name;
-                  pickedName = i.name;
-                  category = i.category;
-                  if (unit.text.isEmpty) unit.text = i.defaultUnit;
-                }),
-              ),
-              Tip(
-                'Choose a category',
-                child: ChoiceField<String>(
-                  value: category.isEmpty ? null : category,
-                  decoration: const InputDecoration(labelText: 'Category'),
-                  choices: [
-                    for (final c
-                        in categories.isEmpty ? catalogSeed.keys : categories)
-                      Choice(c, c),
-                  ],
-                  onChanged: (v) => setState(() => category = v),
-                ),
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: qty,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Quantity'),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: TextField(
-                      controller: unit,
-                      decoration: const InputDecoration(labelText: 'Unit'),
-                    ),
-                  ),
-                ],
-              ),
-              TextField(
-                controller: location,
-                decoration: const InputDecoration(
-                  labelText: 'Location (fridge, shelf, ...)',
-                ),
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      expiry == null
-                          ? 'No expiry date'
-                          : 'Expires ${_date(expiry!)}',
-                    ),
-                  ),
-                  Tip(
-                    'Choose an expiry date',
-                    child: TextButton(
-                      onPressed: () async {
-                        final now = DateTime.now();
-                        final d = await showDatePicker(
-                          context: ctx,
-                          initialDate: expiry ?? now,
-                          firstDate: now.subtract(const Duration(days: 365)),
-                          lastDate: now.add(const Duration(days: 365 * 10)),
-                        );
-                        if (d != null) setState(() => expiry = d);
-                      },
-                      child: const Text('Set date'),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          Tip(
-            'Close without adding',
-            child: TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
-            ),
-          ),
-          Tip(
-            'Add to your pantry',
-            child: FilledButton(
-              onPressed: () {
-                final n = name.text.trim();
-                if (n.isEmpty) return;
-                db.addPantryItem(
-                  n,
-                  quantity: double.tryParse(qty.text.trim()) ?? 1,
-                  unit: unit.text.trim(),
-                  expiryDate: expiry,
-                  location: location.text.trim(),
-                  category: category.isEmpty ? 'Other' : category,
-                  listId: listId,
-                );
-                Navigator.pop(ctx);
-              },
-              child: const Text('Add'),
-            ),
-          ),
-        ],
-      ),
-    ),
   );
 }

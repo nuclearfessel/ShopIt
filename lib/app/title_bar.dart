@@ -7,7 +7,9 @@ import '../ui/tip.dart';
 /// Custom window title bar that replaces the native Windows one so the whole
 /// window, chrome included, is drawn in the app's own style.
 class AppTitleBar extends StatefulWidget {
-  const AppTitleBar({super.key});
+  const AppTitleBar({super.key, this.title = 'Shopped'});
+
+  final String title;
 
   @override
   State<AppTitleBar> createState() => _AppTitleBarState();
@@ -67,7 +69,7 @@ class _AppTitleBarState extends State<AppTitleBar> with WindowListener {
                         ),
                         const SizedBox(width: 10),
                         Text(
-                          'Shopped',
+                          widget.title,
                           style: Theme.of(context).textTheme.titleSmall
                               ?.copyWith(fontWeight: FontWeight.w700),
                         ),
@@ -171,9 +173,10 @@ class _DotState extends State<_Dot> {
 /// their overlay from. This frame supplies an overlay of its own so the title
 /// bar buttons can show tooltips like every other control.
 class WindowFrame extends StatefulWidget {
-  const WindowFrame({super.key, required this.child});
+  const WindowFrame({super.key, required this.child, this.title = 'Shopped'});
 
   final Widget child;
+  final String title;
 
   @override
   State<WindowFrame> createState() => _WindowFrameState();
@@ -183,7 +186,7 @@ class _WindowFrameState extends State<WindowFrame> {
   late final OverlayEntry _entry = OverlayEntry(
     builder: (context) => Column(
       children: [
-        const AppTitleBar(),
+        AppTitleBar(title: widget.title),
         Expanded(child: widget.child),
       ],
     ),
@@ -192,7 +195,9 @@ class _WindowFrameState extends State<WindowFrame> {
   @override
   void didUpdateWidget(WindowFrame old) {
     super.didUpdateWidget(old);
-    if (old.child != widget.child) _entry.markNeedsBuild();
+    if (old.child != widget.child || old.title != widget.title) {
+      _entry.markNeedsBuild();
+    }
   }
 
   @override

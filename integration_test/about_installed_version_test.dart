@@ -33,8 +33,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Version $expectedVersion'), findsOneWidget);
-    expect(find.text('Shopped'), findsOneWidget);
+    expect(
+      find.text('Shopping, pantry, and recipes · v$expectedVersion'),
+      findsOneWidget,
+    );
+    expect(find.bySemanticsLabel('Shopped'), findsOneWidget);
+    expect(find.text('User guide'), findsOneWidget);
     expect(find.text('Version unavailable'), findsNothing);
     expect(tester.takeException(), isNull);
   });

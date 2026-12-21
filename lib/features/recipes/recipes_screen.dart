@@ -19,6 +19,7 @@ class RecipesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Recipes')),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'recipes-add',
         tooltip: 'New recipe',
         onPressed: () => _newRecipe(context, ref),
         child: const KeylineIcon(KeylineIcons.bookPlus),

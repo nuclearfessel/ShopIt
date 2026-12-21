@@ -51,15 +51,20 @@ void main() {
                   ? 'assets/brand/shopped-horizontal-dark.png'
                   : 'assets/brand/shopped-horizontal-light.png';
               expect(logo.image, AssetImage(expectedAsset));
-              expect(logo.height, 56);
+              expect(logo.height, 36);
               expect(logo.filterQuality, FilterQuality.high);
+              expect(find.byType(Card), findsOneWidget);
               expect(find.bySemanticsLabel('Shopped'), findsOneWidget);
               expect(find.text('Shopped'), findsNothing);
+              expect(
+                find.text('Shopping, pantry, and recipes · v1.2.3'),
+                findsOneWidget,
+              );
               expect(
                 find.text('An open source shopping, pantry, and recipe app.'),
                 findsOneWidget,
               );
-              expect(find.text('Version 1.2.3'), findsOneWidget);
+              expect(find.text('User guide'), findsOneWidget);
               expect(find.text(shoppedSiteUrl), findsOneWidget);
               expect(find.text('Privacy'), findsOneWidget);
               expect(find.text('Licenses'), findsOneWidget);
@@ -67,7 +72,7 @@ void main() {
               final bounds = tester.getRect(logoFinder);
               expect(bounds.left, greaterThanOrEqualTo(24));
               expect(bounds.right, lessThanOrEqualTo(width - 24));
-              expect(bounds.height, 56);
+              expect(bounds.height, 36);
               expect(tester.takeException(), isNull);
 
               await tester.runAsync(() async {

@@ -1,6 +1,7 @@
 import Cocoa
 import FlutterMacOS
 import Network
+import desktop_multi_window
 
 class MainFlutterWindow: NSWindow {
   private let localNetwork = LocalNetworkProbe()
@@ -12,6 +13,9 @@ class MainFlutterWindow: NSWindow {
     self.setFrame(windowFrame, display: true)
 
     RegisterGeneratedPlugins(registry: flutterViewController)
+    FlutterMultiWindowPlugin.setOnWindowCreatedCallback { controller in
+      RegisterGeneratedPlugins(registry: controller)
+    }
     let network = FlutterMethodChannel(
       name: "shopped/network",
       binaryMessenger: flutterViewController.engine.binaryMessenger

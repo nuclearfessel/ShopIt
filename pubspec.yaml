@@ -57,6 +57,7 @@ dependencies:
   cryptography: ^2.7.0
   url_launcher: ^6.3.3
   qr: ^4.0.0
+  desktop_multi_window: ^0.3.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -90,6 +91,12 @@ flutter:
     - assets/brand/shopped-mark.png
     - assets/brand/shopped-horizontal-dark.png
     - assets/brand/shopped-horizontal-light.png
+    - docs/usage.md
+    - docs/icons/
+    - docs/screenshots/
+    - docs/assets/brand/Graphics/workflow-dark.png
+    - docs/assets/brand/Graphics/features-dark.png
+    - docs/assets/brand/Graphics/sharing-dark.png
 
   # Roboto (Apache 2.0, copied from the Flutter SDK) so the typeface is the same
   # on Windows and Android instead of Windows' Segoe UI.

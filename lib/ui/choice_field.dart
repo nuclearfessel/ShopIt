@@ -107,7 +107,10 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
                   trailingIcon: c.value == value
                       ? KeylineIcon(KeylineIcons.check, color: scheme.primary)
                       : null,
-                  onPressed: () => widget.onChanged(c.value),
+                  onPressed: () {
+                    if (!mounted) return;
+                    widget.onChanged(c.value);
+                  },
                   child: SizedBox(
                     width: width - 32 - (c.value == value ? 40 : 0),
                     child: Tip(
