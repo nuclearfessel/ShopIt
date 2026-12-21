@@ -5,7 +5,7 @@ import '../../app/form_factor.dart';
 import '../../data/database.dart';
 import '../../services/barcode_scanner.dart';
 import '../../services/product_lookup.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/tip.dart';
 import 'item_editor.dart';
 import 'resolve_barcode.dart';
@@ -23,7 +23,7 @@ class ScanItemButton extends StatelessWidget {
       'Scan a barcode',
       child: IconButton(
         tooltip: 'Scan a barcode',
-        icon: const KeylineIcon(KeylineIcons.scanBarcode),
+        icon: const Icon(ShopItIcons.scan),
         onPressed: onScan,
       ),
     );

@@ -27,12 +27,14 @@ ShopIt
 Copyright (c) 2026 Fes Naqvi
 Released under the MIT License. The full text is in the LICENSE file in the source repository.
 
-Keyline Icons
-The icons are from Keyline Icons (https://keylineicons.com, https://github.com/keyline-icons/keyline-icons), rounded stroke style, version 1.7.0.
-Keyline Icons is licensed under the MIT License:
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, and to permit persons to whom the software is furnished to do so, subject to the following conditions:
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the software.
-The software is provided "as is", without warranty of any kind.
+Do-It Suite DS
+ShopIt uses the Do-It Suite design system for theme, type, and icons
+(https://github.com/nuclearfessel/Do-It-Suite-DS).
+
+Google Material Symbols
+The icons are Google Material Symbols (https://fonts.google.com/icons), Outlined style.
+Settings uses the filled gear, the same icon TimeIt and MeasureIt use.
+Material Symbols is licensed under the Apache License, Version 2.0. The license is at https://www.apache.org/licenses/LICENSE-2.0
 
 Roboto
 The Roboto font is licensed under the Apache License, Version 2.0. The license text is in assets/fonts/roboto_license.txt.

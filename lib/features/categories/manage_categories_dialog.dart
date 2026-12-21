@@ -6,7 +6,7 @@ import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../../ui/category_color.dart';
 import '../../ui/dialogs.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/tip.dart';
 import 'category_color_dialog.dart';
 
@@ -104,7 +104,7 @@ class _ManageCategoriesDialogState
                   ),
                   IconButton(
                     tooltip: 'Add category',
-                    icon: const KeylineIcon(KeylineIcons.plus),
+                    icon: const Icon(ShopItIcons.add),
                     onPressed: _add,
                   ),
                 ],
@@ -178,7 +178,7 @@ class _ManageCategoriesDialogState
           ? null
           : IconButton(
               tooltip: 'Delete category',
-              icon: const KeylineIcon(KeylineIcons.bin),
+              icon: const Icon(ShopItIcons.delete),
               onPressed: () => remove(c),
             ),
     );

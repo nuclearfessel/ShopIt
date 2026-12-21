@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../data/catalog_seed.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/choice_field.dart';
 import '../../ui/phone_page.dart';
 import '../../ui/tip.dart';
@@ -338,13 +338,13 @@ class _ItemEditorSheetState extends State<_ItemEditorSheet> {
       mainAxisSize: MainAxisSize.min,
       children: [
         _StepButton(
-          icon: KeylineIcons.minus,
+          icon: ShopItIcons.remove,
           tooltip: 'Less',
           onPressed: () => _step(-1),
         ),
         VerticalDivider(width: 1, color: scheme.outline),
         _StepButton(
-          icon: KeylineIcons.plus,
+          icon: ShopItIcons.add,
           tooltip: 'More',
           onPressed: () => _step(1),
         ),
@@ -441,7 +441,7 @@ class _ItemEditorSheetState extends State<_ItemEditorSheet> {
                               'Discard your changes',
                               child: TextButton.icon(
                                 onPressed: () => Navigator.pop(context),
-                                icon: const KeylineIcon(KeylineIcons.x),
+                                icon: const Icon(ShopItIcons.close),
                                 label: const Text('Cancel'),
                               ),
                             ),
@@ -656,10 +656,10 @@ class _ItemEditorSheetState extends State<_ItemEditorSheet> {
                           decoration: InputDecoration(
                             labelText: 'Expiry date',
                             suffixIcon: _expiry == null
-                                ? const KeylineIcon(KeylineIcons.calendar)
+                                ? const Icon(ShopItIcons.calendar)
                                 : IconButton(
                                     tooltip: 'Clear date',
-                                    icon: const KeylineIcon(KeylineIcons.x),
+                                    icon: const Icon(ShopItIcons.close),
                                     onPressed: () =>
                                         setState(() => _expiry = null),
                                   ),
@@ -705,7 +705,7 @@ class _ItemEditorSheetState extends State<_ItemEditorSheet> {
                       'Delete this item',
                       child: TextButton.icon(
                         onPressed: () => Navigator.pop(context, ItemDeleted()),
-                        icon: const KeylineIcon(KeylineIcons.bin),
+                        icon: const Icon(ShopItIcons.delete),
                         label: const Text('Delete'),
                       ),
                     ),
@@ -716,7 +716,7 @@ class _ItemEditorSheetState extends State<_ItemEditorSheet> {
                         onPressed: canMove
                             ? () => _chooseList(move: true)
                             : null,
-                        icon: const KeylineIcon(KeylineIcons.folderArrowRight),
+                        icon: const Icon(ShopItIcons.move),
                         label: const Text('Move'),
                       ),
                     ),
@@ -724,7 +724,7 @@ class _ItemEditorSheetState extends State<_ItemEditorSheet> {
                       'Copy this item to a list',
                       child: TextButton.icon(
                         onPressed: () => _chooseList(move: false),
-                        icon: const KeylineIcon(KeylineIcons.copy),
+                        icon: const Icon(ShopItIcons.copy),
                         label: const Text('Copy'),
                       ),
                     ),
@@ -747,7 +747,7 @@ class _StepButton extends StatelessWidget {
     required this.onPressed,
   });
 
-  final KeylineIconData icon;
+  final IconData icon;
   final String tooltip;
   final VoidCallback onPressed;
 
@@ -758,7 +758,7 @@ class _StepButton extends StatelessWidget {
     child: IconButton(
       tooltip: tooltip,
       onPressed: onPressed,
-      icon: KeylineIcon(icon, size: 20),
+      icon: Icon(icon, size: 20),
       style: IconButton.styleFrom(
         shape: const RoundedRectangleBorder(),
         padding: EdgeInsets.zero,

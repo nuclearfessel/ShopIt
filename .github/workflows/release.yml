@@ -59,8 +59,18 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Set up Python for Do-It Suite DS
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
       - name: Install dependencies
-        run: flutter pub get
+        env:
+          DOIT_SUITE_DS_TOKEN: ${{ secrets.DOIT_SUITE_DS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python tool/prepare_doit_suite_ds.py
+          flutter pub get
 
       - name: Set up Python for source icon gate
         uses: actions/setup-python@v6
@@ -101,8 +111,18 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Set up Python for Do-It Suite DS
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
       - name: Install dependencies
-        run: flutter pub get
+        env:
+          DOIT_SUITE_DS_TOKEN: ${{ secrets.DOIT_SUITE_DS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python tool/prepare_doit_suite_ds.py
+          flutter pub get
 
       - name: Configure Android sideload signing
         run: |
@@ -181,8 +201,18 @@ jobs:
       - name: Install Inno Setup
         run: choco install innosetup --yes --no-progress
 
+      - name: Set up Python for Do-It Suite DS
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
       - name: Install dependencies
-        run: flutter pub get
+        env:
+          DOIT_SUITE_DS_TOKEN: ${{ secrets.DOIT_SUITE_DS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python tool/prepare_doit_suite_ds.py
+          flutter pub get
 
       - name: Build Windows app
         run: |
@@ -256,8 +286,18 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Set up Python for Do-It Suite DS
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
       - name: Install dependencies
-        run: flutter pub get
+        env:
+          DOIT_SUITE_DS_TOKEN: ${{ secrets.DOIT_SUITE_DS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python tool/prepare_doit_suite_ds.py
+          flutter pub get
 
       - name: Build macOS app
         run: |
@@ -338,8 +378,18 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Set up Python for Do-It Suite DS
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
       - name: Install dependencies
-        run: flutter pub get
+        env:
+          DOIT_SUITE_DS_TOKEN: ${{ secrets.DOIT_SUITE_DS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python tool/prepare_doit_suite_ds.py
+          flutter pub get
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1

@@ -21,7 +21,7 @@ void main() {
 
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
-    await _loadTimeItFonts();
+    await _loadDoItFonts();
   });
 
   testWidgets('capture readme screenshots', (tester) async {
@@ -112,23 +112,49 @@ void main() {
   });
 }
 
-Future<void> _loadTimeItFonts() async {
+Future<void> _loadDoItFonts() async {
   Future<ByteData> font(String path) async {
     final bytes = await File(path).readAsBytes();
     return ByteData.sublistView(Uint8List.fromList(bytes));
   }
 
-  const root = 'packages/timeit_ds/assets/fonts';
-  final display = FontLoader('packages/timeit_ds/HeptaSlab')
+  final root = '${_packageRoot('doit_suite_ds')}/assets/fonts';
+  final display = FontLoader('packages/doit_suite_ds/HeptaSlab')
     ..addFont(font('$root/HeptaSlab-Regular.ttf'))
     ..addFont(font('$root/HeptaSlab-Medium.ttf'))
     ..addFont(font('$root/HeptaSlab-SemiBold.ttf'))
     ..addFont(font('$root/HeptaSlab-Bold.ttf'));
-  final body = FontLoader('packages/timeit_ds/PlusJakartaSans')
+  final body = FontLoader('packages/doit_suite_ds/PlusJakartaSans')
     ..addFont(font('$root/PlusJakartaSans-Regular.ttf'))
     ..addFont(font('$root/PlusJakartaSans-Medium.ttf'))
     ..addFont(font('$root/PlusJakartaSans-SemiBold.ttf'))
     ..addFont(font('$root/PlusJakartaSans-Bold.ttf'));
   await display.load();
   await body.load();
+  await _loadMaterialSymbols();
+}
+
+String _packageRoot(String name) {
+  final configFile = File('.dart_tool/package_config.json');
+  final config = configFile.readAsStringSync();
+  final rootUri = RegExp(
+    '"name": "$name",\\s*"rootUri": "([^"]+)"',
+  ).firstMatch(config)!.group(1)!;
+  final uri = Uri.parse(rootUri);
+  if (uri.scheme == 'file') return uri.toFilePath();
+  return configFile.parent.uri.resolveUri(uri).toFilePath();
+}
+
+Future<void> _loadMaterialSymbols() async {
+  final config = File('.dart_tool/package_config.json').readAsStringSync();
+  final rootUri = RegExp(
+    r'"name": "material_symbols_icons",\s*"rootUri": "([^"]+)"',
+  ).firstMatch(config)!.group(1)!;
+  final packageRoot = Uri.parse(rootUri).toFilePath();
+  final bytes = await File('$packageRoot/lib/fonts/MaterialSymbolsOutlined.ttf')
+      .readAsBytes();
+  final loader = FontLoader(
+    'packages/material_symbols_icons/MaterialSymbolsOutlined',
+  )..addFont(Future.value(ByteData.sublistView(Uint8List.fromList(bytes))));
+  await loader.load();
 }

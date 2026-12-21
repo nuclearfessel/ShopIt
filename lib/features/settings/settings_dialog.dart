@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/form_factor.dart';
 import '../../app/theme_mode.dart';
 import '../shopping/tax_rates_dialog.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/tip.dart';
 import 'about_section.dart';
 import '../../ui/choice_field.dart';
@@ -217,7 +217,7 @@ class SettingsDrawer extends StatelessWidget {
                     ),
                     IconButton(
                       tooltip: 'Close',
-                      icon: const KeylineIcon(KeylineIcons.x),
+                      icon: const Icon(ShopItIcons.close),
                       onPressed: () => Navigator.pop(context),
                     ),
                   ],
@@ -299,7 +299,7 @@ class SettingsPage extends StatelessWidget {
         actions: [
           IconButton(
             tooltip: 'Close',
-            icon: const KeylineIcon(KeylineIcons.x),
+            icon: const Icon(ShopItIcons.close),
             onPressed: () => Navigator.pop(context),
           ),
         ],
@@ -337,9 +337,9 @@ class _SettingsDoneButton extends StatelessWidget {
 
 /// (mode, tooltip, segment label, icon)
 const _themeOptions = [
-  (ThemeMode.system, 'Match system', 'System', KeylineIcons.monitor),
-  (ThemeMode.light, 'Light', 'Light', KeylineIcons.sun),
-  (ThemeMode.dark, 'Dark', 'Dark', KeylineIcons.moon),
+  (ThemeMode.system, 'Match system', 'System', ShopItIcons.systemTheme),
+  (ThemeMode.light, 'Light', 'Light', ShopItIcons.lightMode),
+  (ThemeMode.dark, 'Dark', 'Dark', ShopItIcons.darkMode),
 ];
 
 class SettingsForm extends ConsumerWidget {
@@ -387,7 +387,7 @@ class SettingsForm extends ConsumerWidget {
                 ButtonSegment(
                   value: m,
                   tooltip: label,
-                  icon: KeylineIcon(icon, size: 18),
+                  icon: Icon(icon, size: 18),
                   label: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(short, maxLines: 1, softWrap: false),

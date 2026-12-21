@@ -8,7 +8,6 @@ import 'package:shopped/app/theme_mode.dart';
 import 'package:shopped/data/database.dart';
 import 'package:shopped/data/providers.dart';
 import 'package:shopped/features/settings/settings_dialog.dart';
-import 'package:shopped/ui/keyline/keyline_icon.dart';
 
 import 'support/harness.dart' show capture;
 
@@ -163,7 +162,7 @@ void main() {
         final rect = tester.getRect(
           find.descendant(
             of: find.byTooltip('Settings'),
-            matching: find.byType(KeylineIcon),
+            matching: find.byType(Icon),
           ),
         );
         var best = 1 << 30;
@@ -180,7 +179,7 @@ void main() {
         return best;
       }
 
-      // Edge pixels blend with the background, so compare against the TimeIt
+      // Edge pixels blend with the background, so compare against the Do-It Suite
       // accent rather than the other theme's icon. Light-theme icons are the
       // same near-black as the dark surface, so that other-icon check would
       // match the rail behind the gear.

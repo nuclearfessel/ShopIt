@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../data/catalog_seed.dart';
 import '../../data/database.dart';
 import '../../ui/choice_field.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/phone_page.dart';
 import '../../ui/tip.dart';
 import '../catalog/catalog_suggestions.dart';
@@ -218,7 +218,7 @@ class _PantryAddPageState extends State<_PantryAddPage> {
         automaticallyImplyLeading: false,
         leading: IconButton(
           tooltip: 'Close without adding',
-          icon: const KeylineIcon(KeylineIcons.x),
+          icon: const Icon(ShopItIcons.close),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text('Add pantry item'),
@@ -291,7 +291,7 @@ class _PantryAddForm extends StatelessWidget {
           onChanged: (_) => onChanged(),
           decoration: InputDecoration(
             labelText: 'Search or add an item',
-            prefixIcon: const KeylineIcon(KeylineIcons.search),
+            prefixIcon: const Icon(ShopItIcons.search),
             suffixIcon: ScanItemButton(onScan: onScan),
           ),
         ),
@@ -349,10 +349,10 @@ class _PantryAddForm extends StatelessWidget {
               decoration: InputDecoration(
                 labelText: 'Expiry date',
                 suffixIcon: expiry == null
-                    ? const KeylineIcon(KeylineIcons.calendar)
+                    ? const Icon(ShopItIcons.calendar)
                     : IconButton(
                         tooltip: 'Clear date',
-                        icon: const KeylineIcon(KeylineIcons.x),
+                        icon: const Icon(ShopItIcons.close),
                         onPressed: () {
                           fields.expiry = null;
                           onChanged();

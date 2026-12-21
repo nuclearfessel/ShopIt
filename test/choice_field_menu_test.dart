@@ -1,9 +1,9 @@
+import 'package:doit_suite_ds/doit_suite_ds.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shopped/app/app.dart';
 import 'package:shopped/ui/choice_field.dart';
 import 'package:shopped/ui/tip.dart';
-import 'package:timeit_ds/timeit_ds.dart';
 
 void main() {
   testWidgets('dropdown value and menu items share the menu label size', (
@@ -24,25 +24,24 @@ void main() {
     );
 
     final closed = tester.widget<Text>(find.text('Alpha'));
-    expect(closed.style?.fontSize, TimeItSize.dropdownLabelSize);
+    expect(closed.style?.fontSize, DoItTypography.sizeMd);
 
     await tester.tap(find.byType(ChoiceField<String>));
     await tester.pumpAndSettle();
 
     final menuAlpha = tester.widget<Text>(find.text('Alpha').last);
     final menuBeta = tester.widget<Text>(find.text('Beta'));
-    expect(menuAlpha.style?.fontSize, TimeItSize.dropdownLabelSize);
-    expect(menuBeta.style?.fontSize, TimeItSize.dropdownLabelSize);
+    expect(menuAlpha.style?.fontSize, DoItTypography.sizeMd);
+    expect(menuBeta.style?.fontSize, DoItTypography.sizeMd);
     expect(menuAlpha.style?.fontSize, closed.style?.fontSize);
-    expect(menuAlpha.style?.height, TimeItTypography.lineTight);
-    expect(menuBeta.style?.height, TimeItTypography.lineTight);
+    expect(menuAlpha.style?.height, DoItTypography.lineTight);
+    expect(menuBeta.style?.height, DoItTypography.lineTight);
 
     final first = tester.getRect(find.widgetWithText(MenuItemButton, 'Alpha'));
     final second = tester.getRect(find.widgetWithText(MenuItemButton, 'Beta'));
-    expect(TimeItSize.menuItemHeight, 40);
     expect(first.height, 40);
     expect(second.height, 40);
-    expect(second.top, closeTo(first.bottom + TimeItSize.menuItemGap, 0.5));
+    expect(second.top, closeTo(first.bottom, 0.5));
   });
 
   test('theme dropdown and menu tokens keep the shared label size', () {
@@ -50,26 +49,12 @@ void main() {
       final theme = shoppedTheme(brightness);
       expect(
         theme.dropdownMenuTheme.textStyle?.fontSize,
-        TimeItSize.dropdownLabelSize,
+        DoItTypography.sizeMd,
       );
       expect(
-        theme.menuButtonTheme.style?.textStyle?.resolve({})?.fontSize,
-        TimeItSize.dropdownLabelSize,
+        theme.dropdownMenuTheme.textStyle?.fontFamily,
+        contains('PlusJakartaSans'),
       );
-      expect(
-        theme.menuButtonTheme.style?.textStyle?.resolve({})?.height,
-        TimeItTypography.lineTight,
-      );
-      expect(
-        theme.popupMenuTheme.textStyle?.height,
-        TimeItTypography.lineTight,
-      );
-      expect(theme.menuButtonTheme.style?.minimumSize?.resolve({})?.height, 40);
-      expect(
-        theme.popupMenuTheme.textStyle?.fontSize,
-        TimeItSize.dropdownLabelSize,
-      );
-      expect(theme.menuButtonTheme.style?.maximumSize?.resolve({})?.height, 40);
     }
   });
 
@@ -103,11 +88,11 @@ void main() {
     expect(second.top, closeTo(first.bottom, 0.5));
     expect(
       tester.widget<Text>(find.text('New list')).style?.fontSize,
-      TimeItSize.dropdownLabelSize,
+      DoItTypography.sizeMd,
     );
     expect(
       tester.widget<Text>(find.text('New list')).style?.height,
-      TimeItTypography.lineTight,
+      DoItTypography.lineTight,
     );
   });
 }

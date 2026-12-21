@@ -26,7 +26,7 @@ Windows and Mac use the side rail. An Android phone and an iPhone use the bottom
 
 <img src="assets/brand/Graphics/workflow-dark.svg" alt="Plan a shopping list, shop and check items, track pantry amounts, then choose and cook a recipe. Shopping and pantry suggestions require opting in." width="1472" height="660">
 
-<img src="assets/brand/Graphics/features-dark.svg" alt="ShopIt's three equal areas: Shopping, Pantry and Recipes. Keyline icons, MIT licensed." width="1472" height="340">
+<img src="assets/brand/Graphics/features-dark.svg" alt="ShopIt's three equal areas: Shopping, Pantry and Recipes. Material Symbols icons." width="1472" height="340">
 
 ## Controls
 

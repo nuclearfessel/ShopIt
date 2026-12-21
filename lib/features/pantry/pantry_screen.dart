@@ -8,7 +8,7 @@ import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../../ui/category_header.dart';
 import '../../ui/dialogs.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/choice_field.dart';
 import '../../ui/item_swipe.dart';
 import '../../ui/tip.dart';
@@ -65,7 +65,7 @@ class _PantryScreenState extends ConsumerState<PantryScreen> {
                           'Create your first pantry list',
                           child: FilledButton.icon(
                             onPressed: _newList,
-                            icon: const KeylineIcon(KeylineIcons.listPlus),
+                            icon: const Icon(ShopItIcons.newList),
                             label: const Text('Create a pantry list'),
                           ),
                         ),
@@ -143,7 +143,7 @@ class _PantryBody extends ConsumerWidget {
           ),
           PopupMenuButton<String>(
             tooltip: 'List options',
-            icon: const KeylineIcon(KeylineIcons.moreVertical),
+            icon: const Icon(ShopItIcons.moreVert),
             onSelected: (v) async {
               if (v == 'new') {
                 await onNewList();
@@ -423,7 +423,7 @@ class _PantryBody extends ConsumerWidget {
           listId: current.id,
           onScan: () => _scanPantry(context, db, categories, current.id),
         ),
-        child: const KeylineIcon(KeylineIcons.plus),
+        child: const Icon(ShopItIcons.add),
       ),
     );
   }
@@ -625,7 +625,7 @@ class _PantryTile extends StatelessWidget {
                     IconButton(
                       tooltip: 'Decrease',
                       visualDensity: VisualDensity.compact,
-                      icon: const KeylineIcon(KeylineIcons.circleMinus),
+                      icon: const Icon(ShopItIcons.removeCircle),
                       onPressed: item.quantity <= 0
                           ? null
                           : () => db.updatePantryQuantity(
@@ -642,7 +642,7 @@ class _PantryTile extends StatelessWidget {
                     IconButton(
                       tooltip: 'Increase',
                       visualDensity: VisualDensity.compact,
-                      icon: const KeylineIcon(KeylineIcons.circlePlus),
+                      icon: const Icon(ShopItIcons.addCircle),
                       onPressed: () =>
                           db.updatePantryQuantity(item.id, item.quantity + 1),
                     ),

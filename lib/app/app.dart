@@ -3,7 +3,7 @@ import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:timeit_ds/timeit_ds.dart';
+import 'package:doit_suite_ds/doit_suite_ds.dart';
 
 import '../data/providers.dart';
 import 'desktop_shortcuts.dart';
@@ -16,7 +16,7 @@ import '../features/settings/settings_dialog.dart';
 import 'theme_mode.dart';
 import 'title_bar.dart';
 import '../features/shopping/shopping_screen.dart';
-import '../ui/keyline/keyline_icon.dart';
+import '../ui/shopit_icons.dart';
 import '../ui/tip.dart';
 
 GoRouter _createRouter() => GoRouter(
@@ -48,18 +48,18 @@ GoRouter _createRouter() => GoRouter(
   ],
 );
 
-/// TimeIt accent vermilion. Kept as [shoppedSeed] so existing call sites
+/// Do-It Suite accent vermilion. Kept as [shoppedSeed] so existing call sites
 /// still resolve a single brand fill.
 const shoppedSeed = Color(0xFFAF4D00);
 
-/// Icons on TimeIt surfaces: near-black on light, near-white on dark.
+/// Icons on Do-It Suite surfaces: near-black on light, near-white on dark.
 const iconOnDark = Color(0xFFF4F4F5);
 const iconOnLight = Color(0xFF161618);
 
 ThemeData shoppedTheme(Brightness brightness) {
-  final colors = TimeItColorSemantic.of(brightness);
+  final colors = DoItColorSemantic.of(brightness);
   final icon = brightness == Brightness.dark ? iconOnDark : iconOnLight;
-  final base = TimeItTheme.of(brightness);
+  final base = DoItTheme.of(brightness);
   final scheme = base.colorScheme.copyWith(
     primary: colors.accent,
     onPrimary: colors.onAccent,
@@ -85,17 +85,34 @@ ThemeData shoppedTheme(Brightness brightness) {
 
   IconThemeData iconFor(Set<WidgetState> states) {
     if (states.contains(WidgetState.disabled)) {
-      return IconThemeData(color: colors.mute, size: TimeItSize.iconNav);
+      return IconThemeData(
+        color: colors.mute,
+        size: DoItSize.icon,
+        weight: 300,
+        fill: 0,
+      );
     }
     if (states.contains(WidgetState.selected)) {
-      return IconThemeData(color: colors.accent, size: TimeItSize.iconNav);
+      return IconThemeData(
+        color: colors.accent,
+        size: DoItSize.icon,
+        weight: 300,
+        fill: 0,
+      );
     }
-    return IconThemeData(color: icon, size: TimeItSize.iconNav);
+    return IconThemeData(
+      color: icon,
+      size: DoItSize.icon,
+      weight: 300,
+      fill: 0,
+    );
   }
 
   TextStyle navLabel(Set<WidgetState> states) {
     final selected = states.contains(WidgetState.selected);
-    return TimeItTypography.nav.copyWith(
+    return DoItTypography.subtitle.copyWith(
+      fontSize: DoItTypography.sizeXs,
+      height: DoItTypography.lineTight,
       color: selected ? colors.accent : icon,
     );
   }
@@ -111,8 +128,18 @@ ThemeData shoppedTheme(Brightness brightness) {
       // 40px inside a 48px tap target, so 12px of bar padding puts that
       // shape 16px from the right edge.
       actionsPadding: const EdgeInsets.only(right: 12),
-      iconTheme: IconThemeData(color: icon, size: TimeItSize.icon),
-      actionsIconTheme: IconThemeData(color: icon, size: TimeItSize.icon),
+      iconTheme: IconThemeData(
+        color: icon,
+        size: DoItSize.icon,
+        weight: 300,
+        fill: 0,
+      ),
+      actionsIconTheme: IconThemeData(
+        color: icon,
+        size: DoItSize.icon,
+        weight: 300,
+        fill: 0,
+      ),
     ),
     cardTheme: base.cardTheme.copyWith(
       color: colors.surface,
@@ -122,7 +149,7 @@ ThemeData shoppedTheme(Brightness brightness) {
       backgroundColor: colors.surface,
       surfaceTintColor: Colors.transparent,
     ),
-    iconTheme: base.iconTheme.copyWith(color: icon),
+    iconTheme: base.iconTheme.copyWith(color: icon, weight: 300, fill: 0),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(
         foregroundColor: icon,
@@ -140,19 +167,32 @@ ThemeData shoppedTheme(Brightness brightness) {
       indicatorColor: colors.surfaceElevated,
       selectedIconTheme: IconThemeData(
         color: colors.accent,
-        size: TimeItSize.iconNav,
+        size: DoItSize.icon,
+        weight: 300,
+        fill: 0,
       ),
-      unselectedIconTheme: IconThemeData(color: icon, size: TimeItSize.iconNav),
-      selectedLabelTextStyle: TimeItTypography.nav.copyWith(
+      unselectedIconTheme: IconThemeData(
+        color: icon,
+        size: DoItSize.icon,
+        weight: 300,
+        fill: 0,
+      ),
+      selectedLabelTextStyle: DoItTypography.subtitle.copyWith(
+        fontSize: DoItTypography.sizeXs,
+        height: DoItTypography.lineTight,
         color: colors.accent,
       ),
-      unselectedLabelTextStyle: TimeItTypography.nav.copyWith(color: icon),
+      unselectedLabelTextStyle: DoItTypography.subtitle.copyWith(
+        fontSize: DoItTypography.sizeXs,
+        height: DoItTypography.lineTight,
+        color: icon,
+      ),
     ),
     listTileTheme: base.listTileTheme.copyWith(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16),
       minVerticalPadding: 10,
-      titleTextStyle: TimeItTypography.body.copyWith(color: colors.fg),
-      subtitleTextStyle: TimeItTypography.subtitle.copyWith(color: colors.mute),
+      titleTextStyle: DoItTypography.body.copyWith(color: colors.fg),
+      subtitleTextStyle: DoItTypography.subtitle.copyWith(color: colors.mute),
     ),
   );
 }
@@ -207,9 +247,9 @@ class AppShell extends ConsumerWidget {
   final StatefulNavigationShell shell;
 
   static const _sections = [
-    (KeylineIcons.shoppingCart, 'Shopping'),
-    (KeylineIcons.archive, 'Pantry'),
-    (KeylineIcons.bookOpen, 'Recipes'),
+    (ShopItIcons.shoppingCart, 'Shopping'),
+    (ShopItIcons.pantry, 'Pantry'),
+    (ShopItIcons.recipes, 'Recipes'),
   ];
 
   /// Switches screen. A message (like "Deleted 2 items - UNDO") belongs to the
@@ -273,11 +313,8 @@ class AppShell extends ConsumerWidget {
               destinations: [
                 for (final d in _sections)
                   NavigationRailDestination(
-                    icon: Tip('Go to ${d.$2}', child: KeylineIcon(d.$1)),
-                    selectedIcon: Tip(
-                      'Go to ${d.$2}',
-                      child: KeylineIcon(d.$1),
-                    ),
+                    icon: Tip('Go to ${d.$2}', child: Icon(d.$1)),
+                    selectedIcon: Tip('Go to ${d.$2}', child: Icon(d.$1)),
                     label: Text(d.$2),
                   ),
               ],
@@ -300,14 +337,22 @@ class AppShell extends ConsumerWidget {
           destinations: [
             for (final d in _sections)
               NavigationDestination(
-                icon: KeylineIcon(d.$1),
-                selectedIcon: KeylineIcon(d.$1),
+                icon: Icon(d.$1),
+                selectedIcon: Icon(d.$1),
                 label: d.$2,
                 tooltip: 'Go to ${d.$2}',
               ),
             NavigationDestination(
-              icon: KeylineIcon(KeylineIcons.settings, color: icon),
-              selectedIcon: KeylineIcon(KeylineIcons.settings, color: icon),
+              icon: Icon(
+                ShopItIcons.settings,
+                color: icon,
+                fill: ShopItIcons.settingsFill,
+              ),
+              selectedIcon: Icon(
+                ShopItIcons.settings,
+                color: icon,
+                fill: ShopItIcons.settingsFill,
+              ),
               label: 'Settings',
               tooltip: 'Settings',
             ),
@@ -359,10 +404,11 @@ class _SettingsRailButton extends StatelessWidget {
                 child: Center(
                   child: Tip(
                     'Settings',
-                    child: KeylineIcon(
-                      KeylineIcons.settings,
+                    child: Icon(
+                      ShopItIcons.settings,
                       color: color,
-                      size: TimeItSize.iconNav,
+                      size: DoItSize.icon,
+                      fill: ShopItIcons.settingsFill,
                     ),
                   ),
                 ),

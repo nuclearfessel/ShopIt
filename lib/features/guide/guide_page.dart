@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../app/form_factor.dart';
 import '../../ui/choice_field.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/tip.dart';
 import 'guide_document.dart';
 
@@ -125,7 +125,7 @@ class _GuidePageState extends State<GuidePage> {
         actions: [
           IconButton(
             tooltip: 'Close the user guide',
-            icon: const KeylineIcon(KeylineIcons.x),
+            icon: const Icon(ShopItIcons.close),
             onPressed: () {
               final close = widget.onClose;
               if (close != null) {

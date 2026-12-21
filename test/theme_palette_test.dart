@@ -7,7 +7,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shopped/app/app.dart';
 import 'package:shopped/app/title_bar.dart';
 import 'package:shopped/ui/category_color.dart';
-import 'package:shopped/ui/keyline/keyline_icon.dart';
 
 void main() {
   final cases = <Brightness, _Palette>{
@@ -31,7 +30,7 @@ void main() {
     ),
   };
 
-  test('both themes use the TimeIt accent and surfaces', () {
+  test('both themes use the Do-It Suite accent and surfaces', () {
     expect(shoppedSeed, const Color(0xFFAF4D00));
     for (final brightness in Brightness.values) {
       final theme = shoppedTheme(brightness);
@@ -44,9 +43,8 @@ void main() {
         theme.textTheme.bodyMedium?.fontFamily,
         contains('PlusJakartaSans'),
       );
-      expect(theme.textTheme.bodyMedium?.height, 1.5);
-      expect(theme.textTheme.titleLarge?.height, 1.28);
-      expect(theme.textTheme.bodySmall?.height, 1.45);
+      expect(theme.textTheme.bodyMedium?.height, 1.35);
+      expect(theme.textTheme.bodySmall?.height, 1.35);
     }
   });
 
@@ -109,8 +107,8 @@ void main() {
         12,
       );
       expect(theme.navigationRailTheme.unselectedLabelTextStyle?.fontSize, 12);
-      expect(theme.navigationBarTheme.iconTheme?.resolve({})?.size, 20);
-      expect(theme.navigationRailTheme.unselectedIconTheme?.size, 20);
+      expect(theme.navigationBarTheme.iconTheme?.resolve({})?.size, 24);
+      expect(theme.navigationRailTheme.unselectedIconTheme?.size, 24);
       expect(
         theme.listTileTheme.contentPadding,
         const EdgeInsets.symmetric(horizontal: 16),
@@ -166,7 +164,7 @@ void main() {
     }
   });
 
-  testWidgets('the floating button uses the TimeIt accent fill', (
+  testWidgets('the floating button uses the Do-It Suite accent fill', (
     tester,
   ) async {
     for (final brightness in Brightness.values) {
@@ -250,10 +248,10 @@ void main() {
       );
       await tester.pump();
 
-      KeylineIcon closeIcon() => tester.widget<KeylineIcon>(
+      Icon closeIcon() => tester.widget<Icon>(
         find.descendant(
           of: find.byTooltip('Close'),
-          matching: find.byType(KeylineIcon),
+          matching: find.byType(Icon),
         ),
       );
 

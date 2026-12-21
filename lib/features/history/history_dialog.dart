@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/database.dart';
 import '../../data/providers.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/tip.dart';
 
 /// Everything the user has added before. Tap one to add it to [list] again;
@@ -75,12 +75,12 @@ class _HistoryDialogState extends ConsumerState<HistoryDialog> {
                 decoration: InputDecoration(
                   hintText: 'Search your history',
                   isDense: true,
-                  prefixIcon: const KeylineIcon(KeylineIcons.search),
+                  prefixIcon: const Icon(ShopItIcons.search),
                   suffixIcon: _filter.text.isEmpty
                       ? null
                       : IconButton(
                           tooltip: 'Clear search',
-                          icon: const KeylineIcon(KeylineIcons.x),
+                          icon: const Icon(ShopItIcons.close),
                           onPressed: () => setState(_filter.clear),
                         ),
                 ),
@@ -112,10 +112,10 @@ class _HistoryDialogState extends ConsumerState<HistoryDialog> {
                               key: ValueKey(e.id),
                               dense: true,
                               contentPadding: EdgeInsets.zero,
-                              leading: KeylineIcon(
+                              leading: Icon(
                                 _added.contains(e.id)
-                                    ? KeylineIcons.check
-                                    : KeylineIcons.plus,
+                                    ? ShopItIcons.check
+                                    : ShopItIcons.add,
                               ),
                               title: Tip(
                                 'Add "${e.name}" to "${widget.list.name}"',
@@ -130,7 +130,7 @@ class _HistoryDialogState extends ConsumerState<HistoryDialog> {
                               onTap: () => _add(e),
                               trailing: IconButton(
                                 tooltip: 'Remove from history',
-                                icon: const KeylineIcon(KeylineIcons.bin),
+                                icon: const Icon(ShopItIcons.delete),
                                 onPressed: () => db.removeHistory(e.id),
                               ),
                             ),

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:timeit_ds/timeit_ds.dart';
+import 'package:doit_suite_ds/doit_suite_ds.dart';
 import 'package:window_manager/window_manager.dart';
 
-import '../ui/keyline/keyline_icon.dart';
+import '../ui/shopit_icons.dart';
 import '../ui/tip.dart';
 
 /// Custom window title bar that replaces the native Windows one so the whole
@@ -82,19 +82,19 @@ class _AppTitleBarState extends State<AppTitleBar> with WindowListener {
             ),
             _Dot(
               tooltip: 'Minimize',
-              icon: KeylineIcons.minus,
+              icon: ShopItIcons.remove,
               color: lime,
               onTap: () => windowManager.minimize(),
             ),
             _Dot(
               tooltip: _maximized ? 'Restore' : 'Maximize',
-              icon: _maximized ? KeylineIcons.copy : KeylineIcons.square,
+              icon: _maximized ? ShopItIcons.restore : ShopItIcons.maximize,
               color: lime,
               onTap: _toggleMaximize,
             ),
             _Dot(
               tooltip: 'Close',
-              icon: KeylineIcons.x,
+              icon: ShopItIcons.close,
               color: lime,
               hover: scheme.error,
               onTap: () => windowManager.close(),
@@ -125,7 +125,7 @@ class _Dot extends StatefulWidget {
     this.hover,
   });
   final String tooltip;
-  final KeylineIconData icon;
+  final IconData icon;
   final Color color;
   final Color? hover;
   final VoidCallback onTap;
@@ -156,11 +156,11 @@ class _DotState extends State<_Dot> {
             height: 32,
             margin: const EdgeInsets.symmetric(horizontal: 2),
             decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
-            child: KeylineIcon(
+            child: Icon(
               widget.icon,
               size: 16,
               color: _over && widget.hover != null
-                  ? TimeItColorSemantic.onChrome
+                  ? DoItColorSemantic.onChrome
                   : widget.color,
             ),
           ),

@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../../ui/dialogs.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/tip.dart';
 
 /// Rename, reorder, add and delete shopping lists ("Manage lists").
@@ -90,9 +90,7 @@ class ManageListsDialog extends ConsumerWidget {
                                 'Drag to reorder',
                                 child: ReorderableDragStartListener(
                                   index: i,
-                                  child: const KeylineIcon(
-                                    KeylineIcons.gripVertical,
-                                  ),
+                                  child: const Icon(ShopItIcons.drag),
                                 ),
                               ),
                               title: Text(
@@ -104,12 +102,12 @@ class ManageListsDialog extends ConsumerWidget {
                                 children: [
                                   IconButton(
                                     tooltip: 'Rename list',
-                                    icon: const KeylineIcon(KeylineIcons.pen),
+                                    icon: const Icon(ShopItIcons.edit),
                                     onPressed: () => rename(lists[i]),
                                   ),
                                   IconButton(
                                     tooltip: 'Delete list',
-                                    icon: const KeylineIcon(KeylineIcons.bin),
+                                    icon: const Icon(ShopItIcons.delete),
                                     onPressed: () => remove(lists[i]),
                                   ),
                                 ],
@@ -131,7 +129,7 @@ class ManageListsDialog extends ConsumerWidget {
                     );
                     if (name != null) await db.addList(name, kind: kind);
                   },
-                  icon: const KeylineIcon(KeylineIcons.listPlus),
+                  icon: const Icon(ShopItIcons.newList),
                   label: const Text('New list'),
                 ),
               ),

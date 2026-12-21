@@ -13,6 +13,10 @@ android/app/debug/
 android/app/profile/
 android/app/release/
 
+# Local / CI override that points doit_suite_ds at a checkout.
+pubspec_overrides.yaml
+.deps/
+
 # Fastlane local leftovers
 ios/fastlane/report.xml
 ios/fastlane/Preview.html

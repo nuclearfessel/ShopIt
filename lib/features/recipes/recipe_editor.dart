@@ -5,7 +5,7 @@ import '../../data/catalog_seed.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../../ui/choice_field.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/phone_page.dart';
 import '../../ui/tip.dart';
 import '../catalog/catalog_suggestions.dart';
@@ -315,7 +315,7 @@ class _RecipeEditorDialogState extends ConsumerState<RecipeEditorDialog> {
             ),
             trailing: IconButton(
               tooltip: 'Remove ${line.name}',
-              icon: const KeylineIcon(KeylineIcons.bin),
+              icon: const Icon(ShopItIcons.delete),
               onPressed: () =>
                   ref.read(databaseProvider).deleteRecipeIngredient(line.id),
             ),
@@ -332,7 +332,7 @@ class _RecipeEditorDialogState extends ConsumerState<RecipeEditorDialog> {
           controller: _ingredientName,
           decoration: const InputDecoration(
             labelText: 'Add an ingredient',
-            prefixIcon: KeylineIcon(KeylineIcons.search),
+            prefixIcon: Icon(ShopItIcons.search),
           ),
           onChanged: (_) {
             if (mounted) setState(() {});
@@ -427,7 +427,7 @@ class _RecipeEditorDialogState extends ConsumerState<RecipeEditorDialog> {
             automaticallyImplyLeading: false,
             leading: IconButton(
               tooltip: 'Close this recipe',
-              icon: const KeylineIcon(KeylineIcons.x),
+              icon: const Icon(ShopItIcons.close),
               onPressed: _closePage,
             ),
             title: const Text('Recipe'),

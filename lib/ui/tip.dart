@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:timeit_ds/timeit_ds.dart';
+import 'package:doit_suite_ds/doit_suite_ds.dart';
 
 /// A tooltip with the app's standard timing. Every control the user can click
 /// or tap should have one; wrap buttons (which have no tooltip of their own)
@@ -31,17 +31,15 @@ PopupMenuItem<String> tipMenuItem({
   required String label,
 }) => PopupMenuItem<String>(
   value: value,
-  height: TimeItSize.menuItemHeight,
-  padding: const EdgeInsets.symmetric(
-    horizontal: TimeItSize.menuItemPaddingX,
-    vertical: TimeItSize.menuItemPaddingY,
-  ),
+  height: 40,
+  padding: const EdgeInsets.symmetric(horizontal: 16),
   child: Tip(
     tip,
     child: Text(
       label,
-      style: TimeItTypography.dropdownMenu.copyWith(
-        fontSize: TimeItSize.dropdownLabelSize,
+      style: DoItTypography.body.copyWith(
+        fontSize: DoItTypography.sizeMd,
+        height: DoItTypography.lineTight,
       ),
     ),
   ),

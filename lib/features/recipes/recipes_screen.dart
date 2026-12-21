@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../../ui/dialogs.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/tip.dart';
 import 'recipe_editor.dart';
 
@@ -22,7 +22,7 @@ class RecipesScreen extends ConsumerWidget {
         heroTag: 'recipes-add',
         tooltip: 'New recipe',
         onPressed: () => _newRecipe(context, ref),
-        child: const KeylineIcon(KeylineIcons.bookPlus),
+        child: const Icon(ShopItIcons.newRecipe),
       ),
       body: recipes.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -37,7 +37,7 @@ class RecipesScreen extends ConsumerWidget {
             children: [
               for (final recipe in rows)
                 ListTile(
-                  leading: const KeylineIcon(KeylineIcons.bookOpen),
+                  leading: const Icon(ShopItIcons.recipes),
                   title: Tip('Open ${recipe.name}', child: Text(recipe.name)),
                   subtitle: Text('${_servingsLabel(recipe.servings)} servings'),
                   onTap: () => showRecipeEditor(context, recipe: recipe),

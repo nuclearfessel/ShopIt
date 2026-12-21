@@ -23,7 +23,7 @@ import '../lists/manage_lists_dialog.dart';
 import '../settings/list_handoff.dart';
 import '../settings/swipe_actions.dart';
 import 'tax_rates_dialog.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/category_header.dart';
 import '../../ui/dialogs.dart';
 import '../../ui/choice_field.dart';
@@ -356,7 +356,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
                           'Create your first list',
                           child: FilledButton.icon(
                             onPressed: _newList,
-                            icon: const KeylineIcon(KeylineIcons.listPlus),
+                            icon: const Icon(ShopItIcons.newList),
                             label: const Text('Create a list'),
                           ),
                         ),
@@ -417,7 +417,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
             actions: [
               PopupMenuButton<String>(
                 tooltip: 'List options',
-                icon: const KeylineIcon(KeylineIcons.moreVertical),
+                icon: const Icon(ShopItIcons.moreVert),
                 onSelected: (v) async {
                   if (v == 'new') {
                     await _newList();
@@ -692,7 +692,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
                         hintText: 'Search or add an item',
                         prefixIcon: const Padding(
                           padding: EdgeInsets.only(left: 8),
-                          child: KeylineIcon(KeylineIcons.search),
+                          child: Icon(ShopItIcons.search),
                         ),
                         border: const OutlineInputBorder(),
                         suffixIcon: Padding(
@@ -703,7 +703,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
                               if (_controller.text.trim().isNotEmpty)
                                 IconButton(
                                   tooltip: 'Edit details before adding',
-                                  icon: const KeylineIcon(KeylineIcons.pen),
+                                  icon: const Icon(ShopItIcons.edit),
                                   onPressed: () => _addWithDetails(
                                     current,
                                     taxCtx,
@@ -712,7 +712,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
                                 ),
                               IconButton(
                                 tooltip: 'History',
-                                icon: const KeylineIcon(KeylineIcons.history),
+                                icon: const Icon(ShopItIcons.history),
                                 onPressed: () => showDialog<void>(
                                   context: context,
                                   builder: (_) => HistoryDialog(list: current),
@@ -723,7 +723,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
                               ),
                               IconButton(
                                 tooltip: 'Add item',
-                                icon: const KeylineIcon(KeylineIcons.plus),
+                                icon: const Icon(ShopItIcons.add),
                                 onPressed: () => _submit(current),
                               ),
                             ],
@@ -982,7 +982,7 @@ class _CartSection extends StatelessWidget {
                           tooltip: 'Add to pantry',
                           visualDensity: compact,
                           iconSize: 20,
-                          icon: const KeylineIcon(KeylineIcons.archive),
+                          icon: const Icon(ShopItIcons.pantry),
                           onPressed: onStockPantry,
                         )
                       : Tip(
@@ -990,10 +990,7 @@ class _CartSection extends StatelessWidget {
                           child: TextButton.icon(
                             style: small,
                             onPressed: onStockPantry,
-                            icon: const KeylineIcon(
-                              KeylineIcons.archive,
-                              size: 16,
-                            ),
+                            icon: const Icon(ShopItIcons.pantry, size: 16),
                             label: const Text('Add to pantry'),
                           ),
                         );
@@ -1024,14 +1021,14 @@ class _CartSection extends StatelessWidget {
                                     tooltip: 'Uncheck all',
                                     visualDensity: compact,
                                     iconSize: 20,
-                                    icon: const KeylineIcon(KeylineIcons.listX),
+                                    icon: const Icon(ShopItIcons.uncheckAll),
                                     onPressed: onUncheckAll,
                                   ),
                                   IconButton(
                                     tooltip: 'Delete all',
                                     visualDensity: compact,
                                     iconSize: 20,
-                                    icon: const KeylineIcon(KeylineIcons.bin2),
+                                    icon: const Icon(ShopItIcons.deleteSweep),
                                     onPressed: onDeleteAll,
                                   ),
                                 ] else ...[
@@ -1041,8 +1038,8 @@ class _CartSection extends StatelessWidget {
                                     child: TextButton.icon(
                                       style: small,
                                       onPressed: onUncheckAll,
-                                      icon: const KeylineIcon(
-                                        KeylineIcons.listX,
+                                      icon: const Icon(
+                                        ShopItIcons.uncheckAll,
                                         size: 16,
                                       ),
                                       label: const Text('Uncheck all'),
@@ -1054,8 +1051,8 @@ class _CartSection extends StatelessWidget {
                                     child: TextButton.icon(
                                       style: small,
                                       onPressed: onDeleteAll,
-                                      icon: const KeylineIcon(
-                                        KeylineIcons.bin2,
+                                      icon: const Icon(
+                                        ShopItIcons.deleteSweep,
                                         size: 16,
                                       ),
                                       label: const Text('Delete all'),

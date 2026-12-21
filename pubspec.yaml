@@ -38,6 +38,7 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  material_symbols_icons: ^4.2960.0
   flutter_riverpod: ^3.4.3
   go_router: ^18.1.0
   drift: ^2.35.2
@@ -50,7 +51,6 @@ dependencies:
   http: ^1.6.0
   shared_preferences: ^2.5.6
   intl: ^0.20.3
-  path_drawing: ^1.0.1
   file_picker: ^13.1.0
   package_info_plus: ^10.2.2
   mqtt_client: ^10.13.0
@@ -58,8 +58,13 @@ dependencies:
   url_launcher: ^6.3.3
   qr: ^4.0.0
   desktop_multi_window: ^0.3.1
-  timeit_ds:
-    path: packages/timeit_ds
+  # Do-It Suite DS: GitHub nuclearfessel/Do-It-Suite-DS.
+  # Local machines override this to ../Do-It-Suite-DS via
+  # tool/prepare_doit_suite_ds.py (writes pubspec_overrides.yaml).
+  doit_suite_ds:
+    git:
+      url: https://github.com/nuclearfessel/Do-It-Suite-DS.git
+      ref: updates-fixes
 dev_dependencies:
   flutter_test:
     sdk: flutter

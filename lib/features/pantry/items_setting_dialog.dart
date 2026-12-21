@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/database.dart';
 import '../../data/providers.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/tip.dart';
 
 /// How a pantry list shows amounts: low or stocked, or an exact number,
@@ -28,8 +28,8 @@ class _PantryItemsSettingDialogState
     Widget option(String value, String title, String subtitle) => ListTile(
       dense: true,
       contentPadding: EdgeInsets.zero,
-      leading: KeylineIcon(
-        _mode == value ? KeylineIcons.circleCheck : KeylineIcons.circle,
+      leading: Icon(
+        _mode == value ? ShopItIcons.checkCircle : ShopItIcons.radioUnchecked,
       ),
       title: Tip(
         'Show every item as ${value == 'level' ? 'low or stocked' : 'an exact amount'}',

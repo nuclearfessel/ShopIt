@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:timeit_ds/timeit_ds.dart';
+import 'package:doit_suite_ds/doit_suite_ds.dart';
 
-import 'keyline/keyline_icon.dart';
+import 'shopit_icons.dart';
 import 'tip.dart';
 
 /// One choice in a [ChoiceField].
@@ -11,6 +11,10 @@ class Choice<T> {
   final T value;
   final String label;
 }
+
+const _menuItemHeight = 40.0;
+const _menuItemPaddingX = 16.0;
+const _menuMaxHeight = 320.0;
 
 /// A pull-down that opens a card of rows, styled like the item suggestions
 /// under the add bar (same card color and shape, same row density, selected
@@ -58,11 +62,11 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
     final base =
         widget.textStyle ??
         theme.dropdownMenuTheme.textStyle ??
-        TimeItTypography.dropdown.copyWith(
+        DoItTypography.body.copyWith(
           color: theme.colorScheme.onSurface,
-          fontSize: TimeItSize.dropdownLabelSize,
+          fontSize: DoItTypography.sizeMd,
         );
-    return base.copyWith(fontSize: TimeItSize.dropdownLabelSize);
+    return base.copyWith(fontSize: DoItTypography.sizeMd);
   }
 
   @override
@@ -87,16 +91,12 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
                 Colors.transparent,
               ),
               elevation: const WidgetStatePropertyAll(0),
-              padding: const WidgetStatePropertyAll(
-                EdgeInsets.symmetric(vertical: TimeItSize.menuPaddingY),
-              ),
+              padding: const WidgetStatePropertyAll(EdgeInsets.zero),
               minimumSize: WidgetStatePropertyAll(Size(width, 0)),
-              maximumSize: WidgetStatePropertyAll(
-                Size(width, TimeItSize.menuMaxHeight),
-              ),
+              maximumSize: WidgetStatePropertyAll(Size(width, _menuMaxHeight)),
               shape: WidgetStatePropertyAll(
                 RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(TimeItSize.menuRadius),
+                  borderRadius: BorderRadius.circular(DoItRadius.md),
                   side: BorderSide(color: scheme.outlineVariant),
                 ),
               ),
@@ -106,23 +106,20 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
                 MenuItemButton(
                   style: ButtonStyle(
                     minimumSize: const WidgetStatePropertyAll(
-                      Size(0, TimeItSize.menuItemHeight),
+                      Size(0, _menuItemHeight),
                     ),
                     maximumSize: const WidgetStatePropertyAll(
-                      Size(double.infinity, TimeItSize.menuItemHeight),
+                      Size(double.infinity, _menuItemHeight),
                     ),
                     padding: const WidgetStatePropertyAll(
-                      EdgeInsets.symmetric(
-                        horizontal: TimeItSize.menuItemPaddingX,
-                        vertical: TimeItSize.menuItemPaddingY,
-                      ),
+                      EdgeInsets.symmetric(horizontal: _menuItemPaddingX),
                     ),
                     textStyle: WidgetStatePropertyAll(
                       style.copyWith(
                         fontWeight: c.value == value
                             ? FontWeight.w600
                             : FontWeight.w400,
-                        height: TimeItTypography.lineTight,
+                        height: DoItTypography.lineTight,
                       ),
                     ),
                     foregroundColor: WidgetStatePropertyAll(scheme.onSurface),
@@ -130,9 +127,9 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   trailingIcon: c.value == value
-                      ? KeylineIcon(
-                          KeylineIcons.check,
-                          size: TimeItSize.iconNav,
+                      ? Icon(
+                          ShopItIcons.check,
+                          size: DoItSize.icon,
                           color: scheme.primary,
                         )
                       : null,
@@ -151,7 +148,7 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
                           fontWeight: c.value == value
                               ? FontWeight.w600
                               : FontWeight.w400,
-                          height: TimeItTypography.lineTight,
+                          height: DoItTypography.lineTight,
                         ),
                       ),
                     ),
@@ -164,8 +161,8 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
                 overflow: TextOverflow.ellipsis,
                 style: style,
               );
-              final chevron = KeylineIcon(
-                KeylineIcons.chevronDown,
+              final chevron = Icon(
+                ShopItIcons.expandMore,
                 color: scheme.onSurfaceVariant,
               );
               return InkWell(

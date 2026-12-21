@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shopped/app/app.dart';
 import 'package:shopped/data/database.dart';
-import 'package:shopped/ui/keyline/keyline_icon.dart';
+import 'package:shopped/ui/shopit_icons.dart';
 
 import '../test/support/harness.dart';
 
@@ -19,39 +19,39 @@ final _shotTime = DateTime(2026, 1, 1);
 /// One-shot: `flutter test tool/capture_guide_images.dart`
 ///
 /// Writes the icons and screens used by docs/usage.md. Icons match the app
-/// dark theme: TimeIt vermilion on a transparent background.
+/// dark theme: Do-It Suite vermilion on a transparent background.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
-    await _loadTimeItFonts();
+    await _loadDoItFonts();
   });
 
   testWidgets('capture guide icons and screens', (tester) async {
     final iconDir = Directory('docs/icons')..createSync(recursive: true);
     final shotDir = Directory('docs/screenshots')..createSync(recursive: true);
 
-    const icons = <String, KeylineIconData>{
-      'shopping': KeylineIcons.shoppingCart,
-      'pantry': KeylineIcons.archive,
-      'recipes': KeylineIcons.bookOpen,
-      'scan': KeylineIcons.scanBarcode,
-      'settings': KeylineIcons.settings,
-      'more': KeylineIcons.moreVertical,
-      'search': KeylineIcons.search,
-      'pen': KeylineIcons.pen,
-      'history': KeylineIcons.history,
-      'plus': KeylineIcons.plus,
-      'uncheck': KeylineIcons.listX,
-      'delete': KeylineIcons.bin2,
-      'bin': KeylineIcons.bin,
-      'new-list': KeylineIcons.listPlus,
-      'sun': KeylineIcons.sun,
-      'moon': KeylineIcons.moon,
-      'monitor': KeylineIcons.monitor,
-      'tax': KeylineIcons.percent,
-      'locate': KeylineIcons.locateFixed,
+    const icons = <String, IconData>{
+      'shopping': ShopItIcons.shoppingCart,
+      'pantry': ShopItIcons.pantry,
+      'recipes': ShopItIcons.recipes,
+      'scan': ShopItIcons.scan,
+      'settings': ShopItIcons.settings,
+      'more': ShopItIcons.moreVert,
+      'search': ShopItIcons.search,
+      'pen': ShopItIcons.edit,
+      'history': ShopItIcons.history,
+      'plus': ShopItIcons.add,
+      'uncheck': ShopItIcons.uncheckAll,
+      'delete': ShopItIcons.deleteSweep,
+      'bin': ShopItIcons.delete,
+      'new-list': ShopItIcons.newList,
+      'sun': ShopItIcons.lightMode,
+      'moon': ShopItIcons.darkMode,
+      'monitor': ShopItIcons.systemTheme,
+      'tax': ShopItIcons.percent,
+      'locate': ShopItIcons.myLocation,
     };
 
     for (final entry in icons.entries) {
@@ -59,8 +59,24 @@ void main() {
         tester,
         width: 48,
         height: 48,
-        child: Center(
-          child: KeylineIcon(entry.value, size: 32, color: iconOnDark),
+        child: Material(
+          type: MaterialType.transparency,
+          child: IconTheme(
+            data: const IconThemeData(
+              size: 32,
+              color: iconOnDark,
+              weight: 300,
+              fill: 0,
+            ),
+            child: Center(
+              child: Icon(
+                entry.value,
+                size: 32,
+                color: iconOnDark,
+                fill: entry.key == 'settings' ? ShopItIcons.settingsFill : 0,
+              ),
+            ),
+          ),
         ),
       );
       await _write(tester, File('${iconDir.path}/${entry.key}.png'), bytes);
@@ -298,10 +314,13 @@ Future<Uint8List> _pngOf(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    Center(
-      child: RepaintBoundary(
-        key: key,
-        child: SizedBox(width: width, height: height, child: child),
+    Directionality(
+      textDirection: TextDirection.ltr,
+      child: Center(
+        child: RepaintBoundary(
+          key: key,
+          child: SizedBox(width: width, height: height, child: child),
+        ),
       ),
     ),
   );
@@ -335,23 +354,49 @@ Future<void> _write(WidgetTester tester, File file, Uint8List bytes) async {
   expect(file.lengthSync(), greaterThan(200));
 }
 
-Future<void> _loadTimeItFonts() async {
+Future<void> _loadDoItFonts() async {
   Future<ByteData> font(String path) async {
     final bytes = await File(path).readAsBytes();
     return ByteData.sublistView(Uint8List.fromList(bytes));
   }
 
-  const root = 'packages/timeit_ds/assets/fonts';
-  final display = FontLoader('packages/timeit_ds/HeptaSlab')
+  final root = '${_packageRoot('doit_suite_ds')}/assets/fonts';
+  final display = FontLoader('packages/doit_suite_ds/HeptaSlab')
     ..addFont(font('$root/HeptaSlab-Regular.ttf'))
     ..addFont(font('$root/HeptaSlab-Medium.ttf'))
     ..addFont(font('$root/HeptaSlab-SemiBold.ttf'))
     ..addFont(font('$root/HeptaSlab-Bold.ttf'));
-  final body = FontLoader('packages/timeit_ds/PlusJakartaSans')
+  final body = FontLoader('packages/doit_suite_ds/PlusJakartaSans')
     ..addFont(font('$root/PlusJakartaSans-Regular.ttf'))
     ..addFont(font('$root/PlusJakartaSans-Medium.ttf'))
     ..addFont(font('$root/PlusJakartaSans-SemiBold.ttf'))
     ..addFont(font('$root/PlusJakartaSans-Bold.ttf'));
   await display.load();
   await body.load();
+  await _loadMaterialSymbols();
+}
+
+String _packageRoot(String name) {
+  final configFile = File('.dart_tool/package_config.json');
+  final config = configFile.readAsStringSync();
+  final rootUri = RegExp('"name": "$name",\\s*"rootUri": "([^"]+)"')
+      .firstMatch(config)!
+      .group(1)!;
+  final uri = Uri.parse(rootUri);
+  if (uri.scheme == 'file') return uri.toFilePath();
+  return configFile.parent.uri.resolveUri(uri).toFilePath();
+}
+
+Future<void> _loadMaterialSymbols() async {
+  final config = File('.dart_tool/package_config.json').readAsStringSync();
+  final rootUri = RegExp(
+    r'"name": "material_symbols_icons",\s*"rootUri": "([^"]+)"',
+  ).firstMatch(config)!.group(1)!;
+  final packageRoot = Uri.parse(rootUri).toFilePath();
+  final bytes = await File('$packageRoot/lib/fonts/MaterialSymbolsOutlined.ttf')
+      .readAsBytes();
+  final loader = FontLoader(
+    'packages/material_symbols_icons/MaterialSymbolsOutlined',
+  )..addFont(Future.value(ByteData.sublistView(Uint8List.fromList(bytes))));
+  await loader.load();
 }

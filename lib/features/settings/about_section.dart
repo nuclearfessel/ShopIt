@@ -4,7 +4,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../services/app_update.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/tip.dart';
 import '../guide/guide_window.dart';
 import 'legal_copy.dart';
@@ -187,7 +187,7 @@ class _AboutSectionState extends State<AboutSection> {
                     'Read how to use ShopIt',
                     child: TextButton.icon(
                       onPressed: () => showShoppedGuide(context),
-                      icon: const KeylineIcon(KeylineIcons.bookOpen, size: 18),
+                      icon: const Icon(ShopItIcons.guide, size: 18),
                       label: const Text('User guide'),
                       style: TextButton.styleFrom(
                         visualDensity: VisualDensity.compact,

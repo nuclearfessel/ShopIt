@@ -5,7 +5,7 @@ import '../../data/database.dart';
 import '../../data/providers.dart';
 import '../../data/tax_rules.dart';
 import '../../services/tax_lookup.dart';
-import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/shopit_icons.dart';
 import '../../ui/choice_field.dart';
 import '../../ui/tip.dart';
 
@@ -121,9 +121,9 @@ class _TaxRatesSectionState extends ConsumerState<TaxRatesSection> {
       dense: true,
       contentPadding: const EdgeInsets.only(left: 4, right: 0),
       leading: widget.listId == null
-          ? const KeylineIcon(KeylineIcons.percent)
-          : KeylineIcon(
-              isSelected ? KeylineIcons.circleCheck : KeylineIcons.circle,
+          ? const Icon(ShopItIcons.percent)
+          : Icon(
+              isSelected ? ShopItIcons.checkCircle : ShopItIcons.radioUnchecked,
             ),
       title: Tip(
         widget.listId == null ? 'Edit this rate' : 'Use this rate for the list',
@@ -166,13 +166,13 @@ class _TaxRatesSectionState extends ConsumerState<TaxRatesSection> {
                 IconButton(
                   tooltip: 'Edit rate',
                   visualDensity: VisualDensity.compact,
-                  icon: const KeylineIcon(KeylineIcons.pen),
+                  icon: const Icon(ShopItIcons.edit),
                   onPressed: () => _editRate(context, db, existing: r),
                 ),
                 IconButton(
                   tooltip: 'Delete rate',
                   visualDensity: VisualDensity.compact,
-                  icon: const KeylineIcon(KeylineIcons.bin),
+                  icon: const Icon(ShopItIcons.delete),
                   onPressed: () => db.deleteTaxRate(r.id),
                 ),
               ],
@@ -202,7 +202,7 @@ class _TaxRatesSectionState extends ConsumerState<TaxRatesSection> {
                           await db.setListTaxRate(listId, id);
                         }
                       },
-                icon: const KeylineIcon(KeylineIcons.plus),
+                icon: const Icon(ShopItIcons.add),
                 label: const Text('Add a tax rate'),
               ),
             ),
@@ -210,7 +210,7 @@ class _TaxRatesSectionState extends ConsumerState<TaxRatesSection> {
               'Find the tax rate for where you are',
               child: TextButton.icon(
                 onPressed: _busy ? null : _useLocation,
-                icon: const KeylineIcon(KeylineIcons.locateFixed),
+                icon: const Icon(ShopItIcons.myLocation),
                 label: const Text('Use my location'),
               ),
             ),

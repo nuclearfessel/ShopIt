@@ -62,6 +62,14 @@ jobs:
         with:
           flutter-version: '3.47.9'
           channel: stable
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Point at Do-It Suite DS
+        env:
+          DOIT_SUITE_DS_TOKEN: ${{ secrets.DOIT_SUITE_DS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tool/prepare_doit_suite_ds.py
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
