@@ -125,7 +125,7 @@ void main() {
         if (find.byType(GuidePage).evaluate().isNotEmpty) break;
       }
       expect(find.byType(GuidePage), findsOneWidget);
-      expect(find.text('Using Shopped'), findsOneWidget);
+      expect(find.text('Using ShopIt'), findsOneWidget);
     } finally {
       debugGuideOpensInSeparateWindow = null;
       debugDefaultTargetPlatformOverride = null;

@@ -1,4 +1,4 @@
-/// Parsed Using Shopped guide, from the same `docs/usage.md` the site uses.
+/// Parsed Using ShopIt guide, from the same `docs/usage.md` the site uses.
 class GuideDocument {
   const GuideDocument({required this.intro, required this.sections});
 
@@ -54,7 +54,7 @@ class GuideBlock {
 
 /// Drops the site chrome at the top of usage.md, matching the HTML guide.
 String stripGuideChrome(String markdown) {
-  var text = markdown.replaceFirst(RegExp(r'^#\s+Using Shopped\s*\n+'), '');
+  var text = markdown.replaceFirst(RegExp(r'^#\s+Using ShopIt\s*\n+'), '');
   text = text.replaceFirst(
     RegExp(r'^<p\s+align="center">[\s\S]*?</p>\s*', caseSensitive: false),
     '',

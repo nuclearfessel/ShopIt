@@ -59,7 +59,7 @@ void main() {
     UrlLauncherPlatform.instance = launcher;
     addTearDown(() => UrlLauncherPlatform.instance = previous);
     PackageInfo.setMockInitialValues(
-      appName: 'Shopped',
+      appName: 'ShopIt',
       packageName: 'shopped',
       version: '1.2.3',
       buildNumber: '42',
@@ -78,7 +78,7 @@ void main() {
         await tester.tap(find.text(shoppedSiteUrl));
         await tester.pumpAndSettle();
         expect(
-          find.bySemanticsLabel("Couldn't open Shopped site"),
+          find.bySemanticsLabel("Couldn't open ShopIt site"),
           findsOneWidget,
         );
         expect(

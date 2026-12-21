@@ -537,7 +537,7 @@ void main() {
     expect(find.text('Create cloud code'), findsOneWidget);
     expect(
       find.byTooltip(
-        'Share lists with Shopped on the other device on this Wi-Fi',
+        'Share lists with ShopIt on the other device on this Wi-Fi',
       ),
       findsOneWidget,
     );
@@ -550,7 +550,7 @@ void main() {
       200,
     );
     expect(find.text('ABOUT'), findsOneWidget);
-    expect(find.bySemanticsLabel('Shopped'), findsOneWidget);
+    expect(find.bySemanticsLabel('ShopIt'), findsOneWidget);
     expect(
       find.text('An open source shopping, pantry, and recipe app.'),
       findsOneWidget,

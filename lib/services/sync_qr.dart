@@ -10,7 +10,7 @@ const legacySyncQrPrefix = 'shopit:';
 String syncQrPayload(String code) =>
     '$syncQrPrefix${code.trim().toLowerCase()}';
 
-/// Household code inside a scan, or null when it is not a Shopped sync code.
+/// Household code inside a scan, or null when it is not a ShopIt sync code.
 String? householdFromQr(String raw) {
   final text = raw.trim();
   final lower = text.toLowerCase();

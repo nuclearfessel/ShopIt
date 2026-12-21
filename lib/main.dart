@@ -28,7 +28,7 @@ Future<void> main() async {
     await windowManager.ensureInitialized();
     await windowManager.waitUntilReadyToShow(
       WindowOptions(
-        title: 'Shopped',
+        title: 'ShopIt',
         size: const Size(1000, 720),
         // Narrower than this the layouts can't fit.
         minimumSize: const Size(360, 520),

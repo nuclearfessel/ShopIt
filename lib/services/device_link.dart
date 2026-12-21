@@ -11,10 +11,10 @@ import '../data/database.dart';
 import '../data/device_sync.dart';
 import 'cloud_mailbox.dart';
 
-/// Port Shopped listens on when this device is sharing lists.
+/// Port ShopIt listens on when this device is sharing lists.
 const shoppedSyncPort = 47821;
 
-/// Port used to notice other copies of Shopped on the same Wi-Fi.
+/// Port used to notice other copies of ShopIt on the same Wi-Fi.
 const shoppedBeaconPort = 47822;
 
 const shoppedSyncHeader = 'x-shopped-mac';
@@ -111,7 +111,7 @@ class ShoppedBeacon {
   }
 }
 
-/// Another Shopped that announced itself on this network.
+/// Another ShopIt that announced itself on this network.
 class NearbyDevice {
   const NearbyDevice({
     required this.id,
@@ -225,7 +225,7 @@ String? subnetBroadcast(String ipv4) {
   return '${parts[0]}.${parts[1]}.${parts[2]}.255';
 }
 
-/// Broadcasts "Shopped is here" and remembers the replies.
+/// Broadcasts "ShopIt is here" and remembers the replies.
 class DeviceDiscovery {
   RawDatagramSocket? _socket;
   Timer? _announce;

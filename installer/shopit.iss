@@ -1,4 +1,4 @@
-; Shopped Windows installer. The release workflow passes /DAppVersion=0.0.1.
+; ShopIt Windows installer. The release workflow passes /DAppVersion=0.0.1.
 #ifndef AppVersion
   #define AppVersion "0.0.1"
 #endif
@@ -9,11 +9,11 @@
 
 [Setup]
 AppId={{8F3A1C2E-6B47-4D91-9E5A-2C7B0D4F6A18}
-AppName=Shopped
+AppName=ShopIt
 AppVersion={#AppVersion}
-AppPublisher=Shopped
-DefaultDirName={autopf}\Shopped
-DefaultGroupName=Shopped
+AppPublisher=ShopIt
+DefaultDirName={autopf}\ShopIt
+DefaultGroupName=ShopIt
 DisableProgramGroupPage=yes
 ; Welcome must stay on so the lists/settings page (after wpWelcome) is shown.
 ; With DisableWelcomePage=yes and DisableDirPage=auto, an upgrade skips both
@@ -24,27 +24,27 @@ DirExistsWarning=no
 UsePreviousAppDir=yes
 UsePreviousGroup=yes
 OutputDir=..\build\installer
-OutputBaseFilename=Shopped-Setup-{#AppVersion}
+OutputBaseFilename=ShopIt-Setup-{#AppVersion}
 Compression=lzma2
 SolidCompression=yes
 ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 WizardStyle=modern
 CloseApplications=force
-SetupMutex=ShoppedSetupMutex
+SetupMutex=ShopItSetupMutex
 UninstallDisplayIcon={app}\shopped.exe
-UninstallDisplayName=Shopped
+UninstallDisplayName=ShopIt
 
 [Files]
 Source: "..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\Shopped"; Filename: "{app}\shopped.exe"
-Name: "{group}\Uninstall Shopped"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\Shopped"; Filename: "{app}\shopped.exe"
+Name: "{group}\ShopIt"; Filename: "{app}\shopped.exe"
+Name: "{group}\Uninstall ShopIt"; Filename: "{uninstallexe}"
+Name: "{autodesktop}\ShopIt"; Filename: "{app}\shopped.exe"
 
 [Run]
-Filename: "{app}\shopped.exe"; Description: "Launch Shopped"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\shopped.exe"; Description: "Launch ShopIt"; Flags: nowait postinstall skipifsilent
 
 ; Only the program folder is always removed on uninstall. AppData is wiped from
 ; [Code] unless Setup is replacing a previous version (/KEEP_DATA).
@@ -90,14 +90,14 @@ begin
   Result := QueryUninstallValue('DisplayVersion', InstalledVersion) and (InstalledVersion <> '');
 end;
 
-function IsShoppedInstalled(): Boolean;
+function IsShopItInstalled(): Boolean;
 var
   Unused: String;
 begin
   Result := QueryUninstallValue('UninstallString', Unused);
 end;
 
-function HasShoppedUserData(): Boolean;
+function HasShopItUserData(): Boolean;
 begin
   Result :=
     DirExists(ExpandConstant('{userappdata}\com.nuclearfessel\Shopped')) or
@@ -112,7 +112,7 @@ end;
 
 function ShouldOfferDataChoice(): Boolean;
 begin
-  Result := IsShoppedInstalled() or HasShoppedUserData();
+  Result := IsShopItInstalled() or HasShopItUserData();
 end;
 
 function GetUninstallString(): String;
@@ -149,7 +149,7 @@ begin
     DeleteFile(Path);
 end;
 
-procedure ClearShoppedLists();
+procedure ClearShopItLists();
 var
   Root: String;
 begin
@@ -188,7 +188,7 @@ begin
   DeleteIfExists(Root + 'shop_it.sqlite-shm');
 end;
 
-procedure ClearShoppedSettings();
+procedure ClearShopItSettings();
 begin
   DeleteIfExists(ExpandConstant('{userappdata}\com.nuclearfessel\Shopped\shared_preferences.json'));
   DeleteIfExists(ExpandConstant('{userappdata}\com.nuclearfessel\shopped\shared_preferences.json'));
@@ -208,9 +208,9 @@ end;
 procedure ApplyDataRetentionChoice();
 begin
   if not KeepLists then
-    ClearShoppedLists();
+    ClearShopItLists();
   if not KeepSettings then
-    ClearShoppedSettings();
+    ClearShopItSettings();
 end;
 
 procedure ReadDataChoiceFromPage();
@@ -252,16 +252,16 @@ begin
   UpgradeExisting := True;
   ResolveSilentDataFlags();
 
-  if IsShoppedInstalled() and GetInstalledVersion(InstalledVersion) and
+  if IsShopItInstalled() and GetInstalledVersion(InstalledVersion) and
      (CompareText(InstalledVersion, '{#AppVersion}') = 0) then
   begin
-    Log('Shopped ' + InstalledVersion + ' is already installed; overriding in place.');
+    Log('ShopIt ' + InstalledVersion + ' is already installed; overriding in place.');
     Exit;
   end;
 
   if InstalledVersion = '' then
     InstalledVersion := 'a previous version';
-  Log('Replacing Shopped ' + InstalledVersion + ' with {#AppVersion}.');
+  Log('Replacing ShopIt ' + InstalledVersion + ' with {#AppVersion}.');
 end;
 
 procedure InitializeWizard();
@@ -271,7 +271,7 @@ begin
   DataPage := CreateInputOptionPage(
     wpWelcome,
     'Lists and settings',
-    'Choose what to keep from the Shopped already on this computer',
+    'Choose what to keep from the ShopIt already on this computer',
     'Unchecked items are removed before the new version is installed.',
     False, False);
   DataPage.Add('Keep shopping lists, pantry, history, and recipes');
@@ -309,15 +309,15 @@ begin
   else
     ResolveSilentDataFlags();
 
-  SameVersion := IsShoppedInstalled() and GetInstalledVersion(InstalledVersion) and
+  SameVersion := IsShopItInstalled() and GetInstalledVersion(InstalledVersion) and
     (CompareText(InstalledVersion, '{#AppVersion}') = 0);
 
-  if IsShoppedInstalled() and (not SameVersion) then
+  if IsShopItInstalled() and (not SameVersion) then
   begin
     if not UninstallPreviousVersion() then
     begin
       Result :=
-        'Could not remove the installed Shopped before upgrading. Close Shopped and try again.';
+        'Could not remove the installed ShopIt before upgrading. Close ShopIt and try again.';
       Exit;
     end;
   end;
@@ -325,7 +325,7 @@ begin
   ApplyDataRetentionChoice();
 end;
 
-procedure AllowShoppedOnPrivateNetworks();
+procedure AllowShopItOnPrivateNetworks();
 var
   ResultCode: Integer;
   App: String;
@@ -333,25 +333,25 @@ begin
   App := ExpandConstant('{app}\shopped.exe');
   Exec(
     ExpandConstant('{sys}\netsh.exe'),
-    'advfirewall firewall delete rule name="Shopped"',
-    '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  Exec(
-    ExpandConstant('{sys}\netsh.exe'),
     'advfirewall firewall delete rule name="ShopIt"',
     '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Exec(
     ExpandConstant('{sys}\netsh.exe'),
-    'advfirewall firewall add rule name="Shopped" dir=in action=allow program="' + App + '" enable=yes profile=private',
+    'advfirewall firewall delete rule name="Shopped"',
+    '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Exec(
+    ExpandConstant('{sys}\netsh.exe'),
+    'advfirewall firewall add rule name="ShopIt" dir=in action=allow program="' + App + '" enable=yes profile=private',
     '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
-    AllowShoppedOnPrivateNetworks();
+    AllowShopItOnPrivateNetworks();
 end;
 
-procedure RemoveShoppedData();
+procedure RemoveShopItData();
 begin
   DelTree(ExpandConstant('{userappdata}\com.nuclearfessel\Shopped'), True, True, True);
   DelTree(ExpandConstant('{userappdata}\com.nuclearfessel\shopped'), True, True, True);
@@ -373,14 +373,14 @@ begin
   begin
     Exec(
       ExpandConstant('{sys}\netsh.exe'),
-      'advfirewall firewall delete rule name="Shopped"',
+      'advfirewall firewall delete rule name="ShopIt"',
       '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
     Exec(
       ExpandConstant('{sys}\netsh.exe'),
-      'advfirewall firewall delete rule name="ShopIt"',
+      'advfirewall firewall delete rule name="Shopped"',
       '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
     if not KeepUserData() then
-      RemoveShoppedData();
+      RemoveShopItData();
   end;
 end;
 
@@ -390,6 +390,6 @@ begin
   if KeepUserData() or UninstallSilent then
     Exit;
   Result := MsgBox(
-    'Uninstall Shopped and remove its lists, settings, and data folders from this computer?',
+    'Uninstall ShopIt and remove its lists, settings, and data folders from this computer?',
     mbConfirmation, MB_YESNO) = IDYES;
 end;

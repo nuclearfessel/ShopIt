@@ -10,7 +10,7 @@ import 'package:shopped/ui/choice_field.dart';
 void main() {
   setUp(() {
     PackageInfo.setMockInitialValues(
-      appName: 'Shopped',
+      appName: 'ShopIt',
       packageName: 'shopped',
       version: '1.2.3',
       buildNumber: '42',
@@ -122,7 +122,7 @@ void main() {
       await _waitForGuide(tester);
       await tester.pump(const Duration(milliseconds: 400));
 
-      expect(find.text('Using Shopped'), findsOneWidget);
+      expect(find.text('Using ShopIt'), findsOneWidget);
       expect(find.text('On this page'), findsOneWidget);
       expect(find.textContaining('The app is named'), findsOneWidget);
       expect(find.byType(GuidePage), findsOneWidget);

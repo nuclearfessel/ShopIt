@@ -2073,7 +2073,7 @@ Future<AppDatabase> openAppDatabase() async {
 /// Copies Application Support files from the prior ShopIt folders when needed.
 Future<void> _migrateLegacySupport(Directory dir) async {
   final parent = dir.parent;
-  for (final legacyName in ['ShopIt', 'shop_it']) {
+  for (final legacyName in ['ShopIt', 'shop_it', 'Shopped']) {
     final legacyDir = Directory(p.join(parent.path, legacyName));
     if (!legacyDir.existsSync() || p.equals(legacyDir.path, dir.path)) {
       continue;

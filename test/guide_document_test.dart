@@ -109,15 +109,15 @@ void main() {
 
   test('stripGuideChrome drops the title, lockup, and banner', () {
     const markdown = '''
-# Using Shopped
+# Using ShopIt
 
 <p align="center">
-  <img src="assets/brand/Brand/shopped-horizontal-dark.svg" alt="Shopped primary logo">
+  <img src="assets/brand/Brand/shopped-horizontal-dark.svg" alt="ShopIt primary logo">
 </p>
 
 <img src="assets/brand/Graphics/readme-banner-dark.svg" alt="banner">
 
-The app is named **Shopped**.
+The app is named **ShopIt**.
 ''';
     expect(stripGuideChrome(markdown), startsWith('The app is named'));
   });

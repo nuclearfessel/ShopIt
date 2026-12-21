@@ -1,6 +1,6 @@
 # Android icon setup
 
-This folder is included for **Shopped only**.
+This folder is included for **ShopIt only**.
 
 - `Android/res/` contains launcher density assets, adaptive icon resources,
   monochrome support, and the XML/color resources they reference.

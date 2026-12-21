@@ -20,7 +20,7 @@ SingleActivator desktopActivator(
   return SingleActivator(key, control: !mac, meta: mac, alt: alt);
 }
 
-/// Actions the main Shopped window performs for desktop shortcuts.
+/// Actions the main ShopIt window performs for desktop shortcuts.
 class DesktopShortcutRegistry {
   static void Function(int index)? goSection;
   static VoidCallback? openSettings;

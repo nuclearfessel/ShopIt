@@ -45,7 +45,7 @@ void main() {
     UrlLauncherPlatform.instance = launcher;
     addTearDown(() => UrlLauncherPlatform.instance = previous);
     PackageInfo.setMockInitialValues(
-      appName: 'Shopped',
+      appName: 'ShopIt',
       packageName: 'shopped',
       version: '1.2.3',
       buildNumber: '42',
@@ -80,17 +80,17 @@ void main() {
 
         expect(launcher.urls, ['https://nuclearfessel.github.io/Shopped/']);
         expect(find.byType(AlertDialog), findsOneWidget);
-        expect(find.text("Couldn't open Shopped site"), findsOneWidget);
+        expect(find.text("Couldn't open ShopIt site"), findsOneWidget);
         expect(
           find.text(
-            "Shopped couldn't open the site link. "
+            "ShopIt couldn't open the site link. "
             'Open this address in your browser instead:\n\n'
             'https://nuclearfessel.github.io/Shopped/',
           ),
           findsOneWidget,
         );
         expect(
-          find.bySemanticsLabel("Couldn't open Shopped site"),
+          find.bySemanticsLabel("Couldn't open ShopIt site"),
           findsOneWidget,
         );
         expect(

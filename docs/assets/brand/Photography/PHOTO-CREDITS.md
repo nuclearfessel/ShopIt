@@ -1,6 +1,6 @@
-# Shopped triptych — photo credits and licenses
+# ShopIt triptych — photo credits and licenses
 
-The Shopped graphics use three different real photographs. All three have been cropped
+The ShopIt graphics use three different real photographs. All three have been cropped
 and resized into equal vertical panels. No AI-generated images are used.
 
 ## Shopping
@@ -29,4 +29,4 @@ and resized into equal vertical panels. No AI-generated images are used.
   license and its attribution when redistributing or further adapting the photo.
 
 Keep these credits with the distributed graphics, panel crops and website. These licenses apply to the identified photographs; no photographer
-endorsement of Shopped is implied.
+endorsement of ShopIt is implied.

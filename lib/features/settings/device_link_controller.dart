@@ -69,7 +69,7 @@ class DeviceLinkState {
         parts.add(
           lastWifiSync != null
               ? 'Synced on this Wi-Fi.'
-              : 'Looking for Shopped on this Wi-Fi.',
+              : 'Looking for ShopIt on this Wi-Fi.',
         );
       } else if (peerNames.length == 1) {
         parts.add('Sharing with ${peerNames.first} on this Wi-Fi.');
@@ -288,7 +288,7 @@ class DeviceLinkController extends Notifier<DeviceLinkState> {
     final code = householdFromQr(raw);
     if (code == null) {
       state = state.copyWith(
-        cloudError: 'That QR code is not a Shopped sync code.',
+        cloudError: 'That QR code is not a ShopIt sync code.',
       );
       return;
     }

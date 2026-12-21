@@ -12,23 +12,23 @@ README_FIXTURE = """## Download
 
 | Platform | Package |
 | --- | --- |
-| Windows | [Shopped-Setup-1.0.1.exe](https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/Shopped-Setup-1.0.1.exe) |
-| Android | [Shopped-1.0.1.apk](https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/Shopped-1.0.1.apk) |
-| Mac | [Shopped-1.0.1-macos.zip](https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/Shopped-1.0.1-macos.zip) |
+| Windows | [ShopIt-Setup-1.0.1.exe](https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/ShopIt-Setup-1.0.1.exe) |
+| Android | [ShopIt-1.0.1.apk](https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/ShopIt-1.0.1.apk) |
+| Mac | [ShopIt-1.0.1-macos.zip](https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/ShopIt-1.0.1-macos.zip) |
 
 Each release bumps the patch (`1.0.0` → `1.0.1` … `1.0.9` → `1.1.0`, and so on through `9.9.9` → `10.0.0`).
 """
 
-INDEX_FIXTURE = """<a class="button button-primary" href="#download">Get Shopped 1.0.1</a>
+INDEX_FIXTURE = """<a class="button button-primary" href="#download">Get ShopIt 1.0.1</a>
 <p>Current version 1.0.1. Installers replace an older build.</p>
-<a href="https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/Shopped-Setup-1.0.1.exe">
-  <span>Shopped-Setup-1.0.1.exe</span>
+<a href="https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/ShopIt-Setup-1.0.1.exe">
+  <span>ShopIt-Setup-1.0.1.exe</span>
 </a>
-<a href="https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/Shopped-1.0.1.apk">
-  <span>Shopped-1.0.1.apk</span>
+<a href="https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/ShopIt-1.0.1.apk">
+  <span>ShopIt-1.0.1.apk</span>
 </a>
-<a href="https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/Shopped-1.0.1-macos.zip">
-  <span>Shopped-1.0.1-macos.zip</span>
+<a href="https://github.com/nuclearfessel/Shopped/releases/download/v1.0.1/ShopIt-1.0.1-macos.zip">
+  <span>ShopIt-1.0.1-macos.zip</span>
 </a>
 """
 
@@ -37,19 +37,19 @@ class SyncReleaseDocTextTests(unittest.TestCase):
     def test_readme_download_block(self):
         updated = sync_release_doc_text(README_FIXTURE, "1.1.2")
         self.assertIn("**Current version: 1.1.2**", updated)
-        self.assertIn("Shopped-Setup-1.1.2.exe", updated)
+        self.assertIn("ShopIt-Setup-1.1.2.exe", updated)
         self.assertIn("/download/v1.1.2/", updated)
-        self.assertIn("Shopped-1.1.2.apk", updated)
-        self.assertIn("Shopped-1.1.2-macos.zip", updated)
+        self.assertIn("ShopIt-1.1.2.apk", updated)
+        self.assertIn("ShopIt-1.1.2-macos.zip", updated)
         # Prose examples must stay put.
         self.assertIn("`1.0.0` → `1.0.1`", updated)
         self.assertIn("`1.0.9` → `1.1.0`", updated)
 
     def test_index_download_block(self):
         updated = sync_release_doc_text(INDEX_FIXTURE, "1.1.2")
-        self.assertIn("Get Shopped 1.1.2", updated)
+        self.assertIn("Get ShopIt 1.1.2", updated)
         self.assertIn("Current version 1.1.2.", updated)
-        self.assertIn("/download/v1.1.2/Shopped-Setup-1.1.2.exe", updated)
+        self.assertIn("/download/v1.1.2/ShopIt-Setup-1.1.2.exe", updated)
         self.assertNotIn("1.0.1", updated)
 
     def test_rejects_bad_version(self):

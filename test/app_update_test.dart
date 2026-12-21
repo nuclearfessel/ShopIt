@@ -35,12 +35,12 @@ void main() {
   test('downloadUriForPlatform picks the matching asset', () {
     final assets = [
       (
-        name: 'Shopped-Setup-1.2.1.exe',
+        name: 'ShopIt-Setup-1.2.1.exe',
         url: 'https://example.test/Setup.exe',
       ),
-      (name: 'Shopped-1.2.1.apk', url: 'https://example.test/Shopped.apk'),
+      (name: 'ShopIt-1.2.1.apk', url: 'https://example.test/ShopIt.apk'),
       (
-        name: 'Shopped-1.2.1-macos.zip',
+        name: 'ShopIt-1.2.1-macos.zip',
         url: 'https://example.test/mac.zip',
       ),
     ];
@@ -58,7 +58,7 @@ void main() {
         assets: assets,
         platform: TargetPlatform.android,
       ).toString(),
-      'https://example.test/Shopped.apk',
+      'https://example.test/ShopIt.apk',
     );
     expect(
       downloadUriForPlatform(
@@ -81,7 +81,7 @@ void main() {
   test('checkForAppUpdate reports up to date', () async {
     final client = MockClient((request) async {
       expect(request.url.toString(), shoppedLatestReleaseUrl);
-      expect(request.headers['User-Agent'], contains('Shopped'));
+      expect(request.headers['User-Agent'], contains('ShopIt'));
       return http.Response(
         _releaseJson(tag: 'v1.2.3'),
         200,
@@ -104,8 +104,8 @@ void main() {
           tag: 'v1.2.4',
           assets: [
             {
-              'name': 'Shopped-Setup-1.2.4.exe',
-              'url': 'https://example.test/Shopped-Setup-1.2.4.exe',
+              'name': 'ShopIt-Setup-1.2.4.exe',
+              'url': 'https://example.test/ShopIt-Setup-1.2.4.exe',
             },
           ],
         ),
@@ -124,7 +124,7 @@ void main() {
     expect(update.currentVersion, '1.2.3');
     expect(
       update.downloadUrl.toString(),
-      'https://example.test/Shopped-Setup-1.2.4.exe',
+      'https://example.test/ShopIt-Setup-1.2.4.exe',
     );
   });
 

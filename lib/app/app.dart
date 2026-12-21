@@ -183,7 +183,7 @@ class _ShoppedAppState extends ConsumerState<ShoppedApp> {
     // Keeps a saved link to the other device alive while the app is open.
     ref.watch(deviceLinkProvider);
     return MaterialApp.router(
-      title: 'Shopped',
+      title: 'ShopIt',
       debugShowCheckedModeBanner: false,
       theme: shoppedTheme(Brightness.light),
       darkTheme: shoppedTheme(Brightness.dark),

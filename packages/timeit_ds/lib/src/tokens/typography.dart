@@ -43,7 +43,7 @@ abstract final class TimeItTypography {
   static const FontWeight weightSemibold = FontWeight.w600;
   static const FontWeight weightBold = FontWeight.w700;
 
-  // Line — Figma `font/line/*` plus Shopped/host rhythm.
+  // Line — Figma `font/line/*` plus ShopIt/host rhythm.
   static const double lineDigits = 72;
   static const double lineDigitsSm = 48;
   static const double lineTight = 1;

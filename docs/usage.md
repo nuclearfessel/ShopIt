@@ -1,14 +1,14 @@
-# Using Shopped
+# Using ShopIt
 
 <p align="center">
-  <img src="assets/brand/Brand/shopped-horizontal-dark.svg" alt="Shopped primary logo" width="280" height="88">
+  <img src="assets/brand/Brand/shopped-horizontal-dark.svg" alt="ShopIt primary logo" width="280" height="88">
 </p>
 
-<img src="assets/brand/Graphics/readme-banner-dark.svg" alt="Shopped: shopping, pantry and recipes, with a three-photo triptych. macOS, Windows, Android and iOS. Photography and crop licenses are in assets/brand/Photography/PHOTO-CREDITS.md." width="1472" height="780">
+<img src="assets/brand/Graphics/readme-banner-dark.svg" alt="ShopIt: shopping, pantry and recipes, with a three-photo triptych. macOS, Windows, Android and iOS. Photography and crop licenses are in assets/brand/Photography/PHOTO-CREDITS.md." width="1472" height="780">
 
-The app is named **Shopped** on the window title, under the icon, in the Mac menu bar, and in Windows Installed apps.
+The app is named **ShopIt** on the window title, under the icon, in the Mac menu bar, and in Windows Installed apps. The full name is **ShopIt: the shopping list app you need**.
 
-Shopped runs the same way on Windows, Mac, Android, and iOS. Use <img src="icons/shopping.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Shopping** for what you need to buy, <img src="icons/pantry.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Pantry** for what you already have, and <img src="icons/recipes.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Recipes** for meals you plan to cook. When the shortest side is under 600, all four sit in the bottom bar and <img src="icons/settings.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="Settings"> **Settings** is a full page. An Android phone or an iPhone stays in portrait. A larger window uses the side rail. Settings is a dialog when that window is at least 700 pixels wide, and a full page when it is narrower. Changing the size switches Settings while it is open. Windows and Mac also have keyboard shortcuts, listed under **Controls**. Close the page with the X at the top right or with Done.
+ShopIt runs the same way on Windows, Mac, Android, and iOS. Use <img src="icons/shopping.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Shopping** for what you need to buy, <img src="icons/pantry.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Pantry** for what you already have, and <img src="icons/recipes.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Recipes** for meals you plan to cook. When the shortest side is under 600, all four sit in the bottom bar and <img src="icons/settings.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="Settings"> **Settings** is a full page. An Android phone or an iPhone stays in portrait. A larger window uses the side rail. Settings is a dialog when that window is at least 700 pixels wide, and a full page when it is narrower. Changing the size switches Settings while it is open. Windows and Mac also have keyboard shortcuts, listed under **Controls**. Close the page with the X at the top right or with Done.
 
 The list menu is <img src="icons/more.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="List options">.
 
@@ -17,16 +17,16 @@ The list menu is <img src="icons/more.png" width="22" height="22" align="middle"
 Windows and Mac use the side rail. An Android phone and an iPhone use the bottom bar and stay in portrait. An Android tablet and an iPad use the side rail and can turn. The barcode button is on the phones and tablets.
 
 <p align="center">
-<img src="screenshots/windows.png" alt="Shopped on Windows" width="800">
+<img src="screenshots/windows.png" alt="ShopIt on Windows" width="800">
 </p>
 
 <p align="center">
-<img src="screenshots/android.png" alt="Shopped on an Android phone" width="280">
+<img src="screenshots/android.png" alt="ShopIt on an Android phone" width="280">
 </p>
 
 <img src="assets/brand/Graphics/workflow-dark.svg" alt="Plan a shopping list, shop and check items, track pantry amounts, then choose and cook a recipe. Shopping and pantry suggestions require opting in." width="1472" height="660">
 
-<img src="assets/brand/Graphics/features-dark.svg" alt="Shopped's three equal areas: Shopping, Pantry and Recipes. Keyline icons, MIT licensed." width="1472" height="340">
+<img src="assets/brand/Graphics/features-dark.svg" alt="ShopIt's three equal areas: Shopping, Pantry and Recipes. Keyline icons, MIT licensed." width="1472" height="340">
 
 ## Controls
 
@@ -60,7 +60,7 @@ Windows and Mac use the side rail. An Android phone and an iPhone use the bottom
 </tr>
 <tr>
 <td><img src="icons/plus.png" width="36" height="36" alt="" role="presentation"></td>
-<td><strong>Add</strong> puts the name in the search field onto the list. A name Shopped does not already know is saved, so search can find it later.</td>
+<td><strong>Add</strong> puts the name in the search field onto the list. A name ShopIt does not already know is saved, so search can find it later.</td>
 </tr>
 <tr>
 <td><img src="icons/scan.png" width="36" height="36" alt="" role="presentation"></td>
@@ -149,14 +149,14 @@ The list menu covers a new list, move/copy, check and uncheck, categories, list 
 
 The field at the top looks through more than the catalog.
 
-- **On this list** — the name is already on the open shopping list. Choosing it does not add a second copy. Shopped shows that it is already there and moves the list to that item.
+- **On this list** — the name is already on the open shopping list. Choosing it does not add a second copy. ShopIt shows that it is already there and moves the list to that item.
 - **In pantry** — you already have it in the pantry. Choosing it does not add it to the shopping list.
 - **Recent** — a name from History. Choosing it adds the item again, even if that name is already on this list. <img src="icons/history.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="History"> still opens the full history. The trash can beside a name there removes that recent only. **Clear all history** in the list menu removes every recent at once. Lists are not affected. The name stays searchable, and the item stays on any list that already has it.
 - Catalog matches come after those. Press Enter or tap <img src="icons/plus.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="Add"> to add something that is not already on the list or in the pantry.
 
-With the field focused and empty, Shopped shows up to six recent names so repeat groceries are one tap away. On Windows and Mac, the Up and Down arrow keys move through the suggestions, including those empty-field recents.
+With the field focused and empty, ShopIt shows up to six recent names so repeat groceries are one tap away. On Windows and Mac, the Up and Down arrow keys move through the suggestions, including those empty-field recents.
 
-A name that is not already in Shopped is saved when you add it to a shopping list or to the pantry. The next search offers it with the built-in items. Adding that same name again does not store a second copy. A new name is filed under **Other**. To pick the category first, tap <img src="icons/pen.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="Edit">, choose the category, then add. That category is what the name uses from then on. A pantry name is saved for search, and it does not appear under Recent. Recent is names you have added to a shopping list.
+A name that is not already in ShopIt is saved when you add it to a shopping list or to the pantry. The next search offers it with the built-in items. Adding that same name again does not store a second copy. A new name is filed under **Other**. To pick the category first, tap <img src="icons/pen.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="Edit">, choose the category, then add. That category is what the name uses from then on. A pantry name is saved for search, and it does not appear under Recent. Recent is names you have added to a shopping list.
 
 On a phone or tablet, <img src="icons/scan.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="Scan"> sits next to Add. A known code adds that name. An unknown code looks up the package, then adds it. If there is no match, you name it; the code is kept so the next scan finds it. Windows and Mac have no scan button. A name added from a scan on the phone still appears on the computer through sync.
 
@@ -199,7 +199,7 @@ If you keep more than one pantry list, use the name at the top to switch. The pa
 
 On a phone, and in portrait on a tablet or a larger window, adding a pantry item is a full page, with those fields stacked one under another. **Add** stays at the bottom. Landscape on a tablet or a larger window keeps the dialog.
 
-A name Shopped does not already know is saved, so search can find it later. A pantry name does not appear under Recent. Recent is names you have added to a shopping list.
+A name ShopIt does not already know is saved, so search can find it later. A pantry name does not appear under Recent. Recent is names you have added to a shopping list.
 
 ### Editing a pantry item
 
@@ -242,7 +242,7 @@ Open <img src="icons/recipes.png" width="22" height="22" align="middle" style="v
 
 1. Tap the new-recipe button and name it.
 2. Set how many it serves.
-3. Add ingredients by the same names you would search for in Shopped, with an amount and unit. Search suggestions work the same way as on a shopping list. Pick a match to fill the category and unit when those are known.
+3. Add ingredients by the same names you would search for in ShopIt, with an amount and unit. Search suggestions work the same way as on a shopping list. Pick a match to fill the category and unit when those are known.
 4. Remove an ingredient with the trash can on that row.
 
 On a phone, and in portrait on a tablet or a larger window, a recipe opens as a full page. **Add ingredient** sits under the name, amount, unit, and category fields. **Add to list**, **Cook**, and **Delete** stay at the bottom of that page. Landscape on a tablet or a larger window keeps the recipe dialog.
@@ -279,7 +279,7 @@ Each one is **Check or uncheck** or **Delete**. On a shopping list, check moves 
 
 ## Sync between phone and computer
 
-<img src="assets/brand/Graphics/sharing-dark.svg" alt="Illustrative Shopped desktop and phone sharing diagram. Pair with the same household code; use Wi-Fi or internet sharing." width="1472" height="660">
+<img src="assets/brand/Graphics/sharing-dark.svg" alt="Illustrative ShopIt desktop and phone sharing diagram. Pair with the same household code; use Wi-Fi or internet sharing." width="1472" height="660">
 
 On both devices, open **Settings → Share lists**.
 
@@ -294,7 +294,7 @@ While sharing is on, Shopping and Pantry show one short line under the list name
 
 ### Same Wi-Fi
 
-Create a code on one device and type it on the other. The code is the key, so Shopped does not send it over the network. Creating, joining, or scanning the code turns **Share on this Wi-Fi** on, including on Windows. Keep both apps open on the same network. Lists appear on the other device only after both have that code.
+Create a code on one device and type it on the other. The code is the key, so ShopIt does not send it over the network. Creating, joining, or scanning the code turns **Share on this Wi-Fi** on, including on Windows. Keep both apps open on the same network. Lists appear on the other device only after both have that code.
 
 Turn **Share on this Wi-Fi** off when this device should not be found on the local network. That choice stays off the next time the app opens.
 
@@ -324,4 +324,4 @@ If both devices already have a shopping or pantry list with the same name, sync 
 
 In **Settings**, choose <img src="icons/monitor.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **System**, <img src="icons/sun.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Light**, or <img src="icons/moon.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Dark**. On Windows, **Ctrl+,** opens Settings. On Mac, **Command+,** does. The other desktop shortcuts are under **Controls**.
 
-**About** is the last section in Settings. The About card shows the Shopped lockup, the version, and **User guide**. Tap **User guide** to open this guide in the app, so the same words and screenshots travel with each build. Below the card are a link to the Shopped site, **Privacy**, **Licenses**, and **Check for updates**. Privacy and Licenses open in place. They do not open another app.
+**About** is the last section in Settings. The About card shows the ShopIt lockup, the version, and **User guide**. Tap **User guide** to open this guide in the app, so the same words and screenshots travel with each build. Below the card are a link to the ShopIt site, **Privacy**, **Licenses**, and **Check for updates**. Privacy and Licenses open in place. They do not open another app.
