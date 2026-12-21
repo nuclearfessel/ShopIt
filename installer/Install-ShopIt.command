@@ -1,14 +1,15 @@
 #!/bin/bash
-# Installs or replaces Shopped.app on this Mac.
+# Installs or replaces ShopIt.app on this Mac.
 # Same version: overwrite in place. Previous version: remove the old app, then install.
-# When Shopped is already present, you choose whether to keep lists and/or settings.
+# When ShopIt is already present, you choose whether to keep lists and/or settings.
 set -euo pipefail
 
-APP_NAME="Shopped"
+APP_NAME="ShopIt"
 BUNDLE_ID="com.nuclearfessel.shopped"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SRC="${SCRIPT_DIR}/${APP_NAME}.app"
 DEST="/Applications/${APP_NAME}.app"
+OLD_DEST="/Applications/Shopped.app"
 SUPPORT_DIR="$HOME/Library/Application Support/${BUNDLE_ID}"
 SUPPORT_DIR_ALT="$HOME/Library/Application Support/${APP_NAME}"
 PREFS_PLIST="$HOME/Library/Preferences/${BUNDLE_ID}.plist"
@@ -18,7 +19,7 @@ KEEP_SETTINGS=1
 
 if [[ ! -d "$SRC" ]]; then
   echo "${APP_NAME}.app was not found next to this installer."
-  echo "Keep Install-Shopped.command beside ${APP_NAME}.app from the release zip."
+  echo "Keep Install-ShopIt.command beside ${APP_NAME}.app from the release zip."
   read -r -p "Press Return to close." _
   exit 1
 fi
@@ -29,11 +30,14 @@ read_version() {
 }
 
 quit_shopped() {
-  if pgrep -xq "$APP_NAME" >/dev/null 2>&1; then
-    osascript -e "tell application \"$APP_NAME\" to quit" >/dev/null 2>&1 || true
-    sleep 1
-    pkill -x "$APP_NAME" >/dev/null 2>&1 || true
-  fi
+  local name
+  for name in "$APP_NAME" Shopped; do
+    if pgrep -xq "$name" >/dev/null 2>&1; then
+      osascript -e "tell application \"$name\" to quit" >/dev/null 2>&1 || true
+      sleep 1
+      pkill -x "$name" >/dev/null 2>&1 || true
+    fi
+  done
 }
 
 clear_lists() {
@@ -52,7 +56,7 @@ clear_settings() {
 
 ask_data_choice() {
   echo
-  echo "Shopped is already on this Mac. Choose what to keep:"
+  echo "ShopIt is already on this Mac. Choose what to keep:"
   echo "  1) Keep lists and settings"
   echo "  2) Keep lists, reset settings"
   echo "  3) Keep settings, clear lists"
@@ -106,24 +110,28 @@ NEW_VERSION="$(read_version "$SRC")"
 
 quit_shopped
 
-if [[ -d "$DEST" ]]; then
-  OLD_VERSION="$(read_version "$DEST")"
+if [[ -d "$DEST" || -d "$OLD_DEST" ]]; then
+  if [[ -d "$DEST" ]]; then
+    OLD_VERSION="$(read_version "$DEST")"
+  else
+    OLD_VERSION="$(read_version "$OLD_DEST")"
+  fi
   [[ -n "$OLD_VERSION" ]] || OLD_VERSION="unknown"
   if [[ "$OLD_VERSION" == "$NEW_VERSION" ]]; then
-    echo "Shopped ${OLD_VERSION} is already in Applications. Overriding it."
+    echo "ShopIt ${OLD_VERSION} is already in Applications. Overriding it."
   else
-    echo "Replacing Shopped ${OLD_VERSION} with ${NEW_VERSION}."
+    echo "Replacing ShopIt ${OLD_VERSION} with ${NEW_VERSION}."
   fi
   ask_data_choice
   apply_data_choice
-  rm -rf "$DEST"
+  rm -rf "$DEST" "$OLD_DEST"
 else
-  echo "Installing Shopped ${NEW_VERSION} to Applications."
+  echo "Installing ShopIt ${NEW_VERSION} to Applications."
 fi
 
 mkdir -p "/Applications"
 cp -R "$SRC" "$DEST"
 echo
-echo "Shopped ${NEW_VERSION} is installed at ${DEST}."
+echo "ShopIt ${NEW_VERSION} is installed at ${DEST}."
 echo "Bundle id ${BUNDLE_ID} is unchanged, so kept data stays available."
 read -r -p "Press Return to close." _

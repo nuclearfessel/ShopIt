@@ -37,7 +37,7 @@ void main() {
       find.text('Shopping, pantry, and recipes · v$expectedVersion'),
       findsOneWidget,
     );
-    expect(find.bySemanticsLabel('Shopped'), findsOneWidget);
+    expect(find.bySemanticsLabel('ShopIt'), findsOneWidget);
     expect(find.text('User guide'), findsOneWidget);
     expect(find.text('Version unavailable'), findsNothing);
     expect(tester.takeException(), isNull);

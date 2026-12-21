@@ -5,14 +5,14 @@ alwaysApply: true
 
 # Release version in docs
 
-Whenever a Shopped app version is released or bumped, supporting download docs must show that same version. Do not leave stale version numbers in user-facing download text.
+Whenever a ShopIt app version is released or bumped, supporting download docs must show that same version. Do not leave stale version numbers in user-facing download text.
 
 ## Required surfaces
 
 These must match the released `major.minor.patch` from `pubspec.yaml` / the GitHub Release:
 
 - `README.md` Download section (`Current version`, package names, download URLs)
-- `docs/index.html` product page (`Get Shopped`, `Current version`, download cards)
+- `docs/index.html` product page (`Get ShopIt`, `Current version`, download cards)
 
 Do not rewrite the README versioning *examples* in prose (the ``1.0.0`` → ``1.0.1`` band explanation).
 

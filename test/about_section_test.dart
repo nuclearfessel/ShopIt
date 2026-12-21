@@ -6,7 +6,7 @@ import 'package:shopped/features/settings/about_section.dart';
 void main() {
   setUp(() {
     PackageInfo.setMockInitialValues(
-      appName: 'Shopped',
+      appName: 'ShopIt',
       packageName: 'shopped',
       version: '1.2.3',
       buildNumber: '42',
@@ -54,8 +54,8 @@ void main() {
               expect(logo.height, 36);
               expect(logo.filterQuality, FilterQuality.high);
               expect(find.byType(Card), findsOneWidget);
-              expect(find.bySemanticsLabel('Shopped'), findsOneWidget);
-              expect(find.text('Shopped'), findsNothing);
+              expect(find.bySemanticsLabel('ShopIt'), findsOneWidget);
+              expect(find.text('ShopIt'), findsNothing);
               expect(
                 find.text('Shopping, pantry, and recipes · v1.2.3'),
                 findsOneWidget,

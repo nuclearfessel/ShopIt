@@ -54,8 +54,8 @@ class _AboutSectionState extends State<AboutSection> {
     if (!mounted || opened) return;
     _showNotice(
       context,
-      "Couldn't open Shopped site",
-      "Shopped couldn't open the site link. "
+      "Couldn't open ShopIt site",
+      "ShopIt couldn't open the site link. "
           'Open this address in your browser instead:\n\n$shoppedSiteUrl',
     );
   }
@@ -71,7 +71,7 @@ class _AboutSectionState extends State<AboutSection> {
     _showNotice(
       context,
       "Couldn't open download",
-      "Shopped couldn't open the download link. "
+      "ShopIt couldn't open the download link. "
           'Open this address in your browser instead:\n\n$url',
     );
   }
@@ -171,7 +171,7 @@ class _AboutSectionState extends State<AboutSection> {
                   fit: BoxFit.contain,
                   alignment: Alignment.centerLeft,
                   filterQuality: FilterQuality.high,
-                  semanticLabel: 'Shopped',
+                  semanticLabel: 'ShopIt',
                 ),
                 const SizedBox(height: 12),
                 Text(tagline, style: muted),
@@ -184,7 +184,7 @@ class _AboutSectionState extends State<AboutSection> {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Tip(
-                    'Read how to use Shopped',
+                    'Read how to use ShopIt',
                     child: TextButton.icon(
                       onPressed: () => showShoppedGuide(context),
                       icon: const KeylineIcon(KeylineIcons.bookOpen, size: 18),
@@ -203,19 +203,19 @@ class _AboutSectionState extends State<AboutSection> {
         const SizedBox(height: 12),
         _AboutLink(
           label: shoppedSiteUrl,
-          tooltip: 'Open the Shopped site',
+          tooltip: 'Open the ShopIt site',
           onTap: _openSite,
         ),
         const SizedBox(height: 4),
         _AboutLink(
           label: 'Privacy',
-          tooltip: 'Read what Shopped sends and how to delete it',
+          tooltip: 'Read what ShopIt sends and how to delete it',
           onTap: () => _showNotice(context, 'Privacy', shoppedPrivacyNotice),
         ),
         const SizedBox(height: 4),
         _AboutLink(
           label: 'Licenses',
-          tooltip: 'Read the licenses for Shopped and the pieces it includes',
+          tooltip: 'Read the licenses for ShopIt and the pieces it includes',
           onTap: () => _showNotice(context, 'Licenses', shoppedLicenses),
         ),
         const SizedBox(height: 4),
@@ -223,7 +223,7 @@ class _AboutSectionState extends State<AboutSection> {
           label: _checkingUpdates
               ? 'Checking for updates…'
               : 'Check for updates',
-          tooltip: 'See if a newer Shopped version is available',
+          tooltip: 'See if a newer ShopIt version is available',
           onTap: _checkingUpdates ? null : _checkForUpdates,
         ),
       ],

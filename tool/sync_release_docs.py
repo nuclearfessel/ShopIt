@@ -1,6 +1,6 @@
 """Keep README and product-page download versions aligned with a release.
 
-Targets the Shopped download sections in README.md and docs/index.html.
+Targets the ShopIt download sections in README.md and docs/index.html.
 Does not rewrite the versioning examples in README prose
 (for example ``1.0.0`` → ``1.0.1``).
 
@@ -46,7 +46,7 @@ def sync_release_doc_text(text: str, version: str) -> str:
         updated,
     )
     updated = re.sub(
-        r"(Get Shopped\s+)\d+\.\d+\.\d+",
+        r"(Get ShopIt\s+)\d+\.\d+\.\d+",
         rf"\g<1>{version}",
         updated,
     )
@@ -56,27 +56,27 @@ def sync_release_doc_text(text: str, version: str) -> str:
         updated,
     )
     updated = re.sub(
-        r"(Shopped-Setup-)\d+\.\d+\.\d+(\.exe)",
+        r"(ShopIt-Setup-)\d+\.\d+\.\d+(\.exe)",
         rf"\g<1>{version}\2",
         updated,
     )
     updated = re.sub(
-        r"(Shopped-)\d+\.\d+\.\d+(\.apk)",
+        r"(ShopIt-)\d+\.\d+\.\d+(\.apk)",
         rf"\g<1>{version}\2",
         updated,
     )
     updated = re.sub(
-        r"(Shopped-)\d+\.\d+\.\d+(-macos\.zip)",
+        r"(ShopIt-)\d+\.\d+\.\d+(-macos\.zip)",
         rf"\g<1>{version}\2",
         updated,
     )
     updated = re.sub(
-        r"(Shopped-)\d+\.\d+\.\d+(-ios-install\.zip)",
+        r"(ShopIt-)\d+\.\d+\.\d+(-ios-install\.zip)",
         rf"\g<1>{version}\2",
         updated,
     )
     updated = re.sub(
-        r"(Shopped-)\d+\.\d+\.\d+(\.ipa)",
+        r"(ShopIt-)\d+\.\d+\.\d+(\.ipa)",
         rf"\g<1>{version}\2",
         updated,
     )

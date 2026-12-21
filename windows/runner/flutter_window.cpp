@@ -15,7 +15,7 @@ constexpr int kHotKeyRecipesPad = 0x5313;
 constexpr int kHotKeySettings = 0x53BC;
 constexpr int kGuideHotKey = 0x5347;
 
-void RegisterShoppedHotKeys(HWND hwnd) {
+void RegisterShopItHotKeys(HWND hwnd) {
   RegisterHotKey(hwnd, kHotKeyShopping, MOD_CONTROL | MOD_NOREPEAT, '1');
   RegisterHotKey(hwnd, kHotKeyPantry, MOD_CONTROL | MOD_NOREPEAT, '2');
   RegisterHotKey(hwnd, kHotKeyRecipes, MOD_CONTROL | MOD_NOREPEAT, '3');
@@ -26,7 +26,7 @@ void RegisterShoppedHotKeys(HWND hwnd) {
   RegisterHotKey(hwnd, kGuideHotKey, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, 'G');
 }
 
-void UnregisterShoppedHotKeys(HWND hwnd) {
+void UnregisterShopItHotKeys(HWND hwnd) {
   UnregisterHotKey(hwnd, kHotKeyShopping);
   UnregisterHotKey(hwnd, kHotKeyPantry);
   UnregisterHotKey(hwnd, kHotKeyRecipes);
@@ -80,14 +80,14 @@ bool FlutterWindow::OnCreate() {
   // window is shown. It is a no-op if the first frame hasn't completed yet.
   flutter_controller_->ForceRedraw();
 
-  RegisterShoppedHotKeys(GetHandle());
+  RegisterShopItHotKeys(GetHandle());
 
   return true;
 }
 
 void FlutterWindow::OnDestroy() {
   if (GetHandle()) {
-    UnregisterShoppedHotKeys(GetHandle());
+    UnregisterShopItHotKeys(GetHandle());
   }
   shortcut_channel_ = nullptr;
   if (flutter_controller_) {
@@ -158,9 +158,9 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
       break;
     case WM_ACTIVATE:
       if (LOWORD(wparam) == WA_INACTIVE) {
-        UnregisterShoppedHotKeys(hwnd);
+        UnregisterShopItHotKeys(hwnd);
       } else {
-        RegisterShoppedHotKeys(hwnd);
+        RegisterShopItHotKeys(hwnd);
       }
       break;
   }

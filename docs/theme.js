@@ -72,5 +72,5 @@
     save(button.dataset.nextTheme || "dark");
   });
 
-  window.ShoppedTheme = { apply: apply, save: save, stored: stored };
+  window.ShopItTheme = { apply: apply, save: save, stored: stored };
 })();

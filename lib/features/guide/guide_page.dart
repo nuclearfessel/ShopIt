@@ -121,7 +121,7 @@ class _GuidePageState extends State<GuidePage> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: const Text('Using Shopped'),
+        title: const Text('Using ShopIt'),
         actions: [
           IconButton(
             tooltip: 'Close the user guide',

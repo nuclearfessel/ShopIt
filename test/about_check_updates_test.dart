@@ -30,7 +30,7 @@ void main() {
     UrlLauncherPlatform.instance = launcher;
     addTearDown(() => UrlLauncherPlatform.instance = previous);
     PackageInfo.setMockInitialValues(
-      appName: 'Shopped',
+      appName: 'ShopIt',
       packageName: 'shopped',
       version: '1.2.3',
       buildNumber: '42',
@@ -76,7 +76,7 @@ void main() {
   testWidgets('Check for updates offers Download for a newer release', (
     tester,
   ) async {
-    const download = 'https://example.test/Shopped-Setup-1.2.4.exe';
+    const download = 'https://example.test/ShopIt-Setup-1.2.4.exe';
     await pumpAbout(
       tester,
       checker: ({required currentVersion}) async => AppUpdateAvailable(

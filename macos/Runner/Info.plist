@@ -25,14 +25,14 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>$(PRODUCT_COPYRIGHT)</string>
 	<key>NSLocationUsageDescription</key>
-	<string>Shopped uses your location when you tap Use my location to look up a sales tax rate.</string>
+	<string>ShopIt uses your location when you tap Use my location to look up a sales tax rate.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Shopped looks for another device on this Wi-Fi so you can share lists.</string>
+	<string>ShopIt looks for another device on this Wi-Fi so you can share lists.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_shopped._udp</string>

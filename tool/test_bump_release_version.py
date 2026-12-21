@@ -1,4 +1,4 @@
-"""Tests for the Shopped release version bump scheme."""
+"""Tests for the ShopIt release version bump scheme."""
 import tempfile
 import unittest
 from pathlib import Path

@@ -59,7 +59,7 @@ class MainActivity : FlutterActivity() {
                         .setDesiredBarcodeFormats(
                             if (sync) listOf("QR_CODE") else IntentIntegrator.PRODUCT_CODE_TYPES,
                         )
-                        .setPrompt(if (sync) "Scan the Shopped QR code" else "Scan a barcode")
+                        .setPrompt(if (sync) "Scan the ShopIt QR code" else "Scan a barcode")
                         .setBeepEnabled(false)
                         .setOrientationLocked(portrait)
                         .initiateScan()

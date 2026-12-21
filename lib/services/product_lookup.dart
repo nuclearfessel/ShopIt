@@ -28,7 +28,7 @@ class ProductLookup {
             uri,
             headers: const {
               'User-Agent':
-                  'Shopped/1.0 (https://github.com/nuclearfessel/Shopped)',
+                  'ShopIt/1.0 (https://github.com/nuclearfessel/Shopped)',
               'Accept': 'application/json',
             },
           )

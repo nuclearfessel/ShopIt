@@ -1,4 +1,4 @@
-"""Builds all platform app icons from the approved Shopped brand artwork.
+"""Builds all platform app icons from the approved ShopIt brand artwork.
 
 Run from the repo root: python tool/make_icon.py (requires Pillow and resvg-py).
 

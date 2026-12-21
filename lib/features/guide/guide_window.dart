@@ -13,7 +13,7 @@ import '../../app/theme_mode.dart';
 import '../../app/title_bar.dart';
 import 'guide_page.dart';
 
-/// Opens Using Shopped. Desktop uses a separate window; phones and tablets
+/// Opens Using ShopIt. Desktop uses a separate window; phones and tablets
 /// keep the in-app page.
 Future<void> showShoppedGuide(BuildContext context) async {
   if (guideOpensInSeparateWindow(Theme.of(context).platform)) {
@@ -29,7 +29,7 @@ Future<void> showShoppedGuide(BuildContext context) async {
   );
 }
 
-/// Argument that marks the desktop Using Shopped window.
+/// Argument that marks the desktop Using ShopIt window.
 const shoppedGuideWindowArgument = 'guide';
 
 /// Widget tests keep the in-app guide so a second OS window is not required.
@@ -70,7 +70,7 @@ Future<bool> openShoppedGuideWindow() async {
   }
 }
 
-/// Closes every open guide window. Used when the main Shopped window closes.
+/// Closes every open guide window. Used when the main ShopIt window closes.
 Future<void> closeShoppedGuideWindows() async {
   try {
     for (final window in await _guideWindows()) {
@@ -108,7 +108,7 @@ Future<WindowController?> _mainShoppedWindow() async {
   return null;
 }
 
-/// Sends a guide-window shortcut to the main Shopped window.
+/// Sends a guide-window shortcut to the main ShopIt window.
 Future<void> forwardGuideShortcut(String method, [Object? arguments]) async {
   try {
     final main = await _mainShoppedWindow();
@@ -146,7 +146,7 @@ Future<void> startShoppedGuideWindow() async {
   });
   await windowManager.waitUntilReadyToShow(
     WindowOptions(
-      title: 'Using Shopped',
+      title: 'Using ShopIt',
       size: const Size(1100, 760),
       minimumSize: const Size(640, 520),
       center: true,
@@ -162,7 +162,7 @@ Future<void> startShoppedGuideWindow() async {
   runApp(GuideWindowApp(themeMode: themeMode));
 }
 
-/// Using Shopped in its own desktop window.
+/// Using ShopIt in its own desktop window.
 class GuideWindowApp extends StatelessWidget {
   const GuideWindowApp({super.key, required this.themeMode});
 
@@ -174,7 +174,7 @@ class GuideWindowApp extends StatelessWidget {
       valueListenable: themeMode,
       builder: (context, mode, _) {
         return MaterialApp(
-          title: 'Using Shopped',
+          title: 'Using ShopIt',
           debugShowCheckedModeBanner: false,
           theme: shoppedTheme(Brightness.light),
           darkTheme: shoppedTheme(Brightness.dark),
@@ -191,7 +191,7 @@ class GuideWindowApp extends StatelessWidget {
           ),
           builder: (context, child) => Platform.isWindows
               ? WindowFrame(
-                  title: 'Using Shopped',
+                  title: 'Using ShopIt',
                   child: child ?? const SizedBox.shrink(),
                 )
               : child ?? const SizedBox.shrink(),
@@ -201,7 +201,7 @@ class GuideWindowApp extends StatelessWidget {
   }
 }
 
-/// Closes the guide window when the main Shopped window closes.
+/// Closes the guide window when the main ShopIt window closes.
 class CloseGuideWithMainWindow extends WindowListener {
   @override
   void onWindowClose() {

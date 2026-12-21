@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-/// GitHub Releases endpoint for the latest Shopped tag and assets.
+/// GitHub Releases endpoint for the latest ShopIt tag and assets.
 const shoppedLatestReleaseUrl =
     'https://api.github.com/repos/nuclearfessel/Shopped/releases/latest';
 
@@ -86,16 +86,18 @@ Uri downloadUriForPlatform({
   final v = normalizeAppVersion(version);
   final target = platform ?? defaultTargetPlatform;
   final expected = switch (target) {
-    TargetPlatform.windows => 'Shopped-Setup-$v.exe',
-    TargetPlatform.android => 'Shopped-$v.apk',
-    TargetPlatform.macOS => 'Shopped-$v-macos.zip',
-    _ => null,
+    TargetPlatform.windows => ['ShopIt-Setup-$v.exe', 'Shopped-Setup-$v.exe'],
+    TargetPlatform.android => ['ShopIt-$v.apk', 'Shopped-$v.apk'],
+    TargetPlatform.macOS => ['ShopIt-$v-macos.zip', 'Shopped-$v-macos.zip'],
+    _ => const <String>[],
   };
-  if (expected != null) {
-    for (final asset in assets) {
-      if (asset.name == expected) {
-        final uri = Uri.tryParse(asset.url);
-        if (uri != null) return uri;
+  if (expected.isNotEmpty) {
+    for (final name in expected) {
+      for (final asset in assets) {
+        if (asset.name == name) {
+          final uri = Uri.tryParse(asset.url);
+          if (uri != null) return uri;
+        }
       }
     }
   }
@@ -113,7 +115,7 @@ Future<AppUpdateCheck> checkForAppUpdate({
   if (current.isEmpty) {
     return const AppUpdateFailed(
       message:
-          "Shopped couldn't read the installed version, so it can't check "
+          "ShopIt couldn't read the installed version, so it can't check "
           'for updates right now.',
     );
   }
@@ -128,14 +130,14 @@ Future<AppUpdateCheck> checkForAppUpdate({
           headers: {
             'Accept': 'application/vnd.github+json',
             'User-Agent':
-                'Shopped/1.0 (https://github.com/nuclearfessel/Shopped)',
+                'ShopIt/1.0 (https://github.com/nuclearfessel/Shopped)',
           },
         )
         .timeout(const Duration(seconds: 15));
     if (res.statusCode != 200) {
       return const AppUpdateFailed(
         message:
-            "Shopped couldn't reach the update server. "
+            "ShopIt couldn't reach the update server. "
             'Try again when you have a connection.',
       );
     }
@@ -143,14 +145,14 @@ Future<AppUpdateCheck> checkForAppUpdate({
     if (body is! Map<String, dynamic>) {
       return const AppUpdateFailed(
         message:
-            "Shopped got an unexpected reply while checking for updates.",
+            "ShopIt got an unexpected reply while checking for updates.",
       );
     }
     final tag = body['tag_name'];
     if (tag is! String || normalizeAppVersion(tag).isEmpty) {
       return const AppUpdateFailed(
         message:
-            "Shopped couldn't read the latest version from the update server.",
+            "ShopIt couldn't read the latest version from the update server.",
       );
     }
     final latest = normalizeAppVersion(tag);
@@ -182,7 +184,7 @@ Future<AppUpdateCheck> checkForAppUpdate({
   } on Object {
     return const AppUpdateFailed(
       message:
-          "Shopped couldn't check for updates. "
+          "ShopIt couldn't check for updates. "
           'Try again when you have a connection.',
     );
   } finally {
