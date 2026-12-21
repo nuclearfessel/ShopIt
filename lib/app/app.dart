@@ -5,10 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/providers.dart';
+import 'desktop_shortcuts.dart';
 import 'form_factor.dart';
 import '../features/pantry/pantry_screen.dart';
 import '../features/recipes/recipes_screen.dart';
 import '../features/settings/device_link_controller.dart';
+import '../features/guide/guide_window.dart';
 import '../features/settings/settings_dialog.dart';
 import 'theme_mode.dart';
 import 'title_bar.dart';
@@ -184,6 +186,7 @@ class _ShoppedAppState extends ConsumerState<ShoppedApp> {
 
   @override
   void dispose() {
+    DesktopShortcutRegistry.clear();
     _router.dispose();
     super.dispose();
   }
@@ -200,9 +203,13 @@ class _ShoppedAppState extends ConsumerState<ShoppedApp> {
       themeMode: ref.watch(themeModeProvider),
       routerConfig: _router,
       // On Windows the native title bar is hidden; draw our own.
-      builder: (context, child) => widget.windowChrome && Platform.isWindows
-          ? WindowFrame(child: child ?? const SizedBox.shrink())
-          : child ?? const SizedBox.shrink(),
+      builder: (context, child) {
+        final content = child ?? const SizedBox.shrink();
+        final framed = widget.windowChrome && Platform.isWindows
+            ? WindowFrame(child: content)
+            : content;
+        return DesktopShortcutScope(child: framed);
+      },
     );
   }
 }
@@ -242,8 +249,26 @@ class AppShell extends ConsumerWidget {
     _go(context, i);
   }
 
+  void _closeSettingsIfOpen(BuildContext context) {
+    final navigator = Navigator.of(context);
+    var open = false;
+    navigator.popUntil((route) {
+      open = route.settings.name == settingsRouteName;
+      return true;
+    });
+    if (open) navigator.pop();
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    DesktopShortcutRegistry.bind(
+      goSection: (index) {
+        _closeSettingsIfOpen(context);
+        _go(context, index);
+      },
+      openSettings: () => _openSettings(context, ref),
+      openGuide: () => showShoppedGuide(context),
+    );
     final icon = Theme.of(context).brightness == Brightness.dark
         ? iconOnDark
         : iconOnLight;
@@ -303,12 +328,7 @@ class AppShell extends ConsumerWidget {
         ),
       );
     }
-    final shortcut = settingsShortcut;
-    if (shortcut == null) return page;
-    return CallbackShortcuts(
-      bindings: {shortcut: () => _openSettings(context, ref)},
-      child: Focus(autofocus: true, child: page),
-    );
+    return page;
   }
 }
 

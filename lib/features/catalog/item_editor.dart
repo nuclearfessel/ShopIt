@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../data/catalog_seed.dart';
 import '../../ui/keyline/keyline_icon.dart';
 import '../../ui/choice_field.dart';
+import '../../ui/phone_page.dart';
 import '../../ui/tip.dart';
 
 /// Values edited in [showItemEditor]. Fields that don't apply to an item kind
@@ -127,7 +128,7 @@ Future<ItemEditorResult?> showItemEditor(
   /// A new item that is about to be added: no Delete, and Save says Add.
   bool isNew = false,
 }) {
-  Widget sheet(BuildContext _) => _ItemEditorSheet(
+  Widget sheet(BuildContext _, {bool expand = false}) => _ItemEditorSheet(
     title: title,
     initial: initial,
     showPrice: showPrice,
@@ -137,7 +138,20 @@ Future<ItemEditorResult?> showItemEditor(
     taxHint: taxHint,
     categories: categories,
     isNew: isNew,
+    expand: expand,
   );
+  // Phone, or portrait tablet/desktop: a full page so fields stack and
+  // actions stay reachable. Landscape tablet and desktop keep the dialog
+  // or sheet below.
+  if (showPantryFields && editorUsesPageLayout(context)) {
+    return pushPhoneEditorPage<ItemEditorResult>(
+      context,
+      Scaffold(
+        resizeToAvoidBottomInset: true,
+        body: SafeArea(child: sheet(context, expand: true)),
+      ),
+    );
+  }
   // Wide windows (side navigation visible): a dialog centered in the window.
   // Narrow windows (bottom navigation): a bottom sheet.
   if (MediaQuery.sizeOf(context).width >= 700) {
@@ -172,6 +186,7 @@ class _ItemEditorSheet extends StatefulWidget {
     required this.taxHint,
     required this.categories,
     required this.isNew,
+    this.expand = false,
   });
 
   final String title;
@@ -185,6 +200,9 @@ class _ItemEditorSheet extends StatefulWidget {
   final String? taxHint;
   final List<String>? categories;
   final bool isNew;
+
+  /// True when the editor fills a phone page instead of a dialog or sheet.
+  final bool expand;
 
   @override
   State<_ItemEditorSheet> createState() => _ItemEditorSheetState();
@@ -369,8 +387,7 @@ class _ItemEditorSheetState extends State<_ItemEditorSheet> {
     final categories = {
       ...(widget.categories ?? catalogSeed.keys),
       if (_category.isNotEmpty) _category,
-    }.toList()
-      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    }.toList()..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
     final price = _priceValue;
     final valueStyle = theme.textTheme.bodyLarge?.copyWith(fontSize: 14);
     final outline = OutlineInputBorder(borderRadius: BorderRadius.circular(12));
@@ -399,10 +416,10 @@ class _ItemEditorSheetState extends State<_ItemEditorSheet> {
       data: compact,
       child: Padding(
         padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
+          bottom: widget.expand ? 0 : MediaQuery.viewInsetsOf(context).bottom,
         ),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: widget.expand ? MainAxisSize.max : MainAxisSize.min,
           children: [
             // Header: Cancel left, title, Save right. Always visible.
             Padding(
@@ -453,7 +470,7 @@ class _ItemEditorSheetState extends State<_ItemEditorSheet> {
               ),
             ),
             const Divider(height: 16),
-            Flexible(
+            (widget.expand ? Expanded.new : Flexible.new)(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
                 child: Column(
@@ -517,7 +534,7 @@ class _ItemEditorSheetState extends State<_ItemEditorSheet> {
                       if (!widget.showPantryFields) _label('Quantity'),
                       LayoutBuilder(
                         builder: (context, box) {
-                          final narrow = box.maxWidth < 340;
+                          final narrow = widget.expand || box.maxWidth < 340;
                           final stepRow = Row(
                             children: [
                               _stepper(scheme),

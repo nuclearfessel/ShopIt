@@ -4,21 +4,20 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../services/app_update.dart';
+import '../../ui/keyline/keyline_icon.dart';
+import '../../ui/tip.dart';
+import '../guide/guide_window.dart';
 import 'legal_copy.dart';
 
 const shoppedSiteUrl = 'https://nuclearfessel.github.io/Shopped/';
 
 /// The About block at the bottom of Settings, on every platform.
 class AboutSection extends StatefulWidget {
-  const AboutSection({
-    super.key,
-    this.updateChecker,
-  });
+  const AboutSection({super.key, this.updateChecker});
 
   /// Optional override for tests; defaults to [checkForAppUpdate].
-  final Future<AppUpdateCheck> Function({
-    required String currentVersion,
-  })? updateChecker;
+  final Future<AppUpdateCheck> Function({required String currentVersion})?
+  updateChecker;
 
   @override
   State<AboutSection> createState() => _AboutSectionState();
@@ -82,12 +81,11 @@ class _AboutSectionState extends State<AboutSection> {
     setState(() => _checkingUpdates = true);
     final current = _version;
     try {
-      final checker = widget.updateChecker ??
+      final checker =
+          widget.updateChecker ??
           ({required String currentVersion}) =>
               checkForAppUpdate(currentVersion: currentVersion);
-      final result = await checker(
-        currentVersion: current ?? '',
-      );
+      final result = await checker(currentVersion: current ?? '');
       if (!mounted) return;
       switch (result) {
         case AppUpdateUpToDate(:final currentVersion):
@@ -154,23 +152,55 @@ class _AboutSectionState extends State<AboutSection> {
     final lockupAsset = theme.brightness == Brightness.dark
         ? 'assets/brand/shopped-horizontal-dark.png'
         : 'assets/brand/shopped-horizontal-light.png';
+    final tagline = version == null
+        ? 'Shopping, pantry, and recipes'
+        : 'Shopping, pantry, and recipes · v$version';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Image.asset(
-          lockupAsset,
-          height: 56,
-          fit: BoxFit.contain,
-          alignment: Alignment.centerLeft,
-          filterQuality: FilterQuality.high,
-          semanticLabel: 'Shopped',
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Image.asset(
+                  lockupAsset,
+                  height: 36,
+                  fit: BoxFit.contain,
+                  alignment: Alignment.centerLeft,
+                  filterQuality: FilterQuality.high,
+                  semanticLabel: 'Shopped',
+                ),
+                const SizedBox(height: 12),
+                Text(tagline, style: muted),
+                const SizedBox(height: 4),
+                Text(
+                  'An open source shopping, pantry, and recipe app.',
+                  style: muted,
+                ),
+                const SizedBox(height: 8),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Tip(
+                    'Read how to use Shopped',
+                    child: TextButton.icon(
+                      onPressed: () => showShoppedGuide(context),
+                      icon: const KeylineIcon(KeylineIcons.bookOpen, size: 18),
+                      label: const Text('User guide'),
+                      style: TextButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
-        const SizedBox(height: 8),
-        Text(
-          'An open source shopping, pantry, and recipe app.',
-          style: theme.textTheme.bodyMedium,
-        ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 12),
         _AboutLink(
           label: shoppedSiteUrl,
           tooltip: 'Open the Shopped site',
@@ -190,14 +220,12 @@ class _AboutSectionState extends State<AboutSection> {
         ),
         const SizedBox(height: 4),
         _AboutLink(
-          label: _checkingUpdates ? 'Checking for updates…' : 'Check for updates',
+          label: _checkingUpdates
+              ? 'Checking for updates…'
+              : 'Check for updates',
           tooltip: 'See if a newer Shopped version is available',
           onTap: _checkingUpdates ? null : _checkForUpdates,
         ),
-        if (version != null) ...[
-          const SizedBox(height: 4),
-          Text('Version $version', style: muted),
-        ],
       ],
     );
   }
@@ -228,9 +256,7 @@ class _AboutLink extends StatelessWidget {
     return Tooltip(
       message: tooltip,
       child: MouseRegion(
-        cursor: enabled
-            ? SystemMouseCursors.click
-            : SystemMouseCursors.basic,
+        cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
         child: GestureDetector(
           onTap: onTap,
           behavior: HitTestBehavior.opaque,

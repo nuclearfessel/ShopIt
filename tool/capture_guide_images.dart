@@ -13,6 +13,8 @@ import 'package:shopped/ui/keyline/keyline_icon.dart';
 
 import '../test/support/harness.dart';
 
+final _shotTime = DateTime(2026, 1, 1);
+
 /// One-shot: `flutter test tool/capture_guide_images.dart`
 ///
 /// Writes the icons and screens used by docs/usage.md. Icons match the app
@@ -146,6 +148,135 @@ void main() {
       tester,
       File('${shotDir.path}/pantry.png'),
       await _boundaryPng(tester, pantryKey),
+    );
+
+    final pantryAddKey = GlobalKey();
+    await pumpShopped(
+      tester,
+      width: 390,
+      height: 844,
+      lists: lists,
+      items: items,
+      pantry: [fakePantryItem('a', 'Yogurt')],
+      themeMode: ThemeMode.dark,
+      boundary: pantryAddKey,
+    );
+    await tester.tap(find.byTooltip('Go to Pantry'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Add pantry item'));
+    await tester.pumpAndSettle();
+    await _write(
+      tester,
+      File('${shotDir.path}/pantry-add.png'),
+      await _boundaryPng(tester, pantryAddKey),
+    );
+
+    final pantryEditKey = GlobalKey();
+    await pumpShopped(
+      tester,
+      width: 390,
+      height: 844,
+      lists: lists,
+      items: items,
+      pantry: [
+        fakePantryItem(
+          'a',
+          'Yogurt',
+          expiryDate: start.add(const Duration(days: 2)),
+        ),
+      ],
+      themeMode: ThemeMode.dark,
+      boundary: pantryEditKey,
+    );
+    await tester.tap(find.byTooltip('Go to Pantry'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Yogurt'));
+    await tester.pumpAndSettle();
+    await _write(
+      tester,
+      File('${shotDir.path}/pantry-edit.png'),
+      await _boundaryPng(tester, pantryEditKey),
+    );
+
+    final recipes = [
+      Recipe(
+        id: 'r1',
+        updatedAt: _shotTime,
+        name: 'Pasta',
+        servings: 4,
+        note: '',
+      ),
+      Recipe(
+        id: 'r2',
+        updatedAt: _shotTime,
+        name: 'Tomato soup',
+        servings: 2,
+        note: '',
+      ),
+    ];
+    final ingredients = [
+      RecipeIngredient(
+        id: 'i1',
+        updatedAt: _shotTime,
+        recipeId: 'r1',
+        name: 'Onions',
+        quantity: 1,
+        unit: '',
+        category: 'Produce',
+        sortOrder: 0,
+      ),
+      RecipeIngredient(
+        id: 'i2',
+        updatedAt: _shotTime,
+        recipeId: 'r1',
+        name: 'Milk',
+        quantity: 2,
+        unit: 'cups',
+        category: 'Dairy & Eggs',
+        sortOrder: 1,
+      ),
+    ];
+
+    final recipesKey = GlobalKey();
+    await pumpShopped(
+      tester,
+      width: 1100,
+      height: 760,
+      lists: lists,
+      items: items,
+      recipes: recipes,
+      recipeIngredients: ingredients,
+      themeMode: ThemeMode.dark,
+      boundary: recipesKey,
+    );
+    await tester.tap(find.byTooltip('Go to Recipes'));
+    await tester.pumpAndSettle();
+    await _write(
+      tester,
+      File('${shotDir.path}/recipes.png'),
+      await _boundaryPng(tester, recipesKey),
+    );
+
+    final recipeEditKey = GlobalKey();
+    await pumpShopped(
+      tester,
+      width: 390,
+      height: 844,
+      lists: lists,
+      items: items,
+      recipes: recipes,
+      recipeIngredients: ingredients,
+      themeMode: ThemeMode.dark,
+      boundary: recipeEditKey,
+    );
+    await tester.tap(find.byTooltip('Go to Recipes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pasta'));
+    await tester.pumpAndSettle();
+    await _write(
+      tester,
+      File('${shotDir.path}/recipe-edit.png'),
+      await _boundaryPng(tester, recipeEditKey),
     );
   });
 }

@@ -8,7 +8,7 @@
 
 The app is named **Shopped** on the window title, under the icon, in the Mac menu bar, and in Windows Installed apps.
 
-Shopped runs the same way on Windows, Mac, Android, and iOS. Use <img src="icons/shopping.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Shopping** for what you need to buy, <img src="icons/pantry.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Pantry** for what you already have, and <img src="icons/recipes.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Recipes** for meals you plan to cook. When the shortest side is under 600, all four sit in the bottom bar and <img src="icons/settings.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="Settings"> **Settings** is a full page. An Android phone or an iPhone stays in portrait. A larger window uses the side rail. Settings is a dialog when that window is at least 700 pixels wide, and a full page when it is narrower. Changing the size switches Settings while it is open. On Windows, **Ctrl+,** opens Settings; on Mac, **Command+,** does. Close the page with the X at the top right or with Done.
+Shopped runs the same way on Windows, Mac, Android, and iOS. Use <img src="icons/shopping.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Shopping** for what you need to buy, <img src="icons/pantry.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Pantry** for what you already have, and <img src="icons/recipes.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Recipes** for meals you plan to cook. When the shortest side is under 600, all four sit in the bottom bar and <img src="icons/settings.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="Settings"> **Settings** is a full page. An Android phone or an iPhone stays in portrait. A larger window uses the side rail. Settings is a dialog when that window is at least 700 pixels wide, and a full page when it is narrower. Changing the size switches Settings while it is open. Windows and Mac also have keyboard shortcuts, listed under **Controls**. Close the page with the X at the top right or with Done.
 
 The list menu is <img src="icons/more.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="List options">.
 
@@ -52,7 +52,7 @@ Windows and Mac use the side rail. An Android phone and an iPhone use the bottom
 </tr>
 <tr>
 <td><img src="icons/settings.png" width="36" height="36" alt="" role="presentation"></td>
-<td><strong>Settings</strong> opens appearance, sales tax, lists, swipe, sharing, and About. <strong>Shopping and pantry</strong>, under Lists, is off until you turn it on. On Windows, <strong>Ctrl+,</strong> opens Settings. On Mac, <strong>Command+,</strong> does. On a phone it is a full page. On a larger window it is a dialog at 700 pixels wide or more, and a full page below that. Changing the size switches it while it is open. The X at the top right and <strong>Done</strong> both leave that page.</td>
+<td><strong>Settings</strong> opens appearance, sales tax, lists, swipe, sharing, and About. <strong>Shopping and pantry</strong>, under Lists, is off until you turn it on. On a phone it is a full page. On a larger window it is a dialog at 700 pixels wide or more, and a full page below that. Changing the size switches it while it is open. The X at the top right and <strong>Done</strong> both leave that page.</td>
 </tr>
 <tr>
 <td><img src="icons/more.png" width="36" height="36" alt="" role="presentation"></td>
@@ -113,6 +113,16 @@ Windows and Mac use the side rail. An Android phone and an iPhone use the bottom
 </tbody>
 </table>
 
+### Keyboard shortcuts
+
+On Windows, hold **Ctrl**. On Mac, hold **Command**. Phones and tablets do not use these keys.
+
+- **Ctrl+1** or **Command+1** opens **Shopping**.
+- **Ctrl+2** or **Command+2** opens **Pantry**.
+- **Ctrl+3** or **Command+3** opens **Recipes**.
+- **Ctrl+,** or **Command+,** opens **Settings**.
+- **Ctrl+Alt+G** or **Command+Option+G** opens the **User guide**.
+
 ## Shopping
 
 <p align="center">
@@ -172,11 +182,43 @@ Tap a category header to change its color. Manage the full category list from th
 <img src="screenshots/pantry.png" alt="Pantry with a Use soon strip for expired Milk and Yogurt expiring in two days" width="720">
 </p>
 
-Open <img src="icons/pantry.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Pantry** for stock you already have. Add items the same way as on a shopping list, including the <img src="icons/plus.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="Add"> button. An item can be **Low** or **Full**, or an exact amount, and it can include a place and an expiry date. Tap an item to edit quantity, unit, notes, location, and expiry. On a phone or tablet, <img src="icons/scan.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="Scan"> adds that product or increases the count if it is already there. Swipe left or right uses the same **Swipe** settings as Shopping; **Check or uncheck** switches Low and Full (or 0 and 1 for an exact amount).
+Open <img src="icons/pantry.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Pantry** for stock you already have. Each row shows the name, the place and expiry when those are set, and either **Low** / **Full** or an exact amount. Tap a row to edit that item. Swipe left or right uses the same **Swipe** settings as Shopping; **Check or uncheck** switches Low and Full, or 0 and 1 for an exact amount.
 
-The pantry list menu covers create new list, move/copy, amounts, manage categories, manage lists, CSV import and export, and delete this list. **Manage lists** renames, reorders, adds, or deletes pantry lists.
+If you keep more than one pantry list, use the name at the top to switch. The pantry list menu covers a new list, move/copy, amounts, manage categories, manage lists, CSV import and export, and delete this list. **Manage lists** renames, reorders, adds, or deletes pantry lists.
+
+### Adding a pantry item
+
+<p align="center">
+<img src="screenshots/pantry-add.png" alt="Add pantry item page with search, category, quantity, unit, location, and expiry" width="280">
+</p>
+
+1. Tap <img src="icons/plus.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="Add"> **Add pantry item**.
+2. Search or type the name. Suggestions work the same way as on a shopping list. On a phone or tablet, <img src="icons/scan.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="Scan"> adds that product or increases the count if it is already there.
+3. Set the category, quantity, unit, location, and expiry if you want them.
+4. Tap **Add**.
+
+On a phone, and in portrait on a tablet or a larger window, adding a pantry item is a full page, with those fields stacked one under another. **Add** stays at the bottom. Landscape on a tablet or a larger window keeps the dialog.
+
+A name Shopped does not already know is saved, so search can find it later. A pantry name does not appear under Recent. Recent is names you have added to a shopping list.
+
+### Editing a pantry item
+
+<p align="center">
+<img src="screenshots/pantry-edit.png" alt="Edit pantry item page with amount, category, location, expiry, and notes" width="280">
+</p>
+
+Tap a pantry item to open the editor. You can change the name, amount, category, location, expiry, and notes.
+
+**Amount** chooses how that item is tracked:
+
+- **Low or stocked** shows **Low** and **Full**.
+- **Number** shows the quantity stepper and a unit.
 
 **Amounts**, in the list menu, sets every item on that pantry list at once. **Low or stocked** uses the Low and Full states. **Exact amounts** uses a number, such as 3 cans. **Apply to all** saves that choice for the items already there and for items you add later. One item can still be changed on its own.
+
+On a phone, and in portrait on a tablet or a larger window, editing a pantry item is a full page. **Cancel** and **Save** stay at the top, and **Delete** stays at the bottom. Landscape on a tablet or a larger window keeps the dialog. A narrow landscape window uses a bottom sheet.
+
+### Use soon and shopping
 
 **Use soon** appears at the top when something expires within the next seven days, or is already past its date. Each name says **today**, **tomorrow**, **in N days**, or **expired**.
 
@@ -186,16 +228,32 @@ The pantry list menu covers create new list, move/copy, amounts, manage categori
 
 ## Recipes
 
-Open <img src="icons/recipes.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Recipes** to save a meal.
+<p align="center">
+<img src="screenshots/recipes.png" alt="Recipes list with Pasta, Tomato soup, and the new-recipe button" width="720">
+</p>
+
+Open <img src="icons/recipes.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Recipes** to save a meal. Each row shows the recipe name and how many it serves. Tap a recipe to open it. Recipes use the same item names as Shopping and Pantry. They are not a second catalog.
+
+### Saving a recipe
+
+<p align="center">
+<img src="screenshots/recipe-edit.png" alt="Recipe page with servings, ingredients, and Add to list, Cook, and Delete" width="280">
+</p>
 
 1. Tap the new-recipe button and name it.
 2. Set how many it serves.
-3. Add ingredients by the same names you would search for in Shopped, with an amount and unit. Search suggestions work the same way as on a shopping list.
-4. **Add to list** asks which shopping list and how many servings to shop for. Amounts scale from the recipe. Names the pantry already covers are skipped; the rest go on the list. A new line's note says which recipe it is for.
-5. **Cook** takes those amounts off the pantry. A full/low item is marked low.
-6. **Delete** removes the recipe. Shopping and pantry lists are not changed.
+3. Add ingredients by the same names you would search for in Shopped, with an amount and unit. Search suggestions work the same way as on a shopping list. Pick a match to fill the category and unit when those are known.
+4. Remove an ingredient with the trash can on that row.
 
-Recipes use the same item names as Shopping and Pantry. They are not a second catalog.
+On a phone, and in portrait on a tablet or a larger window, a recipe opens as a full page. **Add ingredient** sits under the name, amount, unit, and category fields. **Add to list**, **Cook**, and **Delete** stay at the bottom of that page. Landscape on a tablet or a larger window keeps the recipe dialog.
+
+### Shopping and cooking
+
+**Add to list** asks which shopping list and how many servings to shop for. Amounts scale from the recipe. Names the pantry already covers are skipped; the rest go on the list. A new line's note says which recipe it is for.
+
+**Cook** takes those amounts off the pantry. A full/low item is marked low.
+
+**Delete** removes the recipe. Shopping and pantry lists are not changed.
 
 ## Sales tax
 
@@ -264,6 +322,6 @@ If both devices already have a shopping or pantry list with the same name, sync 
 
 ## Appearance and About
 
-In **Settings**, choose <img src="icons/monitor.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **System**, <img src="icons/sun.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Light**, or <img src="icons/moon.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Dark**. On Windows, **Ctrl+,** opens Settings. On Mac, **Command+,** does.
+In **Settings**, choose <img src="icons/monitor.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **System**, <img src="icons/sun.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Light**, or <img src="icons/moon.png" width="22" height="22" align="middle" style="vertical-align: middle" alt="" role="presentation"> **Dark**. On Windows, **Ctrl+,** opens Settings. On Mac, **Command+,** does. The other desktop shortcuts are under **Controls**.
 
-**About** is the last section in Settings. It shows Shopped, the version, a link to the Shopped site, and **Privacy** and **Licenses**. Privacy and Licenses open in place. They do not open another app.
+**About** is the last section in Settings. The About card shows the Shopped lockup, the version, and **User guide**. Tap **User guide** to open this guide in the app, so the same words and screenshots travel with each build. Below the card are a link to the Shopped site, **Privacy**, **Licenses**, and **Check for updates**. Privacy and Licenses open in place. They do not open another app.

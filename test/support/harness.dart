@@ -107,6 +107,8 @@ Future<void> pumpShopped(
   List<ListCategoryOrder> categoryOrder = const [],
   List<Category>? categories,
   List<HistoryEntry> history = const [],
+  List<Recipe>? recipes,
+  List<RecipeIngredient>? recipeIngredients,
   GlobalKey? boundary,
   FileService? fileService,
   ThemeMode themeMode = ThemeMode.system,
@@ -171,7 +173,13 @@ Future<void> pumpShopped(
         ]),
       ),
       historyProvider.overrideWith((_) => Stream.value(history)),
-      recipesProvider.overrideWith((_) => Stream.value(const [])),
+      recipesProvider.overrideWith((_) => Stream.value(recipes ?? const [])),
+      recipeIngredientsProvider.overrideWith(
+        (ref, id) => Stream.value([
+          for (final line in recipeIngredients ?? const <RecipeIngredient>[])
+            if (line.recipeId == id) line,
+        ]),
+      ),
       catalogSearchProvider.overrideWith((ref, q) async {
         final tokens = catalogTokens(q);
         if (tokens.isEmpty) return const <CatalogItem>[];
