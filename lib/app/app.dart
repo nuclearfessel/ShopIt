@@ -48,13 +48,12 @@ GoRouter _createRouter() => GoRouter(
   ],
 );
 
-/// Do-It Suite accent vermilion. Kept as [shoppedSeed] so existing call sites
-/// still resolve a single brand fill.
-const shoppedSeed = Color(0xFFAF4D00);
+/// Do-It Suite accent — alias of Foundations `color/accent/primary`.
+Color get shoppedSeed => DoItColorPrimitive.accentPrimary;
 
-/// Icons on Do-It Suite surfaces: near-black on light, near-white on dark.
-const iconOnDark = Color(0xFFF4F4F5);
-const iconOnLight = Color(0xFF161618);
+/// Icons on Do-It Suite surfaces — Foundations fg for dark / ink for light.
+Color get iconOnDark => DoItColorPrimitive.fgDark;
+Color get iconOnLight => DoItColorPrimitive.ink;
 
 ThemeData shoppedTheme(Brightness brightness) {
   final colors = DoItColorSemantic.of(brightness);
@@ -87,7 +86,7 @@ ThemeData shoppedTheme(Brightness brightness) {
     if (states.contains(WidgetState.disabled)) {
       return IconThemeData(
         color: colors.mute,
-        size: DoItSize.icon,
+        size: DoItShopIt.iconNav,
         weight: 300,
         fill: 0,
       );
@@ -95,14 +94,14 @@ ThemeData shoppedTheme(Brightness brightness) {
     if (states.contains(WidgetState.selected)) {
       return IconThemeData(
         color: colors.accent,
-        size: DoItSize.icon,
+        size: DoItShopIt.iconNav,
         weight: 300,
         fill: 0,
       );
     }
     return IconThemeData(
       color: icon,
-      size: DoItSize.icon,
+      size: DoItShopIt.iconNav,
       weight: 300,
       fill: 0,
     );
@@ -111,7 +110,7 @@ ThemeData shoppedTheme(Brightness brightness) {
   TextStyle navLabel(Set<WidgetState> states) {
     final selected = states.contains(WidgetState.selected);
     return DoItTypography.subtitle.copyWith(
-      fontSize: DoItTypography.sizeXs,
+      fontSize: DoItShopIt.fontSizeNav,
       height: DoItTypography.lineTight,
       color: selected ? colors.accent : icon,
     );
@@ -178,18 +177,18 @@ ThemeData shoppedTheme(Brightness brightness) {
         fill: 0,
       ),
       selectedLabelTextStyle: DoItTypography.subtitle.copyWith(
-        fontSize: DoItTypography.sizeXs,
+        fontSize: DoItShopIt.fontSizeNav,
         height: DoItTypography.lineTight,
         color: colors.accent,
       ),
       unselectedLabelTextStyle: DoItTypography.subtitle.copyWith(
-        fontSize: DoItTypography.sizeXs,
+        fontSize: DoItShopIt.fontSizeNav,
         height: DoItTypography.lineTight,
         color: icon,
       ),
     ),
     listTileTheme: base.listTileTheme.copyWith(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+      contentPadding: const EdgeInsets.symmetric(horizontal: DoItShopIt.categoryInset),
       minVerticalPadding: 10,
       titleTextStyle: DoItTypography.body.copyWith(color: colors.fg),
       subtitleTextStyle: DoItTypography.subtitle.copyWith(color: colors.mute),

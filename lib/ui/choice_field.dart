@@ -12,9 +12,9 @@ class Choice<T> {
   final String label;
 }
 
-const _menuItemHeight = 40.0;
-const _menuItemPaddingX = 16.0;
-const _menuMaxHeight = 320.0;
+const _menuItemHeight = DoItShopIt.menuItemHeight;
+const _menuItemPaddingX = DoItShopIt.menuItemPaddingX;
+const _menuMaxHeight = DoItShopIt.menuMaxHeight;
 
 /// A pull-down that opens a card of rows, styled like the item suggestions
 /// under the add bar (same card color and shape, same row density, selected
@@ -94,9 +94,9 @@ class _ChoiceFieldState<T> extends State<ChoiceField<T>> {
               padding: const WidgetStatePropertyAll(EdgeInsets.zero),
               minimumSize: WidgetStatePropertyAll(Size(width, 0)),
               maximumSize: WidgetStatePropertyAll(Size(width, _menuMaxHeight)),
-              shape: WidgetStatePropertyAll(
+                  shape: WidgetStatePropertyAll(
                 RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(DoItRadius.md),
+                  borderRadius: BorderRadius.circular(DoItShopIt.menuRadius),
                   side: BorderSide(color: scheme.outlineVariant),
                 ),
               ),

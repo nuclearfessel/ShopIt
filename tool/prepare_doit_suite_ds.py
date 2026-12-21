@@ -20,7 +20,7 @@ OVERRIDE = ROOT / "pubspec_overrides.yaml"
 LOCAL_DS = (ROOT.parent / "Do-It-Suite-DS").resolve()
 CI_DS = ROOT / ".deps" / "Do-It-Suite-DS"
 GIT_URL = "https://github.com/nuclearfessel/Do-It-Suite-DS.git"
-GIT_REF = "updates-fixes"
+GIT_REF = "main"
 
 
 def _write_override(path: Path) -> None:

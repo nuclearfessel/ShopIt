@@ -64,7 +64,7 @@ dependencies:
   doit_suite_ds:
     git:
       url: https://github.com/nuclearfessel/Do-It-Suite-DS.git
-      ref: updates-fixes
+      ref: main
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -50,7 +50,7 @@ class _AppTitleBarState extends State<AppTitleBar> with WindowListener {
     return Material(
       color: scheme.surfaceContainer,
       child: SizedBox(
-        height: 44,
+        height: DoItShopIt.titleBarHeight,
         child: Row(
           children: [
             Expanded(
@@ -59,16 +59,18 @@ class _AppTitleBarState extends State<AppTitleBar> with WindowListener {
                   behavior: HitTestBehavior.opaque,
                   onDoubleTap: _toggleMaximize,
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 16),
+                    padding: const EdgeInsets.only(
+                      left: DoItShopIt.titleBarPaddingX,
+                    ),
                     child: Row(
                       children: [
                         Image.asset(
                           'assets/app_icon.png',
-                          width: 22,
-                          height: 22,
+                          width: DoItShopIt.titleBarMark,
+                          height: DoItShopIt.titleBarMark,
                           filterQuality: FilterQuality.medium,
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: DoItShopIt.titleBarGap),
                         Text(
                           widget.title,
                           style: Theme.of(context).textTheme.titleSmall

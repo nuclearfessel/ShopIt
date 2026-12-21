@@ -228,11 +228,9 @@ packages:
   doit_suite_ds:
     dependency: "direct main"
     description:
-      path: "."
-      ref: updates-fixes
-      resolved-ref: eb496aeca5048ad64754032e119c063c1682d02d
-      url: "https://github.com/nuclearfessel/Do-It-Suite-DS.git"
-    source: git
+      path: "../Do-It-Suite-DS"
+      relative: true
+    source: path
     version: "0.0.1"
   drift:
     dependency: "direct main"

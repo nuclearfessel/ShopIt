@@ -4,9 +4,9 @@ import 'package:material_symbols_icons/symbols.dart';
 
 /// ShopIt icons — Google Material Symbols from the Do-It Suite DS.
 ///
-/// Roles that already have a [DoItIcons] entry use that entry. ShopIt-only
-/// glyphs stay on the same Material Symbols set until the suite map lands
-/// those names on GitHub.
+/// Prefer [DoItIcons] whenever Foundations already maps the role. ShopIt-only
+/// glyphs that are not in the suite map yet stay on Material Symbols until
+/// they are added to Foundations.
 ///
 /// Settings uses the same filled Material Symbols gear as TimeIt and
 /// MeasureIt. Draw it with fill 1; the rest of the suite stays at fill 0.
@@ -20,33 +20,35 @@ abstract final class ShopItIcons {
   static const IconData settings = DoItIcons.settings;
   static const IconData edit = DoItIcons.edit;
   static const IconData delete = DoItIcons.delete;
-  static const IconData deleteSweep = Symbols.delete_sweep;
+  static const IconData deleteSweep = DoItIcons.deleteAll;
   static const IconData copy = DoItIcons.copy;
-  static const IconData drag = Symbols.drag_indicator;
+  static const IconData drag = DoItIcons.grip;
   static const IconData lightMode = DoItIcons.lightMode;
   static const IconData darkMode = DoItIcons.darkMode;
-  static const IconData systemTheme = Symbols.desktop_windows;
+  static const IconData systemTheme = DoItIcons.monitor;
   static const IconData guide = DoItIcons.guide;
   static const IconData expandMore = DoItIcons.expandMore;
   static const IconData moreVert = DoItIcons.moreVert;
-  static const IconData shoppingCart = Symbols.shopping_cart;
+  static const IconData shoppingCart = DoItIcons.cart;
+  /// Pantry role — not yet a Foundations `Icon /` name; same Symbols set.
   static const IconData pantry = Symbols.kitchen;
   static const IconData recipes = DoItIcons.guide;
-  static const IconData newRecipe = Symbols.library_add;
-  static const IconData search = Symbols.search;
-  static const IconData history = Symbols.history;
-  static const IconData newList = Symbols.playlist_add;
-  static const IconData uncheckAll = Symbols.remove_done;
-  static const IconData check = Symbols.check;
-  static const IconData checkCircle = Symbols.check_circle;
-  static const IconData radioUnchecked = Symbols.radio_button_unchecked;
-  static const IconData addCircle = Symbols.add_circle;
-  static const IconData removeCircle = Symbols.remove_circle;
-  static const IconData percent = Symbols.percent;
-  static const IconData myLocation = Symbols.my_location;
-  static const IconData scan = Symbols.barcode_scanner;
-  static const IconData calendar = Symbols.calendar_today;
-  static const IconData move = Symbols.drive_file_move;
-  static const IconData maximize = Symbols.crop_square;
-  static const IconData restore = Symbols.filter_none;
+  static const IconData newRecipe = DoItIcons.bookAdd;
+  static const IconData search = DoItIcons.search;
+  static const IconData history = DoItIcons.history;
+  static const IconData newList = DoItIcons.listAdd;
+  /// Uncheck-all — Foundations maps playlist_remove; ShopIt used remove_done.
+  static const IconData uncheckAll = DoItIcons.uncheck;
+  static const IconData check = DoItIcons.check;
+  static const IconData checkCircle = DoItIcons.checkCircle;
+  static const IconData radioUnchecked = DoItIcons.circle;
+  static const IconData addCircle = DoItIcons.addCircle;
+  static const IconData removeCircle = DoItIcons.removeCircle;
+  static const IconData percent = DoItIcons.percent;
+  static const IconData myLocation = DoItIcons.locate;
+  static const IconData scan = DoItIcons.scan;
+  static const IconData calendar = DoItIcons.calendar;
+  static const IconData move = DoItIcons.move;
+  static const IconData maximize = DoItIcons.maximize;
+  static const IconData restore = DoItIcons.restore;
 }

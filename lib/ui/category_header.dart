@@ -1,17 +1,18 @@
+import 'package:doit_suite_ds/doit_suite_ds.dart';
 import 'package:flutter/material.dart';
 
 import 'category_color.dart';
 import 'tip.dart';
 
 /// Outer inset shared by category headers and the rows under them.
-const categoryHeaderInset = 16.0;
+const categoryHeaderInset = DoItShopIt.categoryInset;
 
 /// Colour bar width on a category header.
-const categoryHeaderBarWidth = 4.0;
+const categoryHeaderBarWidth = DoItShopIt.categoryBarWidth;
 
 /// Left edge of a category name, and of the item labels under that category.
 /// Shopping names sit here after the checkbox and its gap.
-const categoryLabelInset = 60.0;
+const categoryLabelInset = DoItShopIt.categoryLabelInset;
 
 /// Gap between the colour bar and the category name.
 const categoryHeaderBarGap =
@@ -34,14 +35,18 @@ class CategoryHeader extends StatelessWidget {
     final accent = color ?? automaticCategoryColor(text, theme.brightness);
     final row = Padding(
       padding: const EdgeInsets.fromLTRB(
-        categoryHeaderInset,
-        14,
-        categoryHeaderInset,
-        4,
+        DoItShopIt.categoryInset,
+        DoItShopIt.categoryPadTop,
+        DoItShopIt.categoryInset,
+        DoItShopIt.categoryPadBottom,
       ),
       child: Row(
         children: [
-          Container(width: categoryHeaderBarWidth, height: 22, color: accent),
+          Container(
+            width: DoItShopIt.categoryBarWidth,
+            height: DoItShopIt.categoryBarHeight,
+            color: accent,
+          ),
           const SizedBox(width: categoryHeaderBarGap),
           Expanded(
             child: Text(
